@@ -1,0 +1,29 @@
+using MapsterMapper;
+using MediatR;
+using Qec.Application.Common.Result;
+using Qec.Application.Users.Common.DTOs;
+using Qec.Domain.Behaviors.User;
+using Qec.Domain.Entities.cs;
+using Qec.Domain.Enums.Roles;
+using Qec.Domain.Repository.IUserRepository;
+
+namespace Qec.Application.Users.Admin.Command.CreateAdmin;
+
+public class CreateCommandHandler(IUserRepository repository, IMapper mapper) : IRequestHandler<CreateCommand, Result<UserResponse>>
+{
+  public async Task<Result<UserResponse>> Handle(CreateCommand request, CancellationToken cancellationToken)
+  {
+    var isUserExist = await repository.GetUserByEmpId(request.Dto.EmployeeId);
+    if (isUserExist != null)
+    {
+      return Result<UserResponse>.Error("Already User exist with this Id");
+    }
+    // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
+    var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Admin);
+    var newUser = await repository.AddAsync(user);
+    var admin = new Domain.Entities.cs.Admin(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
+    UserBehaviors.AttachAdmin(newUser, admin);
+    await repository.SaveChangesInDb();
+    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser) with { Token = "this-is-token" });
+  }
+}

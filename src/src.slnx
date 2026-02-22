@@ -4,4 +4,5 @@
   <Project Path="Qec.Domain/Qec.Domain.csproj" />
   <Project Path="Qec.Infrastructure/Qec.Infrastructure.csproj" />
   <Project Path="Qec.WebApi/Qec.WebApi.csproj" />
+  <Project Path="QecWebApp.UI/QecWebApp.UI.csproj" />
 </Solution>

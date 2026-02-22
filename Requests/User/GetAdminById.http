@@ -1,0 +1,2 @@
+GET http://localhost:4999/api/user/get-admin/1
+Content-Type: application/json

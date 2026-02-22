@@ -1,0 +1,10 @@
+POST http://localhost:4999/api/user/create-faculty
+Content-Type: application/json
+
+{
+  "employeeId": "EMP105",
+  "name": "Ali Khan",
+  "email": "Ali.khan@example.com",
+  "password": "StrongP@ssw0rd",
+  "qualification":"MS"
+}

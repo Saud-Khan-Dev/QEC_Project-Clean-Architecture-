@@ -1,0 +1,10 @@
+POST http://localhost:4999/api/user/create-admin
+Content-Type: application/json
+
+{
+  "employeeId": "EMP107",
+  "name": "Ali Khan",
+  "email": "asad.khanexample.com",
+  "password": "StrongP@ssw0rd",
+  "qualification":"Phd"
+}
