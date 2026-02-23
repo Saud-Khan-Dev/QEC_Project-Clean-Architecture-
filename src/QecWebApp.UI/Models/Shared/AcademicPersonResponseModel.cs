@@ -1,3 +1,4 @@
+
 namespace QecWebApp.UI.Models.Shared;
 
 public record AcademicPersonResponseModel(

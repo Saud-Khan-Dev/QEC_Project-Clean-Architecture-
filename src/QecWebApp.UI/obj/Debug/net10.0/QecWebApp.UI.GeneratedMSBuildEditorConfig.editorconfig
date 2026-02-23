@@ -26,8 +26,8 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9BcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/AdminDashboard.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQWRtaW5EYXNoYm9hcmQucmF6b3I=
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Error.razor]
@@ -61,3 +61,11 @@ build_metadata.AdditionalFiles.CssScope = b-0kyr64r6re
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-yy8z0txrtq
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/AdminInfoCard/AdminInforCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQWRtaW5JbmZvQ2FyZC9BZG1pbkluZm9yQ2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-i7uqavp9zx
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/Create/CreateFaculty/CreateFacultyForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQ3JlYXRlL0NyZWF0ZUZhY3VsdHkvQ3JlYXRlRmFjdWx0eUZvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-2o6v042mhf

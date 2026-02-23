@@ -24,6 +24,6 @@ public class CreateCommandHandler(IUserRepository repository, IMapper mapper) : 
     var admin = new Domain.Entities.cs.Admin(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
     UserBehaviors.AttachAdmin(newUser, admin);
     await repository.SaveChangesInDb();
-    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser) with { Token = "this-is-token" });
+    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser));
   }
 }

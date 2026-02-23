@@ -1,10 +1,51 @@
-﻿@page "/"
+﻿<div class="top-row ps-3 navbar navbar-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="">
+            <span class="brand-icon me-2">🎓</span>
+            <div class="brand-text">
+                <span class="fw-bold text-white">QEC</span>
+                <small class="d-block text-white-50" style="font-size: 0.65rem; letter-spacing: 1px;">ACADEMIC INTEGRITY</small>
+            </div>
+        </a>
+    </div>
+</div>
 
-<PageTitle>Home</PageTitle>
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
 
-<h1>Hello, world!</h1>
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column mt-2">
+        <div class="nav-label px-4 py-2 text-uppercase text-white-50 fw-bold" style="font-size: 0.7rem;">Main Menu</div>
 
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <i class="bi bi-grid-1x2-fill me-3"></i> Home
+            </NavLink>
+        </div>
 
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/home">
+                <i class="bi bi-speedometer2 me-3"></i> Admin Dashboard
+            </NavLink>
+        </div>
 
+        <div class="nav-label px-4 py-2 mt-3 text-uppercase text-white-50 fw-bold" style="font-size: 0.7rem;">Tools & Data</div>
 
-Welcome to your new app.
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="counter">
+                <i class="bi bi-plus-circle-dotted me-3"></i> Counter
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="weather">
+                <i class="bi bi-cloud-sun-fill me-3"></i> Weather Data
+            </NavLink>
+        </div>
+        
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="reports">
+                <i class="bi bi-file-earmark-bar-graph me-3"></i> Integrity Reports
+            </NavLink>
+        </div>
+    </nav>
+</div>

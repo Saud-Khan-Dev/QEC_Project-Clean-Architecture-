@@ -1,9 +1,13 @@
+using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.Shared;
+using QecWebApp.UI.Services.Shared;
 
 namespace QecWebApp.UI.Services.Abstraction
 {
   public interface IAdminApi
   {
-    Task<AcademicPersonResponseModel?> GetAdminById(int adminId);
+    Task<ApiResult<AcademicPersonResponseModel>> GetAdminById(int adminId);
+    Task<ApiResult<CreateStaffResponseModel>> CreateFaculty(RegisterAcedamicPersonRequest request);
+
   }
 }

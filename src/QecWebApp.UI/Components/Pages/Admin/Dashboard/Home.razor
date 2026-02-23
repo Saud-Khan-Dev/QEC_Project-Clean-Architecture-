@@ -1,0 +1,4 @@
+@page "/admin/home"
+@inject NavigationManager Nav;
+<AdminInforCard AdminId="1"></AdminInforCard>
+<button @onclick="@(() => Nav.NavigateTo("admin/create-faculty"))">Create Faculty</button>

@@ -24,6 +24,6 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IMapper map
     UserBehaviors.AttachFaculty(newUser, faculty);
     // var repoonse = await repository.UpdateUser(user);
     await repository.SaveChangesInDb();
-    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser) with { Token = "this-is-token" });
+    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser));
   }
 }
