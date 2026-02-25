@@ -1,8 +1,9 @@
+using System.Text.Json;
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Users.Admin.Command.CreateAdmin;
-using Qec.Application.Users.Admin.Query;
+using Qec.Application.Users.Admin.Query.GetAdminById;
 using Qec.Application.Users.Faculty.Command.CreateFaculty;
 using Qec.Contract.User.DTOs;
 
@@ -19,6 +20,7 @@ namespace Qec.WebApi.Controller
         {
             var command = mapper.Map<CreateCommand>(request);
             var result = await mediator.Send(command);
+            Console.WriteLine(JsonSerializer.Serialize(result));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

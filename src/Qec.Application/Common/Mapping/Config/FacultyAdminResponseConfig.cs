@@ -36,5 +36,8 @@ public class FacultyAdminResponseConfig : IRegister
                         : s.Role == Role.Faculty
                             ? s.Faculty!.Qualification
                             : null);
+
+
     }
+
 }

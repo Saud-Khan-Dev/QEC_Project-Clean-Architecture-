@@ -5,11 +5,12 @@ using Qec.Application.Users.Common.DTOs;
 using Qec.Domain.Behaviors.User;
 using Qec.Domain.Entities.cs;
 using Qec.Domain.Enums.Roles;
+using Qec.Domain.Repository.IOrganizationRepository;
 using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Faculty.Command.CreateFaculty;
 
-public class CreateFacultyCommandHandler(IUserRepository repository, IMapper mapper) : IRequestHandler<CreateFacultyCommand, Result<UserResponse>>
+public class CreateFacultyCommandHandler(IUserRepository repository, IOrganizationRepository organizationRepository) : IRequestHandler<CreateFacultyCommand, Result<UserResponse>>
 {
   public async Task<Result<UserResponse>> Handle(CreateFacultyCommand request, CancellationToken cancellationToken)
   {
@@ -18,12 +19,25 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IMapper map
     {
       return Result<UserResponse>.Error("Employee Already Exist");
     }
+    var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
+
+    if (organization == null)
+    {
+      return Result<UserResponse>.Error("No Organization exist with this Id");
+    }
+    // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
     var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Faculty);
     var newUser = await repository.AddAsync(user);
     var faculty = new Domain.Entities.cs.Faculty(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
     UserBehaviors.AttachFaculty(newUser, faculty);
-    // var repoonse = await repository.UpdateUser(user);
-    await repository.SaveChangesInDb();
-    return Result<UserResponse>.Ok(mapper.Map<UserResponse>(newUser));
+    UserBehaviors.AssignOrganizationId(newUser, organization.Id);
+    await repository.SaveChangesInUserTable();
+    var response = new UserResponse(
+      newUser.Faculty!.Id,
+       newUser.OrganizationId,
+       newUser.Name,
+       newUser.Email
+      );
+    return Result<UserResponse>.Ok(response);
   }
 }

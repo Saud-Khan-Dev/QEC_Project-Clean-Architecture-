@@ -1,0 +1,200 @@
+@page "/create-new-organization"
+@using QecWebApp.UI.Services.Shared
+@rendermode InteractiveServer
+@inject IOrganization OrganizationApi
+@inject IAdminApi AdminApi
+@inject IMapper Mapper
+@inject NavigationManager Nav
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="form-card shadow border-0">
+
+        <div class="form-header text-white">
+          <div class="d-flex align-items-center">
+            <div class="icon-box bg-white text-primary rounded-circle p-3 me-3 shadow-sm">
+              <i class="bi @(_currentStep == 1 ? "bi-building-gear" : "bi-person-badge-fill") fs-3"></i>
+            </div>
+            <div>
+              <h3 class="fw-bold mb-1">@(_currentStep == 1 ? "Create Organization" : "Register Primary Admin")</h3>
+              <p class="mb-0 opacity-75">@(_currentStep == 1 ? "Step 1: Define the entity identity" : $"Step 2: Create                admin for {_createdOrgName}")</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          @if (!string.IsNullOrEmpty(_feedbackMessage))
+          {
+            <div
+              class="alert alert-custom @(_isError ? "alert-danger" : "alert-success") animate__animated animate__fadeIn">
+              <i class="bi @(_isError ? "bi-x-circle-fill" : "bi-check-circle-fill") me-3 fs-5"></i>
+              <span class="fw-medium">@_feedbackMessage</span>
+            </div>
+          }
+
+          @if (_currentStep == 1)
+          {
+            <EditForm Model="Model" OnValidSubmit="HandleOrgSubmit" FormName="CreateOrgForm">
+              <DataAnnotationsValidator />
+              <div class="row g-4">
+                <div class="col-md-8">
+                  <label class="form-label fw-bold">Official Name</label>
+                  <InputText @bind-Value="Model.Name" class="form-control custom-input"
+                             placeholder="e.g. Stanford University" />
+                  <ValidationMessage For="@(() => Model.Name)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Short Code</label>
+                  <InputText @bind-Value="Model.Code" class="form-control custom-input" placeholder="STAN-101" />
+                  <ValidationMessage For="@(() => Model.Code)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Detailed Description</label>
+                  <InputTextArea @bind-Value="Model.Description" class="form-control custom-input" rows="4" />
+                  <ValidationMessage For="@(() => Model.Description)" class="text-danger x-small mt-1" />
+                </div>
+              </div>
+              <div class="mt-5 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary btn-register shadow" disabled="@_isSubmitting">
+                  @if (_isSubmitting)
+                  {
+                    <span class="spinner-grow spinner-grow-sm me-2"></span>
+                  }
+                  <span>Next: Admin Setup <i class="bi bi-arrow-right ms-2"></i></span>
+                </button>
+              </div>
+            </EditForm>
+          }
+          else
+          {
+            <EditForm Model="StaffFormModel" OnValidSubmit="HandleAdminSubmit" FormName="CreateAdminForm">
+              <DataAnnotationsValidator />
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Employee ID</label>
+                  <InputText @bind-Value="StaffFormModel.EmployeeId" class="form-control custom-input"
+                             placeholder="EMP101" />
+                  <ValidationMessage For="@(() => StaffFormModel.EmployeeId)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Full Name</label>
+                  <InputText @bind-Value="StaffFormModel.Name" class="form-control custom-input" />
+                  <ValidationMessage For="@(() => StaffFormModel.Name)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Email</label>
+                  <InputText @bind-Value="StaffFormModel.Email" class="form-control custom-input" />
+                  <ValidationMessage For="@(() => StaffFormModel.Email)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Password</label>
+                  <InputText type="password" @bind-Value="StaffFormModel.Password" class="form-control custom-input" />
+                  <ValidationMessage For="@(() => StaffFormModel.Password)" class="text-danger x-small mt-1" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Qualification</label>
+                  <InputText @bind-Value="StaffFormModel.Qualification" class="form-control custom-input" />
+                  <ValidationMessage For="@(() => StaffFormModel.Qualification)" class="text-danger x-small mt-1" />
+                </div>
+              </div>
+              <div class="mt-5 d-flex justify-content-between">
+                <button type="button" class="btn btn-light" @onclick="() => _currentStep = 1">Back</button>
+                <button type="submit" class="btn btn-success btn-register shadow" disabled="@_isSubmitting">
+                  @if (_isSubmitting)
+                  {
+                    <span class="spinner-grow spinner-grow-sm me-2"></span>
+                  }
+                  <span>Complete Registration <i class="bi bi-check-all ms-2"></i></span>
+                </button>
+              </div>
+            </EditForm>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@code {
+  private int _currentStep = 1;
+  private int _createdOrgId;
+  private string _createdOrgName = "";
+
+  [SupplyParameterFromForm(FormName = "CreateOrgForm")]
+  private CreateOrganizationModel Model { get; set; } = new();
+
+  [SupplyParameterFromForm(FormName = "CreateAdminForm")]
+  private CreateStaffFormModel StaffFormModel { get; set; } = new();
+
+  private bool _isSubmitting;
+  private string? _feedbackMessage;
+  private bool _isError;
+
+  // --- STEP 1: Create Organization ---
+  protected async Task HandleOrgSubmit()
+  {
+    _isSubmitting = true;
+    _feedbackMessage = null;
+
+    try
+    {
+      var request = Mapper.Map<CreateOrganizationRequest>(Model);
+      var result = await OrganizationApi.CreateOrganization(request);
+
+      if (result.IsSuccess)
+      {
+        _createdOrgId = result.Value.Id; // Capturing the ID from backend
+        _createdOrgName = Model.Name;
+        _isError = false;
+        _currentStep = 2; // Switch UI
+      }
+      else
+      {
+        _isError = true;
+        _feedbackMessage = result.Message ?? "Organization creation failed.";
+      }
+    }
+    catch { _isError = true; _feedbackMessage = "Connection error."; }
+    finally { _isSubmitting = false; }
+  }
+
+  // --- STEP 2: Create Admin & Redirect ---
+  protected async Task HandleAdminSubmit()
+  {
+    _isSubmitting = true;
+    _feedbackMessage = null;
+
+    try
+    {
+      // Manual mapping to include the captured OrgId in the Record
+      var request = new RegisterAcedamicPersonRequest(
+          StaffFormModel.EmployeeId,
+          _createdOrgId, // From Step 1
+          StaffFormModel.Name,
+          StaffFormModel.Email,
+          StaffFormModel.Password,
+          StaffFormModel.Qualification
+      );
+
+      var result = await AdminApi.CreateAdmin(request);
+
+      if (result.IsSuccess)
+      {
+        _feedbackMessage = "Setup complete! Redirecting...";
+        await Task.Delay(1500); // Let them see the success message
+        // Final Navigation to your dynamic route
+        Nav.NavigateTo($"org/{_createdOrgId}/admin/{result.Value.Id}/home");
+      }
+      else
+      {
+        _isError = true;
+        _feedbackMessage = result.Message ?? "Admin creation failed.";
+      }
+    }
+    catch { _isError = true; _feedbackMessage = "Connection error."; }
+    finally { _isSubmitting = false; }
+  }
+
+  private void ResetForm() => Model = new();
+}

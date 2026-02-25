@@ -53,8 +53,10 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
     return updatedUser.Entity;
   }
 
-  public async Task SaveChangesInDb()
+  public async Task SaveChangesInUserTable()
   {
     await db.SaveChangesAsync();
   }
+
+
 }

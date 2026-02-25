@@ -1,0 +1,8 @@
+POST http://localhost:4999/api/organization/create-new-organization
+Content-Type: application/json
+
+{
+  "Name": "QEC University",
+  "Code": "QEC001",
+  "Description": "A premier educational institution for engineering and technology."
+}

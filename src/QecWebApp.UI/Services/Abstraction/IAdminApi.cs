@@ -7,7 +7,8 @@ namespace QecWebApp.UI.Services.Abstraction
   public interface IAdminApi
   {
     Task<ApiResult<AcademicPersonResponseModel>> GetAdminById(int adminId);
-    Task<ApiResult<CreateStaffResponseModel>> CreateFaculty(RegisterAcedamicPersonRequest request);
+    Task<ApiResult<StaffResponseModel>> CreateFaculty(RegisterAcedamicPersonRequest request);
+    Task<ApiResult<StaffResponseModel>> CreateAdmin(RegisterAcedamicPersonRequest request);
 
   }
 }

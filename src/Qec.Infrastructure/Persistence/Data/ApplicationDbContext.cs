@@ -6,11 +6,16 @@ namespace Qec.Infrastructure.Persistence.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-  
+
   public DbSet<User> Users { get; set; } = null!;
   public DbSet<Admin> Admins { get; set; } = null!;
   public DbSet<Faculty> Faculties { get; set; } = null!;
   public DbSet<Student> Students { get; set; } = null!;
+  public DbSet<Organization> Organizations { get; set; } = null!;
+  public DbSet<Class> Classes { get; set; } = null!;
+  public DbSet<Course> Courses { get; set; } = null!;
+  public DbSet<TeachingAssignment> TeachingAssignments { get; set; } = null!;
+  public DbSet<StudentEnrollment> StudentEnrollments { get; set; } = null!;
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -18,6 +23,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new AdminEntityConfiguration());
     modelBuilder.ApplyConfiguration(new FacultyEntityConfiguration());
     modelBuilder.ApplyConfiguration(new StudentEntityConfiguration());
+    modelBuilder.ApplyConfiguration(new OrganizationConfiguration());
+    modelBuilder.ApplyConfiguration(new ClassConfiguration());
+    modelBuilder.ApplyConfiguration(new CourseConfiguration());
+    modelBuilder.ApplyConfiguration(new TeachingAssignmentConfiguration());
+    modelBuilder.ApplyConfiguration(new StudentEnrollmentConfiguration());
 
   }
 }

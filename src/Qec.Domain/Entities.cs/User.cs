@@ -5,11 +5,14 @@ namespace Qec.Domain.Entities.cs;
 public class User
 {
   public int Id { get; set; }
+  public int OrganizationId { get; private set; }
+  public Organization Organization { get; private set; } = null!;
   public string Name { get; private set; } = null!;
   public string Email { get; private set; } = null!;
   public string PasswordHash { get; private set; } = null!;
   public Role Role { get; private set; }
-  public bool IsActive { get;  set; } = true;
+
+  public bool IsActive { get; set; } = true;
   public string? PhoneNumber { get; set; }
   public string? Gender { get; set; }
   public DateTime? DateOfJoining { get; set; }
@@ -39,6 +42,11 @@ public class User
   public void AttachStudent(Student student)
   {
     Student = student;
+  }
+
+  public void AssignOrganizationId(int organizationId)
+  {
+    OrganizationId = organizationId;
   }
 
 }

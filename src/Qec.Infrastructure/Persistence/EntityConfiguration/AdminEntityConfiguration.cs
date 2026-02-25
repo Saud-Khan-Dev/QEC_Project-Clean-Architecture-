@@ -9,5 +9,6 @@ public class AdminEntityConfiguration : IEntityTypeConfiguration<Admin>
   public void Configure(EntityTypeBuilder<Admin> builder)
   {
     builder.HasKey(k => k.Id);
+    
   }
 }

@@ -10,5 +10,5 @@ public interface IUserRepository
   Task<User?> GetUserByEmpId(string employeeId);
   Task<User> AddAsync(User user);
   Task<User> UpdateUser(User user);
-  Task SaveChangesInDb();
+  Task SaveChangesInUserTable();
 }

@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Qec.Domain.Repository.IOrganizationRepository;
 using Qec.Domain.Repository.IUserRepository;
 using Qec.Infrastructure.Persistence.Data;
+using Qec.Infrastructure.Persistence.Repository.OrganizationRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
 
 namespace Qec.Infrastructure.DependencyInjection;
@@ -16,6 +18,8 @@ public static class DependencyInjection
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
      });
   services.AddScoped<IUserRepository, UserRepository>();
+  services.AddScoped<IOrganizationRepository, OrganizationRepository>();
+
   return services;
  }
 }

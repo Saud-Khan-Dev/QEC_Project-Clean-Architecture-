@@ -1,7 +1,6 @@
 using Mapster;
 using Qec.Application.Users.Admin.Command.CreateAdmin;
 using Qec.Application.Users.Faculty.Command.CreateFaculty;
-using Qec.Contract.User;
 using Qec.Contract.User.DTOs;
 
 namespace Qec.WebApi.Common.Mapper.UserMappingConfig;

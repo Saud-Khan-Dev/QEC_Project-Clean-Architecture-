@@ -1,7 +1,4 @@
-@page "/admin/create-faculty"
-@using Qec.Contract.User.DTOs
-@using System.Text.Json
-@inject IAdminApi AdminApi
+@page "/org/{OrganizationId:int}/admin/create-faculty"
 @inject IMapper Mapper;
 @rendermode InteractiveServer
 
@@ -101,8 +98,8 @@
 @code {
   // 1. Initialize the model so the EditForm has an object to bind to
   [SupplyParameterFromForm(FormName = "CreateFacultyForm")]
-  private CreateFacultyFormModel Request{get; set; } = new();
-
+  private CreateStaffFormModel Request { get; set; } = new();
+  [Parameter] public int OrganizationId { get; set; }
   private bool _isSubmitting;
   private string? _feedbackMessage;
   private bool _isError;
@@ -120,9 +117,15 @@
 
     try
     {
-      Console.WriteLine(JsonSerializer.Serialize(Request));
 
       // 2. Map the UI ViewModel to the Contract Record (DTO)
+      if (OrganizationId < 0 || OrganizationId == 0)
+      {
+        _isError = true;
+        _feedbackMessage = "Provide Correct Id";
+      }
+
+      Request.OrganizationId = OrganizationId;
       var apiRequest = Mapper.Map<RegisterAcedamicPersonRequest>(Request);
 
 

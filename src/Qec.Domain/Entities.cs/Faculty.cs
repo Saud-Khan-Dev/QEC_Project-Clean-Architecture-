@@ -6,6 +6,7 @@ public class Faculty
   public int UserId { get; set; }
   public string EmployeeId { get; private set; } = null!;
   public string Qualification { get; private set; } = null!;
+  public ICollection<TeachingAssignment> TeachingAssignments { get; private set; } = new List<TeachingAssignment>();
   public User User { get; set; } = null!;
   private Faculty() { }
   public Faculty(int userId, string employeeId, string qualification)

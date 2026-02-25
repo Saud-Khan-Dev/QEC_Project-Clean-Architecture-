@@ -2,9 +2,10 @@ POST http://localhost:4999/api/user/create-admin
 Content-Type: application/json
 
 {
-  "employeeId": "EMP107",
-  "name": "Ali Khan",
-  "email": "asad.khanexample.com",
+  "employeeId": "EMP239",
+  "organizationId":2,
+  "name": "Asad Khan",
+  "email": "asad@khan.com",
   "password": "StrongP@ssw0rd",
   "qualification":"Phd"
 }

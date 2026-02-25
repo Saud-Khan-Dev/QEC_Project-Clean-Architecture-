@@ -29,4 +29,14 @@ public static class UserBehaviors
 
     user.AttachStudent(student);
   }
+
+  public static void AssignOrganizationId(Entities.cs.User user, int organizationId)
+  {
+    if (organizationId < 0 || organizationId == 0)
+    {
+      throw new InvalidOperationException("Invalid Id");
+    }
+
+    user.AssignOrganizationId(organizationId);
+  }
 }
