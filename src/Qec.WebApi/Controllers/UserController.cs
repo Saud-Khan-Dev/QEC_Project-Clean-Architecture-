@@ -8,7 +8,7 @@ using Qec.Application.Users.Faculty.Command.CreateFaculty;
 using Qec.Contract.User.DTOs;
 
 
-//This Controller will only Use by Admin(Whos Role is Role.admin) For Registering the Acedamic System Persns 
+//This Controller will only Use by Admin(Whos Role is Role.admin) For Registering the Acedamic System Persons 
 namespace Qec.WebApi.Controller
 {
     [Route("api/[controller]")]

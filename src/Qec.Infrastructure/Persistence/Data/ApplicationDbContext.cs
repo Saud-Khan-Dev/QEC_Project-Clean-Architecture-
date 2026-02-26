@@ -28,7 +28,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new CourseConfiguration());
     modelBuilder.ApplyConfiguration(new TeachingAssignmentConfiguration());
     modelBuilder.ApplyConfiguration(new StudentEnrollmentConfiguration());
-
   }
 }
 

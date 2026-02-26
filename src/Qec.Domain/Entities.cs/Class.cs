@@ -7,6 +7,14 @@ public class Class
     OrganizationId = organizationId;
     ClassName = className;
     CreatedById = createdById;
+    if (organizationId <= 0)
+      throw new ArgumentException("Invalid organization id");
+
+    if (createdById <= 0)
+      throw new ArgumentException("Invalid creator id");
+
+    if (string.IsNullOrWhiteSpace(className))
+      throw new ArgumentException("Class name is required");
   }
 
   public int Id { get; set; }

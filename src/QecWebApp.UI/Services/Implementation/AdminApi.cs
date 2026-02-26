@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.Shared;
 using QecWebApp.UI.Services.Abstraction;
@@ -13,7 +12,7 @@ public class AdminApi(HttpClient http, IBaseApi api) : IAdminApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/user/create-admin", request);
-      Console.WriteLine(JsonSerializer.Serialize(response.Content));
+    
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

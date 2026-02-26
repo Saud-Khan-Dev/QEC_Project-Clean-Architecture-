@@ -9,6 +9,6 @@ public class OrganizationConfig : IRegister
   {
     config.NewConfig<Domain.Entities.cs.Organization, OrganizationResponseDto>()
      .Map(dest => dest, src => src);
-    config.NewConfig<Domain.Entities.cs.Organization,OrganizationResponseDto>();
+  
   }
 }

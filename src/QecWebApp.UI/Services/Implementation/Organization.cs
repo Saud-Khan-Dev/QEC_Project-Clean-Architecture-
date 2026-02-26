@@ -19,7 +19,7 @@ public class Organization(HttpClient http, IBaseApi api) : IOrganization
       }
 
       var data = await response.Content.ReadFromJsonAsync<ApiResult<ResponseOrganizationModel>>() ?? ApiResult<ResponseOrganizationModel>.Error("Empty Response from server");
-      return ApiResult<ResponseOrganizationModel>.Ok(data.Value);
+      return data;
     }
     catch (HttpRequestException)
     {
