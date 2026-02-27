@@ -9,7 +9,7 @@ public interface IClassApi
     Task<ApiResult<ClassResponseModel>> CreateClass(ClassRequest request);
     Task<ApiResult<List<ClassResponseModel>>> GetAllClassByFacultyId(int oraganizationId, int facultyId);
     Task<ApiResult<ClassResponseModel>> GetClass(int oraganizationId, int classId);
-    Task<ApiResult<ClassResponseModel>> UpdateClass(int oraganizationId,int classId,ClassModel request);
+    Task<ApiResult<ClassResponseModel>> UpdateClass(int oraganizationId,int classId, ClassRequest request);
     Task<ApiResult<int>> DeleteClass(int oraganizationId, int classId);
 
 }

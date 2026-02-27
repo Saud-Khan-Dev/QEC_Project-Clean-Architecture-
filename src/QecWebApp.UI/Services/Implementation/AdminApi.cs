@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.Shared;
 using QecWebApp.UI.Services.Abstraction;
@@ -12,7 +13,7 @@ public class AdminApi(HttpClient http, IBaseApi api) : IAdminApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/user/create-admin", request);
-    
+
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -62,11 +63,13 @@ public class AdminApi(HttpClient http, IBaseApi api) : IAdminApi
   }
 
 
-  public async Task<ApiResult<AcademicPersonResponseModel>> GetAdminById(int adminId)
+  public async Task<ApiResult<AcademicPersonResponseModel>> GetAdminById(int organizationId, int adminId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/user/get-admin/{adminId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/user/get-admin/{organizationId}/{adminId}");
+
+
 
       if (!response.IsSuccessStatusCode)
       {
@@ -75,7 +78,7 @@ public class AdminApi(HttpClient http, IBaseApi api) : IAdminApi
       }
 
       var data = await response.Content.ReadFromJsonAsync<ApiResult<AcademicPersonResponseModel>>() ?? ApiResult<AcademicPersonResponseModel>.Error("Empty Response from server");
-      return ApiResult<AcademicPersonResponseModel>.Ok(data.Value);
+      return data;
     }
     catch (HttpRequestException)
     {

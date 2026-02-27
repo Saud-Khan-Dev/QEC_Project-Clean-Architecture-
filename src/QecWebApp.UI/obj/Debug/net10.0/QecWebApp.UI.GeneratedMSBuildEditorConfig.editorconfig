@@ -70,6 +70,22 @@ build_metadata.AdditionalFiles.CssScope = b-i7uqavp9zx
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQ3JlYXRlL0NyZWF0ZUZhY3VsdHkvQ3JlYXRlRmFjdWx0eUZvcm0ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-2o6v042mhf
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/AllClasses/AllClasses.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0FsbENsYXNzZXMvQWxsQ2xhc3Nlcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-1a6t9hog01
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/ClassDetails/ClassDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0NsYXNzRGV0YWlscy9DbGFzc0RldGFpbHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-8v967r8p4c
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/ClassForm/ClassForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0NsYXNzRm9ybS9DbGFzc0Zvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-pto7vummkb
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/Dashboard/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0Rhc2hib2FyZC9EYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-2acshs6ibd
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Organization/Create/CreateOrganization.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Pcmdhbml6YXRpb24vQ3JlYXRlL0NyZWF0ZU9yZ2FuaXphdGlvbi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-hu2hd8w7bm

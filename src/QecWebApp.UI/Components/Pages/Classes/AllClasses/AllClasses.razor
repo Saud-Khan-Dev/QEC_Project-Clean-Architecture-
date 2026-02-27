@@ -1,0 +1,19 @@
+@page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/all-class"
+@inject IClassApi ClassApi
+
+@code
+{
+    [Parameter] public int OraganizationId { get; set; }
+    [Parameter] public int FacultyId { get; set; }
+
+    private List<ClassResponseModel> _models = new();
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await ClassApi.GetAllClassByFacultyId(OraganizationId, FacultyId);
+        if (response.IsSuccess)
+        {
+            _models = response.Value;
+        }
+
+    }
+}

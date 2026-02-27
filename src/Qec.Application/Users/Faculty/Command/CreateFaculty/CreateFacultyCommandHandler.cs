@@ -1,4 +1,3 @@
-using MapsterMapper;
 using MediatR;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -14,7 +13,7 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IOrganizati
 {
   public async Task<Result<UserResponse>> Handle(CreateFacultyCommand request, CancellationToken cancellationToken)
   {
-    var isExist = await repository.GetUserByEmpId(request.Dto.EmployeeId);
+    var isExist = await repository.GetUserByEmpId(request.Dto.OrganizationId, request.Dto.EmployeeId);
     if (isExist != null)
     {
       return Result<UserResponse>.Error("Employee Already Exist");

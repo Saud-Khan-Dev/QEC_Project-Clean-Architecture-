@@ -1,0 +1,46 @@
+/* --- Form Layout Animations --- */
+.fade-in-section[b-pto7vummkb] {
+    animation: fadeIn-b-pto7vummkb 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes fadeIn-b-pto7vummkb {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Input Styling --- */
+.custom-input[b-pto7vummkb] {
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    border: 1px solid #dee2e6;
+}
+
+.custom-input:focus[b-pto7vummkb] {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15); /* Softer bootstrap focus glow */
+    transform: translateY(-1px);
+}
+
+/* --- Button Styling --- */
+.custom-btn[b-pto7vummkb] {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover:not(:disabled)[b-pto7vummkb] {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3);
+}
+
+.custom-btn:active:not(:disabled)[b-pto7vummkb] {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
+}

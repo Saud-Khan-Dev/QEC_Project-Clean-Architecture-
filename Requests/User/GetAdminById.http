@@ -1,2 +1,2 @@
-GET http://localhost:4999/api/user/get-admin/1
+GET http://localhost:4999/api/user/get-admin/2002/3004
 Content-Type: application/json

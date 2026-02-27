@@ -31,6 +31,7 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
     }
   }
 
+ 
   public async Task<ApiResult<int>> DeleteClass(int organizationId, int classId)
   {
     try
@@ -104,7 +105,7 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
 
   }
 
-  public async Task<ApiResult<ClassResponseModel>> UpdateClass(int organizationId, int classId, ClassModel request)
+  public async Task<ApiResult<ClassResponseModel>> UpdateClass(int organizationId, int classId, ClassRequest request)
   {
     try
     {

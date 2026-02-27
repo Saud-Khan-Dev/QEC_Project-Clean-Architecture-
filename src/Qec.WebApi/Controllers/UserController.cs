@@ -9,7 +9,7 @@ using Qec.Contract.User.DTOs;
 
 
 //This Controller will only Use by Admin(Whos Role is Role.admin) For Registering the Acedamic System Persons 
-namespace Qec.WebApi.Controller
+namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -42,15 +42,10 @@ namespace Qec.WebApi.Controller
             return Ok(result);
         }
 
-        [HttpGet("get-admin/{adminId}")]
-        public async Task<ActionResult> GetAdminById([FromRoute] int adminId)
+        [HttpGet("get-admin/{organizationId}/{adminId}")]
+        public async Task<ActionResult> GetAdminById([FromRoute] int adminId, [FromRoute] int organizationId)
         {
-            if (adminId <= 0)
-            {
-                return BadRequest("Invalid Id");
-
-            }
-            var query = new GetAdminByIdQuery(adminId);
+            var query = new GetAdminByIdQuery(organizationId, adminId);
             var result = await mediator.Send(query);
             if (!result.IsSuccess)
             {
@@ -59,7 +54,6 @@ namespace Qec.WebApi.Controller
 
             return Ok(result);
         }
-
 
     }
 }

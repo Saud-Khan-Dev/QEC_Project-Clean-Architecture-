@@ -14,14 +14,14 @@ public class CreateCommandHandler(IUserRepository repository, IOrganizationRepos
 {
   public async Task<Result<UserResponse>> Handle(CreateCommand request, CancellationToken cancellationToken)
   {
-    var isUserExist = await repository.GetUserByEmpId(request.Dto.EmployeeId);
+    var isUserExist = await repository.GetUserByEmpId(request.Dto.OrganizationId, request.Dto.EmployeeId);
     if (isUserExist != null)
     {
       return Result<UserResponse>.Error("Already User exist with this Id");
     }
 
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
-   
+
     if (organization == null)
     {
       return Result<UserResponse>.Error("No Organization exist with this Id");

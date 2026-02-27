@@ -1,0 +1,144 @@
+@page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/class/create"
+@page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/class/{ClassId:int}/edit"
+@inject IClassApi ClassApi
+@inject IMapper Mapper
+
+<div class="container mt-5 fade-in-section">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
+                    <h3 class="mb-0 fw-bold">@(IsEditMode ? "Edit Class" : "Create New Class")</h3>
+                    <p class="mb-0 text-white-50 small">
+                        @(IsEditMode ? "Update your class details" : "Add a new class to your faculty")
+                    </p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    @if (!string.IsNullOrEmpty(errorMessage))
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> @errorMessage
+                            <button type="button" class="btn-close" @onclick="() => errorMessage = null"></button>
+                        </div>
+                    }
+
+                    @if (isSuccess)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Class @(IsEditMode ? "updated" : "created") successfully!
+                            <button type="button" class="btn-close" @onclick="() => isSuccess = false"></button>
+                        </div>
+                    }
+
+                    <EditForm Model="@Model" FormName="Class-Form" OnValidSubmit="HandleValidSubmit">
+                        <DataAnnotationsValidator />
+
+                        <div class="form-floating mb-4">
+                            <InputText id="className" class="form-control custom-input" @bind-Value="Model.ClassName"
+                                       placeholder="e.g. Computer Science 101" />
+                            <label for="className" class="text-muted">Class Name</label>
+                            <ValidationMessage For="@(() => Model.ClassName)"
+                                               class="text-danger mt-1 small fw-semibold" />
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg custom-btn" disabled="@isSubmitting">
+                                @if (isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"
+                                          aria-hidden="true"></span>
+                                    <span>@(IsEditMode ? "Updating..." : "Creating...")</span>
+                                }
+                                else
+                                {
+                                    <span>@(IsEditMode ? "Update Class" : "Create Class")</span>
+                                }
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int FacultyId { get; set; }
+    [Parameter] public int ClassId { get; set; }
+
+    [SupplyParameterFromForm(FormName = "Class-Form")]
+    private ClassModel Model { get; set; } = new();
+
+    // Helper property to determine our current mode
+    private bool IsEditMode => ClassId > 0;
+
+    // UI State variables
+    private bool isSubmitting = false;
+    private string? errorMessage;
+    private bool isSuccess = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (IsEditMode)
+        {
+            // We are EDITING an existing class
+            var response = await ClassApi.GetClass(OrganizationId, ClassId);
+
+            if (response.IsSuccess && response.Value != null)
+            {
+                Model = Mapper.Map<ClassModel>(response.Value);
+            }
+            else
+            {
+                errorMessage = response.Message ?? "Failed to load the class details.";
+            }
+        }
+        else
+        {
+            // We are CREATING a new class
+            Model.OraganizationId = OrganizationId;
+            Model.CreatedById = FacultyId;
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        isSubmitting = true;
+        errorMessage = null;
+        isSuccess = false;
+
+        var request = Mapper.Map<ClassRequest>(Model);
+
+
+        var result = IsEditMode
+            ? await ClassApi.UpdateClass(OrganizationId, ClassId, request) 
+            : await ClassApi.CreateClass(request);
+
+        if (result.IsSuccess)
+        {
+            isSuccess = true;
+
+            // Only reset the form if we are creating a new one.
+            // If editing, we want to leave the current data on the screen.
+            if (!IsEditMode)
+            {
+                Model = new ClassModel
+                {
+                    OraganizationId = OrganizationId,
+                    CreatedById = FacultyId
+                };
+            }
+        }
+        else
+        {
+            errorMessage = result.Message;
+        }
+
+        isSubmitting = false;
+    }
+}

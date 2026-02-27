@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Qec.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18b2054206521d0ba6a759c4037765470e7dcd98")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bf9d92de802387c1e23b13c2680f5f7ff6cf45fb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qec.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qec.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
