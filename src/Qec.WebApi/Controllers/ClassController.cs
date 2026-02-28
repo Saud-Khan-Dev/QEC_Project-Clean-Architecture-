@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -32,6 +33,9 @@ namespace Qec.WebApi.Controllers
         public async Task<IActionResult> GetAllClassesbyFacultyId([FromRoute] int facultyId, [FromRoute] int organizationId)
         {
             var result = await mediator.Send(new GetAllClassByFacultyIdQuery(facultyId, organizationId));
+
+
+
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -65,8 +69,9 @@ namespace Qec.WebApi.Controllers
         [HttpDelete("{organizationId}/{classId}/delete-class")]
         public async Task<IActionResult> DeleteClass([FromRoute] int organizationId, [FromRoute] int classId)
         {
+            Console.WriteLine(JsonSerializer.Serialize(new { organizationId, classId }));
 
-            var result = await mediator.Send(new DeleteCommand(classId, organizationId));
+            var result = await mediator.Send(new DeleteCommand(organizationId, classId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

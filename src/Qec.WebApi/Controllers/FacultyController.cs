@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Users.Faculty.Query.GetAllFacultiesByOrgIdQuery;
+using Qec.Application.Users.Faculty.Query.GetFacultyByIdQuery;
 
 namespace Qec.WebApi.Controllers
 {
@@ -20,9 +21,9 @@ namespace Qec.WebApi.Controllers
 
         }
         [HttpGet("{organizationId}/{facultyId}")]
-        public async Task<IActionResult> GetFaculty([FromRoute] int organizationId)
+        public async Task<IActionResult> GetFacultyById([FromRoute] int organizationId,[FromRoute] int facultyId)
         {
-            var result = await mediator.Send(new GetAllFacultiesByOrgIdQuery(organizationId));
+            var result = await mediator.Send(new GetFacultyByIdQuery(organizationId, facultyId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

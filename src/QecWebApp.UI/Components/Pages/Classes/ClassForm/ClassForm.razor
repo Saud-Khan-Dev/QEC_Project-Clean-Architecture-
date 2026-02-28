@@ -1,6 +1,7 @@
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/class/create"
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/class/{ClassId:int}/edit"
 @inject IClassApi ClassApi
+@rendermode InteractiveServer
 @inject IMapper Mapper
 
 <div class="container mt-5 fade-in-section">
@@ -101,7 +102,7 @@
         else
         {
             // We are CREATING a new class
-            Model.OraganizationId = OrganizationId;
+            Model.OrganizationId = OrganizationId;
             Model.CreatedById = FacultyId;
         }
     }
@@ -116,7 +117,7 @@
 
 
         var result = IsEditMode
-            ? await ClassApi.UpdateClass(OrganizationId, ClassId, request) 
+            ? await ClassApi.UpdateClass(OrganizationId, ClassId, request)
             : await ClassApi.CreateClass(request);
 
         if (result.IsSuccess)
@@ -129,7 +130,7 @@
             {
                 Model = new ClassModel
                 {
-                    OraganizationId = OrganizationId,
+                    OrganizationId = OrganizationId,
                     CreatedById = FacultyId
                 };
             }

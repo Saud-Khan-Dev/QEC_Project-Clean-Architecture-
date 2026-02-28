@@ -4,5 +4,5 @@ Content-Type: application/json
 {
   "organizationId": 2002,
   "createdById": 1002,
-  "className": "BSCS Fall 2026 - Section A"
+  "className": "v"
 }

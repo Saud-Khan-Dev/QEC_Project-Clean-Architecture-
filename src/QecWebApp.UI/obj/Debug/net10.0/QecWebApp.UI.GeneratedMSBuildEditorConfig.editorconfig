@@ -62,10 +62,6 @@ build_metadata.AdditionalFiles.CssScope = b-0kyr64r6re
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-yy8z0txrtq
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/AdminInfoCard/AdminInforCard.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQWRtaW5JbmZvQ2FyZC9BZG1pbkluZm9yQ2FyZC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = b-i7uqavp9zx
-
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Dashboard/Create/CreateFaculty/CreateFacultyForm.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvQ3JlYXRlL0NyZWF0ZUZhY3VsdHkvQ3JlYXRlRmFjdWx0eUZvcm0ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-2o6v042mhf
@@ -89,3 +85,7 @@ build_metadata.AdditionalFiles.CssScope = b-2acshs6ibd
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Organization/Create/CreateOrganization.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Pcmdhbml6YXRpb24vQ3JlYXRlL0NyZWF0ZU9yZ2FuaXphdGlvbi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-hu2hd8w7bm
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Shared/StaffInfoCard/StaffInfoCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TaGFyZWQvU3RhZmZJbmZvQ2FyZC9TdGFmZkluZm9DYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-f1q4zj9q5m

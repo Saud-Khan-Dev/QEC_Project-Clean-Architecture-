@@ -13,6 +13,8 @@ public static class DependencyInjection
     services.AddScoped<IAdminApi, AdminApi>();
     services.AddScoped<IOrganization, Organization>();
     services.AddScoped<IClassApi, ClassApi>();
+    services.AddScoped<IFacultyApi, FacultyApi>();
+
 
 
     services.AddScoped(_ => new HttpClient

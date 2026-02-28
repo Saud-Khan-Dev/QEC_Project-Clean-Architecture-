@@ -1,9 +1,10 @@
 @page "/org/{OrganizationId:int}/admin/{AdminId:int}/home"
+
 @rendermode InteractiveServer
 @inject NavigationManager Nav;
 
 <div>
-  <AdminInforCard AdminId="AdminId" OrganizationId="OrganizationId" />
+  <StaffInfoCard Role="@Role" StaffId="AdminId" OrganizationId="OrganizationId" />
 
 </div>
 <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/admin/create-faculty"))">Create Faculty</button>
@@ -16,5 +17,7 @@
   public int OrganizationId { get; set; }
   [Parameter]
   public int AdminId { get; set; }
+  private Roles Role { get; } = Roles.Admin;
+
 }
 p

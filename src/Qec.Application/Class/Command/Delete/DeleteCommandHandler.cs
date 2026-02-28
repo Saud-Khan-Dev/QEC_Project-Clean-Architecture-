@@ -4,17 +4,17 @@ using Qec.Domain.Repository.IClassRepository;
 
 namespace Qec.Application.Class.Command.Delete;
 
-public class DeleteCommandHandler(IClassRepository classRepository) : IRequestHandler<DeleteCommand, Result<int>>
+public class DeleteCommandHandler(IClassRepository classRepository) : IRequestHandler<DeleteCommand, Result<bool>>
 {
-  public async Task<Result<int>> Handle(DeleteCommand request, CancellationToken cancellationToken)
+  public async Task<Result<bool>> Handle(DeleteCommand request, CancellationToken cancellationToken)
   {
     var deleteClass = await classRepository.DeleteClass(request.OrganizationId, request.ClassId);
-    if (deleteClass == null)
+    if (!deleteClass)
     {
-      return Result<int>.Error("Unable to delete please provide correct parameters");
+      return Result<bool>.Error("Unable to delete please provide correct parameters");
     }
 
     await classRepository.SaveChangesInClassTable();
-    return Result<int>.Ok(deleteClass.Value);
+    return Result<bool>.Ok(true);
   }
 }

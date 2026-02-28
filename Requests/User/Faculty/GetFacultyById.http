@@ -1,0 +1,2 @@
+GET http://localhost:4999/api/faculty/2002/1002
+Content-Type: application/json

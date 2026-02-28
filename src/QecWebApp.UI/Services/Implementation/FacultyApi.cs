@@ -29,11 +29,11 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int organization, int facultyId)
+    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int organizationId, int facultyId)
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + "/faculty/{organizationId}/{facultyId}");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{facultyId}");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();

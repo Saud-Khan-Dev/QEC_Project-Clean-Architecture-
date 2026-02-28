@@ -13,22 +13,18 @@ public class ClassRepository(ApplicationDbContext db) : IClassRepository
     return newClass.Entity;
   }
 
-  public async Task<int?> DeleteClass(int organizationId, int classId)
+  public async Task<bool> DeleteClass(int organizationId, int classId)
   {
-    var isOrganizationExist = await db.Organizations.AnyAsync(o => o.Id == organizationId);
-    if (!isOrganizationExist)
-    {
-      return null;
-    }
 
-    var isClassExits = await db.Classes.FindAsync(classId);
+    var isClassExits = await db.Classes.FirstOrDefaultAsync(c => c.Id == classId && c.OrganizationId == organizationId);
+
     if (isClassExits == null)
     {
-      return null;
+      return false;
     }
 
-    var deletedClass = db.Classes.Remove(isClassExits);
-    return deletedClass.Entity.Id;
+    db.Classes.Remove(isClassExits);
+    return true;
 
   }
 

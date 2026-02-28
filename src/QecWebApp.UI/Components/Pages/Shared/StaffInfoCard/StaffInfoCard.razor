@@ -1,0 +1,99 @@
+@inject IAdminApi AdminApi
+@inject IFacultyApi FacultyApi
+
+@if (_isLoading)
+{
+  <div class="text-center p-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+}
+else if (!_isSuccess)
+{
+  <h1>@_apiMessage</h1>
+}
+else if (_staff != null)
+{
+  <div class="user-card">
+    <div class="card-banner"></div>
+
+    <div class="avatar-container">
+      <div class="avatar-circle">
+        @(_staff.Name?.Substring(0, 1).ToUpper() ?? "👤")
+      </div>
+    </div>
+
+    <div class="card-content text-center mt-5 pt-3">
+      <h2 class="user-name">@_staff.Name</h2>
+      <p class="user-email">@_staff.Email</p>
+
+      <div class="badge-container">
+        <span class="badge badge-admin">
+          <i class="bi bi-shield-check"></i> @_staff.Role
+        </span>
+        <span class="badge badge-active">
+          <i class="bi bi-check-circle"></i> Active
+        </span>
+      </div>
+
+      <div class="info-footer row g-0 mt-4">
+        <div class="col-6 footer-item">
+          <span class="footer-label">Employee ID</span>
+          <span class="footer-value">@_staff.EmployeeId</span>
+        </div>
+        <div class="col-6 footer-item">
+          <span class="footer-label">Qualification</span>
+          <span class="footer-value text-truncate">@_staff.Qualification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+@code {
+  [Parameter] public int StaffId { get; set; }
+  [Parameter] public Roles Role { get; set; }
+  [Parameter] public int OrganizationId { get; set; }
+
+  private AcademicPersonResponseModel? _staff
+  ;
+
+
+  private bool _isLoading = true;
+  private bool _isSuccess;
+  private string? _apiMessage;
+
+  protected override async Task OnParametersSetAsync()
+  {
+    _isLoading = true;
+    _apiMessage = null;
+    _staff = null;
+
+    var result = Role switch
+    {
+      Roles.Admin =>
+          await AdminApi.GetAdminById(OrganizationId, StaffId),
+
+      Roles.Faculty =>
+          await FacultyApi.GetFacultyById(OrganizationId, StaffId),
+
+      _ => null
+    };
+
+    if (result == null)
+    {
+      _isSuccess = false;
+      _apiMessage = "Invalid role.";
+    }
+    else
+    {
+      _isSuccess = result.IsSuccess;
+      _apiMessage = result.Message;
+      if (_isSuccess)
+        _staff = result.Value;
+    }
+
+    _isLoading = false;
+
+
+
+  }
+}

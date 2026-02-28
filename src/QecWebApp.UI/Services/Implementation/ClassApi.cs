@@ -31,28 +31,30 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
     }
   }
 
- 
-  public async Task<ApiResult<int>> DeleteClass(int organizationId, int classId)
+
+  public async Task<ApiResult<bool>> DeleteClass(int organizationId, int classId)
   {
     try
     {
-      var response = await http.DeleteAsync($"/class/{organizationId}/{classId}/delete-class");
+
+      // DELETE http://localhost:4999/api/class/2002/3/delete-class
+      var response = await http.DeleteAsync(api.GetBaseUrl + $"/class/{organizationId}/{classId}/delete-class");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<int>.Error(message);
+        return ApiResult<bool>.Error(message);
       }
 
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<int>>() ?? ApiResult<int>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
       return data;
     }
     catch (HttpRequestException)
     {
-      return ApiResult<int>.Error("Could not connect to the server. Please check your internet.");
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<int>.Error("An unexpected error occurred");
+      return ApiResult<bool>.Error("An unexpected error occurred");
     }
   }
 
@@ -60,7 +62,10 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
   {
     try
     {
-      var response = await http.GetAsync($"/class/{organizationId}/{facultyId}/all-classes");
+      // api/class/2002/1002/all-classes
+      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/{facultyId}/all-classes");
+
+
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
