@@ -14,6 +14,8 @@ public static class DependencyInjection
     services.AddScoped<IOrganization, Organization>();
     services.AddScoped<IClassApi, ClassApi>();
     services.AddScoped<IFacultyApi, FacultyApi>();
+    services.AddScoped<ICourseApi, CourseApi>();
+
 
 
 

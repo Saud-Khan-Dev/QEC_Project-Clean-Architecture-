@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Qec.Contract")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a0f885b1c8f1496d2a82cf4c38bb2d9e2b1b25fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f40fcc084dfe571856fbcf846c4c74ee7cb3233")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qec.Contract")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qec.Contract")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,92 @@
+/* Color Palette & Background */
+
+.text-gradient[b-4uz4wkd40o] {
+    background: linear-gradient(90deg, #2d3436 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* The Premium Card */
+.course-premium-card[b-4uz4wkd40o] {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.course-premium-card:hover[b-4uz4wkd40o] {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Glass Header Inside Card */
+.card-header-glass[b-4uz4wkd40o] {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px 20px 0 0;
+}
+
+.id-tag[b-4uz4wkd40o] {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #cbd5e1;
+}
+
+/* Status & Type Pills */
+.status-pill[b-4uz4wkd40o] {
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.status-active[b-4uz4wkd40o] { background: #dcfce7; color: #166534; }
+.status-inactive[b-4uz4wkd40o] { background: #fee2e2; color: #991b1b; }
+
+.type-label[b-4uz4wkd40o] {
+    font-size: 0.65rem;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.type-core[b-4uz4wkd40o] { background: #f1f5f9; color: #475569; }
+.type-elective[b-4uz4wkd40o] { background: #e0f2fe; color: #0369a1; }
+
+/* Typography */
+.course-title[b-4uz4wkd40o] {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+}
+.course-desc[b-4uz4wkd40o] {
+    font-size: 0.875rem;
+    color: #64748b;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 2.6rem;
+}
+
+/* Hours Strip */
+.hours-strip[b-4uz4wkd40o] {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 10px;
+}
+.hour-item[b-4uz4wkd40o] { font-size: 0.85rem; }
+.hour-item i[b-4uz4wkd40o] { margin-right: 5px; }
+.hour-divider[b-4uz4wkd40o] { width: 1px; height: 20px; background: #e2e8f0; }
+
+/* Action Buttons */
+.btn-outline-danger:hover[b-4uz4wkd40o] {
+    background-color: #ef4444;
+    border-color: #ef4444;
+}

@@ -1,0 +1,175 @@
+@page "/org/{OrganizationId:int}/course/create-course/{CreatedById:int}"
+@page "/org/{OrganizationId:int}/course/edit-course/{CourseId:int}"
+@using System.Text.Json
+
+
+@inject NavigationManager Navigation
+@inject ICourseApi CourseApi
+@inject IMapper Mapper
+@rendermode InteractiveServer
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="mb-4">
+                <button class="btn btn-link text-decoration-none p-0 mb-2" @onclick="GoBack">
+                    <i class="bi bi-arrow-left"></i> Back to Courses
+                </button>
+                <h2 class="fw-bold">@(CourseId > 0 ? "Edit Course" : "Create New Course")</h2>
+                <p class="text-muted">
+                    @(CourseId > 0 ? $"Updating course ID #{CourseId}" : $"Fill in the details below to add a new course    to Organization #{OrganizationId}")
+                </p>
+            </div>
+
+            @if (isLoading)
+            {
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2">Loading course details...</p>
+                </div>
+            }
+            else
+            {
+                <EditForm Model="@courseModel" FormName="Course-Form" OnValidSubmit="HandleValidSubmit">
+                    <DataAnnotationsValidator />
+
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <div class="card border-0 shadow-sm rounded-4 p-4">
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Course Title</label>
+                                    <InputText @bind-Value="courseModel.CourseTitle"
+                                               class="form-control form-control-lg custom-input"
+                                               placeholder="e.g. Advanced Database Systems" />
+                                    <ValidationMessage For="@(() => courseModel.CourseTitle)" class="text-danger small" />
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Description</label>
+                                    <InputTextArea @bind-Value="courseModel.Description" class="form-control custom-input"
+                                                   rows="4" placeholder="Briefly describe the course objectives..." />
+                                    <ValidationMessage For="@(() => courseModel.Description)" class="text-danger small" />
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label fw-semibold">Lecture Hours</label>
+                                        <InputNumber @bind-Value="courseModel.LectureHours"
+                                                     class="form-control custom-input" />
+                                        <ValidationMessage For="@(() => courseModel.LectureHours)"
+                                                           class="text-danger small" />
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label fw-semibold">Lab Hours</label>
+                                        <InputNumber @bind-Value="courseModel.LabHours" class="form-control custom-input" />
+                                        <ValidationMessage For="@(() => courseModel.LabHours)" class="text-danger small" />
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-4 mb-2">
+                                    <div class="form-check form-switch">
+                                        <InputCheckbox @bind-Value="courseModel.IsElective" class="form-check-input"
+                                                       id="electiveCheck" />
+                                        <label class="form-check-label" for="electiveCheck">Elective Course</label>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <InputCheckbox @bind-Value="courseModel.IsActive" class="form-check-input"
+                                                       id="activeCheck" />
+                                        <label class="form-check-label" for="activeCheck">Set Active</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="sticky-top" style="top: 20px;">
+                                <div class="card border-0 bg-primary text-white shadow-sm rounded-4 p-4 mb-4">
+                                    <h5 class="fw-bold mb-3">Validation Summary</h5>
+                                    <ul class="list-unstyled mb-0 small">
+                                        <li class="mb-2"><i class="bi bi-info-circle me-2"></i> Org ID:
+                                            <strong>@OrganizationId</strong>
+                                        </li>
+                                        @if (CourseId == 0)
+                                        {
+                                            <li class="mb-2"><i class="bi bi-person me-2"></i> Creator ID:
+                                                <strong>@CreatedById</strong>
+                                            </li>
+                                        }
+                                        <ValidationSummary class="m-0 p-0 text-warning" />
+                                    </ul>
+                                </div>
+
+                                <div class="card border-dashed p-4 rounded-4 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow">
+                                        @(CourseId > 0 ? "Save Changes" : "Confirm & Create")
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </EditForm>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int CreatedById { get; set; }
+    [Parameter] public int CourseId { get; set; }
+
+    private CreateCourseModel courseModel = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (CourseId > 0)
+        {
+            // EDIT MODE: Fetch existing data
+            var result = await CourseApi.GetCourseById(OrganizationId, CourseId);
+            if (result.IsSuccess && result.Value != null)
+            {
+                // Map Response DTO to the Form Model
+                courseModel = Mapper.Map<CreateCourseModel>(result.Value);
+            }
+            else
+            {
+                // Handle error (e.g., redirect or show message)
+                Navigation.NavigateTo($"/org/{OrganizationId}/course/all-courses/{CreatedById}");
+            }
+        }
+        else
+        {
+            // CREATE MODE: Initialize defaults
+            courseModel.OrganizationId = OrganizationId;
+            courseModel.CreatedBy = CreatedById;
+            courseModel.IsActive = true;
+        }
+
+        isLoading = false;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        if (courseModel.LectureHours + courseModel.LabHours <= 0) return;
+
+        if (CourseId > 0)
+        {
+            // Logic for UPDATE
+            var updateRequest = Mapper.Map<UpdateCourseRequest>(courseModel);
+            var result = await CourseApi.UpdateCourseById(OrganizationId, CourseId, updateRequest);
+            CreatedById = result.Value.CreatedBy;
+            if (result.IsSuccess) NavigateBack();
+        }
+        else
+        {
+            // Logic for CREATE
+            var createRequest = Mapper.Map<CreateCourseRequest>(courseModel);
+            var result = await CourseApi.CreateCourse(createRequest);
+            if (result.IsSuccess) NavigateBack();
+        }
+    }
+
+    private void NavigateBack() => Navigation.NavigateTo($"/org/{OrganizationId}/course/all-courses/{CreatedById}");
+    private void GoBack() => NavigateBack();
+}

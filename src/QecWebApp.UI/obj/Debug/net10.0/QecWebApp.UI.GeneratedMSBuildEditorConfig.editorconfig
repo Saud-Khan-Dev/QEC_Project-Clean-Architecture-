@@ -78,6 +78,14 @@ build_metadata.AdditionalFiles.CssScope = b-8v967r8p4c
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0NsYXNzRm9ybS9DbGFzc0Zvcm0ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-pto7vummkb
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Course/AllCoursesByCreatorId/AllCoursesByCreatorId.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Db3Vyc2UvQWxsQ291cnNlc0J5Q3JlYXRvcklkL0FsbENvdXJzZXNCeUNyZWF0b3JJZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-4uz4wkd40o
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Course/CreateCourseForm/CreateCourseForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Db3Vyc2UvQ3JlYXRlQ291cnNlRm9ybS9DcmVhdGVDb3Vyc2VGb3JtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-2jj2t23yxj
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/Dashboard/Dashboard.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0Rhc2hib2FyZC9EYXNoYm9hcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-2acshs6ibd

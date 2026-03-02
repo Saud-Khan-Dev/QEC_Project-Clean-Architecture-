@@ -1,0 +1,130 @@
+@page "/org/{OrganizationId:int}/course/all-courses/{CreatedById:int}"
+@inject ICourseApi CourseApi
+@inject IJSRuntime JS
+
+@rendermode InteractiveServer
+
+<div class="container-fluid py-5 bg-soft-gray min-vh-100">
+    <div class="container">
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-6 fw-bold text-gradient mb-1">Course Catalog</h1>
+                <p class="text-secondary mb-0">Manage educational content for Organization <span
+                    class="badge bg-primary-subtle text-primary">@OrganizationId</span></p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="/org/@OrganizationId/course/create-course/@CreatedById"
+                           class="btn btn-primary rounded-pill px-4 py-2 shadow-lg">
+                        <i class="bi bi-plus-lg me-2"></i>Create Course
+                    </a>
+                </div>
+            </div>
+
+            @if (courses == null)
+            {
+                <div class="text-center py-5">
+                    <div class="loader-ripple">
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <p class="mt-3 text-muted animate-pulse">Synchronizing Data...</p>
+                </div>
+            }
+            else if (!courses.Any())
+            {
+                <div class="empty-state text-center py-5">
+                    <img src="images/empty-courses.svg" class="mb-4" style="width: 200px;" alt="No Courses" />
+                    <h3 class="fw-light">No courses found in your portfolio</h3>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var course in courses)
+                    {
+                        <div class="col-sm-12 col-md-6 col-xl-4 col-xxl-3">
+                            <div class="card h-100 course-premium-card">
+                                <div class="card-header-glass d-flex justify-content-between align-items-center">
+                                    <span class="id-tag">#@course.Id</span>
+                                    <div class="status-pill @(course.IsActive ? "status-active" : "status-inactive")">
+                                        @(course.IsActive ? "Live" : "Draft")
+                                    </div>
+                                </div>
+
+                                <div class="card-body p-4">
+                                    <div class="mb-3">
+                                        <span class="type-label @(course.IsElective ? "type-elective" : "type-core")">
+                                            @(course.IsElective ? "Elective" : "Core Unit")
+                                        </span>
+                                    </div>
+
+                                    <h5 class="course-title mb-2">@course.CourseTitle</h5>
+                                    <p class="course-desc">@course.Description</p>
+
+                                    <div class="hours-strip my-4">
+                                        <div class="hour-item">
+                                            <i class="bi bi-book text-primary"></i>
+                                            <span><strong>@course.LectureHours</strong> Lec</span>
+                                        </div>
+                                        <div class="hour-divider"></div>
+                                        <div class="hour-item">
+                                            <i class="bi bi-flask text-info"></i>
+                                            <span><strong>@course.LabHours</strong> Lab</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer-actions p-3 border-top bg-light-subtle">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <a href="/org/@OrganizationId/course/edit-course/@course.Id"
+                                                   class="btn btn-outline-dark w-100 rounded-3 btn-sm fw-bold">
+                                                <i class="bi bi-pencil-square me-1"></i>Edit
+                                            </a>
+                                        </div>
+                                        <div class="col-6">
+                                            <button class="btn btn-outline-danger w-100 rounded-3 btn-sm fw-bold"
+                                                    @onclick="() => ConfirmDelete(course.Id, course.CourseTitle)">
+                                                <i class="bi bi-trash3 me-1"></i>Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int CreatedById { get; set; }
+
+    private List<CourseResponseModel>? courses;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCourses();
+    }
+
+    private async Task LoadCourses()
+    {
+        var response = await CourseApi.GetAllCourseByCreatedById(OrganizationId, CreatedById);
+        if (response.IsSuccess) courses = response.Value;
+    }
+
+    private async Task ConfirmDelete(int courseId, string title)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", $"Are you sure you want to delete '{title}'?");
+        if (confirmed)
+        {
+            var result = await CourseApi.DeleteCourseById(OrganizationId, courseId);
+            if (result.IsSuccess)
+            {
+                await LoadCourses(); // Refresh list
+            }
+        }
+    }
+}

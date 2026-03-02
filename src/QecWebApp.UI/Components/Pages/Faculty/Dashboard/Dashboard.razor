@@ -8,10 +8,14 @@
 
 <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/class/create"))">Create
     Class</button>
-
     <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">All Classes
-Class</button>
-
+    </button>
+<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/all-courses/{FacultyId}"))">All
+    Course
+</button>
+    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/create-course/{FacultyId}"))">Create
+        Course
+    </button>
 
 @code
 {
