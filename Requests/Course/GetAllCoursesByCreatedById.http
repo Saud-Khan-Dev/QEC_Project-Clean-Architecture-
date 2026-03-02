@@ -1,0 +1,2 @@
+GET  http://localhost:4999/api/course/get-all-courses/2002/1002
+Content-Type: application/json

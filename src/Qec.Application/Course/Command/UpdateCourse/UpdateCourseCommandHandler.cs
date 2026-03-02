@@ -15,7 +15,7 @@ public class UpdateCourseCommandHandler(ICourseRepository courseRepository, IMap
             return Result<CourseResponseDto>.Error("Invalid parameters");
         }
 
-        var course = await courseRepository.GetCourseById(request.CourseId);
+        var course = await courseRepository.GetCourseById(request.OrganizationId,request.CourseId);
         if (course == null)
         {
             return Result<CourseResponseDto>.Error("No course found");

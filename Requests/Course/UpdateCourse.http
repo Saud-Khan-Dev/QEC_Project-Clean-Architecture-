@@ -1,0 +1,11 @@
+PUT http://localhost:4999/api/course/edit-courses/2002/1
+Content-Type: application/json
+
+{
+  "courseTitle": "Advanced Object Oriented Programming",
+  "description": "Deep dive into OOP concepts with C# and design patterns",
+  "lectureHours": 4,
+  "labHours": 2,
+  "isElective": true,
+  "isActive": true
+}

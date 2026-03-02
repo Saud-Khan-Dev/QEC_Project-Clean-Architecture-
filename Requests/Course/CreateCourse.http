@@ -1,0 +1,13 @@
+POST http://localhost:4999/api/course/create-new-course
+Content-Type: application/json
+
+{
+  "organizationId": 2002,
+  "courseTitle": "Object Oriented Programming",
+  "description": "Introduction to OOP concepts using C#",
+  "lectureHours": 3,
+  "labHours": 1,
+  "createdBy": 1002,
+  "isElective": false,
+  "isActive": true
+}

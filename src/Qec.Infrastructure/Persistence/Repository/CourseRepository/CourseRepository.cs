@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Qec.Domain.Entities.cs;
 using Qec.Domain.Repository.ICourseRepository;
 using Qec.Infrastructure.Persistence.Data;
@@ -12,10 +13,10 @@ public class CourseRepository(ApplicationDbContext db) : ICourseRepository
     return c.Entity;
   }
 
-  public async Task<bool> DeleteCourse(int courseId)
+  public async Task<bool> DeleteCourse(int organizationId, int courseId)
   {
 
-    var course = await db.Courses.FindAsync(courseId);
+    var course = await db.Courses.FirstOrDefaultAsync(c => c.Id == courseId && c.OrganizationId == organizationId);
     if (course == null)
     {
       return false;
@@ -24,32 +25,22 @@ public class CourseRepository(ApplicationDbContext db) : ICourseRepository
     return true;
   }
 
-  public async Task<Course?> GetCourseById(int courseId)
+  public async Task<List<Course>> GetAllCoursesByCreatorId(int organizationId, int createdById)
   {
-    
-    var course = await db.Courses.FindAsync(courseId);
+    return await db.Courses.Where(c =>
+      c.CreatedBy == createdById && c.OrganizationId == organizationId).ToListAsync();
+  }
+
+  public async Task<Course?> GetCourseById(int organizationId, int courseId)
+  {
+
+    var course = await db.Courses.FirstOrDefaultAsync(c => c.Id == courseId && c.OrganizationId == organizationId);
     if (course == null)
     {
       return null;
     }
 
     return course;
-  }
-
-  public async Task<Course?> UpdateCourse(int courseId, Course course)
-  {
-    var c = await db.Courses.FindAsync(courseId);
-    if (c == null)
-    {
-      return null;
-    }
-    c.CourseTitle = course.CourseTitle;
-    c.Description = course.Description;
-    c.LectureHours = course.LectureHours;
-    c.LabHours = course.LabHours;
-    c.IsActive = course.IsActive;
-    c.IsElective = course.IsElective;
-    return c;
   }
 
   public async Task SaveCourseInTable()

@@ -1,7 +1,7 @@
 using MediatR;
-using Qec.Application.Class.DTOs;
 using Qec.Application.Common.Result;
+using Qec.Application.Course.DTOs;
 
 namespace Qec.Application.Course.Query.GetCourseById;
 
-public record GetCourseByIdQuery(int OrganizationId, int CourseId):IRequest<Result<ClassResponseDto>>;
+public record GetCourseByIdQuery(int OrganizationId, int CourseId):IRequest<Result<CourseResponseDto>>;

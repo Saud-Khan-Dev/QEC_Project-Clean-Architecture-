@@ -15,11 +15,13 @@ public class DeleteCourseCommandHandler(IOrganizationRepository organizationRepo
       return Result<bool>.Error("Organization Not Found");
     }
 
-    var response = await courseRepository.DeleteCourse(request.OrganizationId);
+    var response = await courseRepository.DeleteCourse(request.OrganizationId,request.CourseId);
     if (!response)
     {
       return Result<bool>.Error("Unabel to Delete Course");
     }
+
+    await courseRepository.SaveCourseInTable();
     return Result<bool>.Ok(response);
   }
 }
