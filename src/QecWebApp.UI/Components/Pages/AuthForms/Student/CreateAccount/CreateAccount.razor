@@ -1,0 +1,93 @@
+@page "/organization/{OrganizationId:int}/student/create-account"
+@inject IAuthApi AuthApi
+@inject NavigationManager Navigation
+@inject IMapper Mapper
+@rendermode InteractiveServer
+
+<div class="auth-container">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow auth-card">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-primary">Get Started</h3>
+                    <p class="text-muted">Create your student account</p>
+                </div>
+
+                <EditForm Model="model" OnValidSubmit="Submit">
+                    <DataAnnotationsValidator />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <InputText class="form-control form-control-lg"              @bind-Value="model.Name"
+                                   placeholder="Enter your full name" />
+                        <ValidationMessage For="@(() => model.Name)" class="text-danger small" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address</label>
+                        <InputText class="form-control form-control-lg"                                   @bind-Value="model.Email"
+                                   placeholder="email@university.edu" />
+                        <ValidationMessage For="@(() => model.Email)" class="text-danger small" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <InputText type="password"                                  class="form-control form-control-lg"                          @bind-Value="model.Password"
+                                   placeholder="Minimum 8 characters" />
+                        <ValidationMessage For="@(() => model.Password)" class="text-danger small" />
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(error))
+                    {
+                        <div class="alert alert-danger py-2 small mb-3">
+                            @error
+                        </div>
+                    }
+
+                    <button class="btn btn-primary-custom w-100" type="submit">
+                        Create Account
+                    </button>
+                </EditForm>
+
+                <div class="text-center mt-4">
+                    <span class="text-muted small">Already a member?</span>
+                    <a href="/organization/@OrganizationId/student/login"                       class="ms-1 fw-bold text-decoration-none">
+                        Log In
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+
+    private CreateAccountModel model = new();
+    private string? error;
+
+    protected override void OnInitialized()
+    {
+        model.OrganizationId = OrganizationId;
+    }
+
+    private async Task Submit()
+    {
+        error = null;
+
+        var request = Mapper.Map<StudentCreateAccountRequest>(model);
+
+        var result = await AuthApi.CreateAccountStudent(request);
+
+        if (result.IsSuccess)
+        {
+            Navigation.NavigateTo($"/organization/{OrganizationId}/student/login");
+        }
+        else
+        {
+            error = result.Message;
+        }
+    }
+}

@@ -8,6 +8,10 @@ public interface IUserRepository
   Task<User?> GetFacultyByIdAsync(int organizationId, int facultyId);
   Task<User?> GetAdminByIdAsync(int organizationId, int adminId);
   Task<User?> GetUserByEmpId(int organizationId, string employeeId);
+  Task<User?> GetStudentByEmail(int organizationId, string email);
+  Task<User?> GetStaffByEmail(int organizationId, string email);
+
+
   Task<List<User>> GetAllFacultiesByOrgId(int organizationId);
 
   Task<User> AddAsync(User user);

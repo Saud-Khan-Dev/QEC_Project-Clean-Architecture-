@@ -91,4 +91,17 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
       .Where(o => o.OrganizationId == organizationId).ToListAsync();
     return users;
   }
+
+  public async Task<User?> GetStudentByEmail(int organizationId, string email)
+  {
+    return await db.Users.Include(u => u.Student)
+      .FirstOrDefaultAsync(u => u.Email == email && u.OrganizationId == organizationId);
+  }
+  public async Task<User?> GetStaffByEmail(int organizationId, string email)
+  {
+    return await db.Users.Include(u => u.Student)
+      .Include(u => u.Faculty)
+      .Include(u => u.Admin)
+      .FirstOrDefaultAsync(u => u.Email == email && u.OrganizationId == organizationId);
+  }
 }

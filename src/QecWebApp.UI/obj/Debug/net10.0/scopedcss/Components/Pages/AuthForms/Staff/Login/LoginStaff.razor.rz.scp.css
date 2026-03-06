@@ -1,0 +1,46 @@
+/* Centers the login card on the screen */
+.login-container[b-6vnsq1vwe6] {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+.login-card[b-6vnsq1vwe6] {
+    max-width: 450px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Customizing the input focus to look cleaner */
+.form-control[b-6vnsq1vwe6] {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus[b-6vnsq1vwe6] {
+    box-shadow: 0 0 0 0.25 margin-bottom rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Custom button hover effect */
+.btn-login[b-6vnsq1vwe6] {
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-login:hover[b-6vnsq1vwe6] {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+}
+
+/* Making validation messages pop slightly less aggressively */
+.validation-message[b-6vnsq1vwe6] {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: block;
+}

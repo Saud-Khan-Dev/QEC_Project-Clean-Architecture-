@@ -50,7 +50,7 @@ else if (_staff != null)
 }
 @code {
   [Parameter] public int StaffId { get; set; }
-  [Parameter] public Roles Role { get; set; }
+  [Parameter] public string Role { get; set; }
   [Parameter] public int OrganizationId { get; set; }
 
   private AcademicPersonResponseModel? _staff
@@ -70,7 +70,7 @@ else if (_staff != null)
     var result = Role switch
     {
       Roles.Admin =>
-          await AdminApi.GetAdminById(OrganizationId, StaffId),
+         await AdminApi.GetAdminById(OrganizationId, StaffId),
 
       Roles.Faculty =>
           await FacultyApi.GetFacultyById(OrganizationId, StaffId),

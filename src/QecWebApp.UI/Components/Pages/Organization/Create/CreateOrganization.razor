@@ -1,8 +1,7 @@
 @page "/create-new-organization"
-@using QecWebApp.UI.Services.Shared
 @rendermode InteractiveServer
-@inject IOrganization OrganizationApi
-@inject IAdminApi AdminApi
+@inject IOrganizationApi OrganizationApi
+@inject IAuthApi AuthApi
 @inject IMapper Mapper
 @inject NavigationManager Nav
 
@@ -177,7 +176,7 @@
           StaffFormModel.Qualification
       );
 
-      var result = await AdminApi.CreateAdmin(request);
+      var result = await AuthApi.CreateAdminAccount(request);
 
       if (result.IsSuccess)
       {

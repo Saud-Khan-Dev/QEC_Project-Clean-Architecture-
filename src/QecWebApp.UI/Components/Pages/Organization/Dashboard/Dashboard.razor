@@ -1,0 +1,28 @@
+@page "/organization-dashboard/{OrganizationId:int}"
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<h1>@OrganizationId</h1>
+
+
+<OrganizationDetails OrganizationId="OrganizationId" />
+
+@* "/organization/{OrganizationId:int}/student/create-account" *@
+
+
+<button onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/student/create-account"))"> Create Account As
+  Student</button>
+
+  <button onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/staff/login"))"> Login as Staff</button>
+
+
+
+
+
+
+
+@code
+{
+  [Parameter] public int OrganizationId { get; set; }
+
+}

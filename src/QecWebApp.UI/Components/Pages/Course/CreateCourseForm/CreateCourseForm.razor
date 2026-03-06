@@ -1,6 +1,7 @@
 @page "/org/{OrganizationId:int}/course/create-course/{CreatedById:int}"
 @page "/org/{OrganizationId:int}/course/edit-course/{CourseId:int}"
 @using System.Text.Json
+@using QecWebApp.UI.Models.Staff
 
 
 @inject NavigationManager Navigation
@@ -17,7 +18,7 @@
                 </button>
                 <h2 class="fw-bold">@(CourseId > 0 ? "Edit Course" : "Create New Course")</h2>
                 <p class="text-muted">
-                    @(CourseId > 0 ? $"Updating course ID #{CourseId}" : $"Fill in the details below to add a new course    to Organization #{OrganizationId}")
+                    @(CourseId > 0 ? $"Updating course ID #{CourseId}" : $"Fill in the details below to add a new course                    to Organization #{OrganizationId}")
                 </p>
             </div>
 

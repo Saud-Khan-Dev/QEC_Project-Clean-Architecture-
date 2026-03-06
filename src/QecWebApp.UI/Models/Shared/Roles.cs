@@ -1,7 +1,8 @@
 namespace QecWebApp.UI.Models.Shared;
 
-public enum Roles
+public static class Roles
 {
-    Admin,
-    Faculty
+    public const string Admin = "Admin";
+    public const string Faculty = "Faculty";
+    public const string Student = "Student";
 }

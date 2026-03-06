@@ -11,14 +11,11 @@ public static class DependencyInjection
     var baseUrl = configuration["ApiSettings:BaseUrl"]!;
     services.AddScoped<IBaseApi, BaseApi>();
     services.AddScoped<IAdminApi, AdminApi>();
-    services.AddScoped<IOrganization, Organization>();
+    services.AddScoped<IOrganizationApi, OrganizationApi>();
     services.AddScoped<IClassApi, ClassApi>();
     services.AddScoped<IFacultyApi, FacultyApi>();
     services.AddScoped<ICourseApi, CourseApi>();
-
-
-
-
+    services.AddScoped<IAuthApi,AuthApi>();
     services.AddScoped(_ => new HttpClient
     {
       BaseAddress = new Uri(baseUrl)

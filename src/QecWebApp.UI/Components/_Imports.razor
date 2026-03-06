@@ -1,24 +1,26 @@
 ﻿@using System.Net.Http
 @using System.Net.Http.Json
+@using MapsterMapper
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.AspNetCore.Components.Web
-@using static Microsoft.AspNetCore.Components.Web.RenderMode
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @using Microsoft.JSInterop
+@using Qec.Contract.Class.DTOs
+@using Qec.Contract.Course.DTOs
+@using Qec.Contract.Organization.DTOs
+@using Qec.Contract.User.DTOs
 @using QecWebApp.UI
 @using QecWebApp.UI.Components
 @using QecWebApp.UI.Components.Layout
-@using QecWebApp.UI.Services.Implementation
-@using QecWebApp.UI.Models.Shared
-@using QecWebApp.UI.Services.Abstraction
-@using MapsterMapper
-@inject IAdminApi AdminApi
-@using QecWebApp.UI.Models.Organization
-@using Qec.Contract.Organization.DTOs
-@using Qec.Contract.User.DTOs
-@using QecWebApp.UI.Models.Class
-@using Qec.Contract.Class.DTOs
 @using QecWebApp.UI.Components.Pages.Shared.StaffInfoCard
+@using QecWebApp.UI.Models.Class
 @using QecWebApp.UI.Models.Course
-@using Qec.Contract.Course.DTOs
+@using QecWebApp.UI.Models.Organization
+@using QecWebApp.UI.Services.Abstraction
+@using QecWebApp.UI.Services.Implementation
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@using QecWebApp.UI.Models.Student
+@using QecWebApp.UI.Models.Staff
+@using QecWebApp.UI.Components.Pages.Organization.OrganizationDetail
+@using QecWebApp.UI.Models.Shared

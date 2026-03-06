@@ -2,10 +2,11 @@ using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Organization.Command.Create;
+using Qec.Application.Organization.Query.GetAllOrganizations;
 using Qec.Application.Organization.Query.GetOrganizationById;
 using Qec.Contract.Organization.DTOs;
 
-namespace Qec.WebApi.Controller
+namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -26,6 +27,16 @@ namespace Qec.WebApi.Controller
         public async Task<IActionResult> GetOrganization([FromRoute] int organizationId)
         {
             var result = await mediator.Send(new GetOrganizationByIdQuery(organizationId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpGet("all")]
+        public async Task<IActionResult> GetAllOrganizations()
+        {
+            var result = await mediator.Send(new GetAllOrganizationsQuery());
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

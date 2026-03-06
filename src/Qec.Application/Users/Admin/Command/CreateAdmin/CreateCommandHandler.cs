@@ -1,4 +1,3 @@
-using MapsterMapper;
 using MediatR;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -38,8 +37,8 @@ public class CreateCommandHandler(IUserRepository repository, IOrganizationRepos
        newUser.Admin!.Id,
        newUser.OrganizationId,
        newUser.Name,
-       newUser.Email
-
+       newUser.Email,
+       Role.Admin.ToString()
       );
     return Result<UserResponse>.Ok(response);
   }

@@ -1,4 +1,4 @@
-POST http://localhost:4999/api/user/create-admin
+POST http://localhost:4999/api/auth/staff/create-admin
 Content-Type: application/json
 
 {

@@ -1,5 +1,78 @@
 ﻿@page "/"
 @rendermode InteractiveServer
+@inject IOrganizationApi OrganizationApi
 @inject NavigationManager Nav;
 
-<button @onclick="@(() => Nav.NavigateTo("/create-new-organization"))">Create Organization</button>
+<div class="landing-wrapper">
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Quality Enhancement Cell</h1>
+            <p class="lead">Select your organization to access the dashboard, surveys, and reports.</p>
+            <button class="btn-create-new" @onclick="@(() => Nav.NavigateTo("/create-new-organization"))">
+                <i class="bi bi-plus-lg"></i> Register New Organization
+            </button>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        @if (organizations == null)
+        {
+            <div class="loader-container">
+                <div class="custom-spinner"></div>
+                <p>Fetching Organizations...</p>
+            </div>
+        }
+        else if (!organizations.Any())
+        {
+            <div class="empty-state">
+                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" alt="Empty" />
+                <h3>No Organizations Found</h3>
+                <p>It looks like there aren't any organizations registered yet.</p>
+            </div>
+        }
+        else
+        {
+            <div class="org-grid">
+                @foreach (var org in organizations)
+                {
+                    <div class="org-card" @onclick="() => HandleSelection(org.Id)">
+                        <div class="org-icon">
+                            @org.Name.Substring(0, 1).ToUpper()
+                        </div>
+                        <div class="org-content">
+                            <h3>@org.Name</h3>
+                            <code>@org.Code</code>
+                        </div>
+                        <div class="org-footer">
+                            <span>Enter Portal</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+</div>
+
+@code {
+    private List<ResponseOrganizationModel>? organizations;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await OrganizationApi.GetAllOrganizations();
+
+        if (result.IsSuccess)
+        {
+            organizations = result.Value;
+        }
+        else
+        {
+            organizations = new();
+        }
+    }
+
+    private void HandleSelection(int orgId)
+    {
+        Nav.NavigateTo($"/organization-dashboard/{orgId}");
+    }
+}

@@ -1,6 +1,6 @@
 using Mapster;
 using Qec.Contract.User.DTOs;
-using QecWebApp.UI.Models.Shared;
+using QecWebApp.UI.Models.Staff;
 
 namespace QecWebApp.UI.Models.ModelMapping.UserConfig;
 

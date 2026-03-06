@@ -235,6 +235,35 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("StudentEnrollments");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudentRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("Id", "OrganizationId");
+
+                    b.ToTable("StudentRequestsForClassEnrollment");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.TeachingAssignment", b =>
                 {
                     b.Property<int>("Id")
@@ -366,6 +395,15 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Class");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudentRequest", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.TeachingAssignment", b =>

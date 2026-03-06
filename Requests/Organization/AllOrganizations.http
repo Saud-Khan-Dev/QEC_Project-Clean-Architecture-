@@ -1,0 +1,2 @@
+GET  http://localhost:4999/api/organization/all
+Content-Type: application/json

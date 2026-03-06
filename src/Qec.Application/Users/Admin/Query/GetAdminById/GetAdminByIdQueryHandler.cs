@@ -16,6 +16,7 @@ public class GetAdminByIdQueryHandler(IUserRepository userRepository, IMapper ma
     {
       return Result<AcademicPersonResponse>.Error("Admin Not Found");
     }
+
     var result = mapper.Map<AcademicPersonResponse>(user);
     return Result<AcademicPersonResponse>.Ok(result);
   }

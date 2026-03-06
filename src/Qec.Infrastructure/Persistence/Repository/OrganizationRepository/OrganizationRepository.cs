@@ -13,6 +13,11 @@ public class OrganizationRepository(ApplicationDbContext db) : IOrganizationRepo
     return organization;
   }
 
+  public async Task<List<Organization>> GetAllOrganizations()
+  {
+    return await db.Organizations.ToListAsync();
+  }
+
   public async Task<Organization?> GetOrganizationByCode(string organizationCode)
   {
     var organization = await db.Organizations.FirstOrDefaultAsync(o => o.Code == organizationCode);

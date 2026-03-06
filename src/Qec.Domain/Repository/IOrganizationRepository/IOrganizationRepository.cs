@@ -7,6 +7,8 @@ public interface IOrganizationRepository
   Task<Organization> AddOrganization(Organization organization);
   Task<Organization?> GetOrganizationByCode(string organizationCode);
   Task<Organization?> GetOrganizationById(int organizationId);
+  Task<List<Organization>> GetAllOrganizations();
+
   Task SaveChangesInOrganizationTable();
 
 }

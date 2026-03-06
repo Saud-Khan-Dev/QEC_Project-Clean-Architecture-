@@ -5,8 +5,8 @@ public record AcademicPersonResponse(
   string Name,
   string Email,
   string Role,
-  string EmployeeId,     
-  string Qualification,  
+  string EmployeeId,
+  string Qualification,
   string PhoneNumber,
   string Gender
 );

@@ -320,55 +320,154 @@ main[b-v7p31fhgpr] {
         opacity: 0;
     }
 }
-/* /Components/Pages/Admin/Dashboard/Create/CreateFaculty/CreateFacultyForm.razor.rz.scp.css */
-.form-card[b-2o6v042mhf] {
+/* /Components/Pages/Admin/Create/CreateFaculty/CreateFacultyForm.razor.rz.scp.css */
+.form-card[b-wi8vtu7iah] {
     background-color: #ffffff;
     border-radius: 16px;
     overflow: hidden;
 }
 
-.form-header[b-2o6v042mhf] {
+.form-header[b-wi8vtu7iah] {
     background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
 }
 
-.form-label[b-2o6v042mhf] {
+.form-label[b-wi8vtu7iah] {
     color: #475569;
     font-size: 0.85rem;
     margin-bottom: 0.5rem;
 }
 
-.input-group-text[b-2o6v042mhf] {
+.input-group-text[b-wi8vtu7iah] {
     border: 1px solid #e2e8f0;
     color: #64748b;
 }
 
-.form-control[b-2o6v042mhf] {
+.form-control[b-wi8vtu7iah] {
     border: 1px solid #e2e8f0;
     padding: 0.6rem 0.75rem;
     font-size: 0.95rem;
 }
 
-.form-control:focus[b-2o6v042mhf] {
+.form-control:focus[b-wi8vtu7iah] {
     border-color: #3b82f6;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.btn-primary[b-2o6v042mhf] {
+.btn-primary[b-wi8vtu7iah] {
     background-color: #3b82f6;
     border: none;
     font-weight: 600;
     transition: all 0.2s;
 }
 
-.btn-primary:hover:not(:disabled)[b-2o6v042mhf] {
+.btn-primary:hover:not(:disabled)[b-wi8vtu7iah] {
     background-color: #2563eb;
     transform: translateY(-1px);
 }
 
-.alert[b-2o6v042mhf] {
+.alert[b-wi8vtu7iah] {
     border-radius: 12px;
     font-size: 0.9rem;
 }
+/* /Components/Pages/Admin/Dashboard/Home.razor.rz.scp.css */
+/* /Components/Pages/AuthForms/Staff/Login/LoginStaff.razor.rz.scp.css */
+/* Centers the login card on the screen */
+.login-container[b-6vnsq1vwe6] {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f8f9fa; /* Light gray background */
+}
+
+.login-card[b-6vnsq1vwe6] {
+    max-width: 450px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+/* Customizing the input focus to look cleaner */
+.form-control[b-6vnsq1vwe6] {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus[b-6vnsq1vwe6] {
+    box-shadow: 0 0 0 0.25 margin-bottom rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Custom button hover effect */
+.btn-login[b-6vnsq1vwe6] {
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-login:hover[b-6vnsq1vwe6] {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+}
+
+/* Making validation messages pop slightly less aggressively */
+.validation-message[b-6vnsq1vwe6] {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: block;
+}
+/* /Components/Pages/AuthForms/Student/CreateAccount/CreateAccount.razor.rz.scp.css */
+/* Container styling to center the card on the page */
+.auth-container[b-b5sytzauz3] {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom card styling */
+.auth-card[b-b5sytzauz3] {
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.auth-card:hover[b-b5sytzauz3] {
+    transform: translateY(-5px);
+}
+
+/* Polishing the inputs */
+.form-control-lg[b-b5sytzauz3] {
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control-lg:focus[b-b5sytzauz3] {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Primary button styling */
+.btn-primary-custom[b-b5sytzauz3] {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 12px;
+}
+
+.btn-primary-custom:hover[b-b5sytzauz3] {
+    background-color: #0b5ed7;
+}
+
+/* Labels */
+.form-label[b-b5sytzauz3] {
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+/* /Components/Pages/AuthForms/Student/LoginAccount/LoginAccount.razor.rz.scp.css */
 /* /Components/Pages/Classes/AllClasses/AllClasses.razor.rz.scp.css */
 /* Container Animation */
 .fade-in-section[b-1a6t9hog01] {
@@ -624,7 +723,142 @@ main[b-v7p31fhgpr] {
     background-color: #4f46e5;
     transform: translateY(-1px);
 }
-/* /Components/Pages/Faculty/Dashboard/Dashboard.razor.rz.scp.css */
+/* /Components/Pages/Faculty/Dashboard/Home.razor.rz.scp.css */
+/* /Components/Pages/Home.razor.rz.scp.css */
+/* Container styling */
+.landing-wrapper[b-w6eyc6zx8y] {
+    min-height: 100vh;
+
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Hero Section with a modern gradient */
+.hero-section[b-w6eyc6zx8y] {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    padding: 80px 0;
+    margin-bottom: 40px;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero-section h1[b-w6eyc6zx8y] {
+    letter-spacing: -1px;
+}
+
+/* Custom Button */
+.btn-create-new[b-w6eyc6zx8y] {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-create-new:hover[b-w6eyc6zx8y] {
+    background: white;
+    color: #1e3a8a;
+    transform: translateY(-2px);
+}
+
+/* Organization Grid */
+.org-grid[b-w6eyc6zx8y] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Modern Card Styling */
+.org-card[b-w6eyc6zx8y] {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.org-card:hover[b-w6eyc6zx8y] {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: #3b82f6;
+}
+
+/* Circle Icon for Organization */
+.org-icon[b-w6eyc6zx8y] {
+    width: 60px;
+    height: 60px;
+    background: #eff6ff;
+    color: #3b82f6;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.org-card h3[b-w6eyc6zx8y] {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+    color: #1f2937;
+}
+
+.org-card code[b-w6eyc6zx8y] {
+    background: #f3f4f6;
+    color: #6b7280;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.org-footer[b-w6eyc6zx8y] {
+    margin-top: 25px;
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Loading Spinner */
+.custom-spinner[b-w6eyc6zx8y] {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin-b-w6eyc6zx8y 1s linear infinite;
+    margin: 40px auto;
+}
+
+@keyframes spin-b-w6eyc6zx8y {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Empty State */
+.empty-state[b-w6eyc6zx8y] {
+    text-align: center;
+    padding: 60px;
+}
+
+.empty-state img[b-w6eyc6zx8y] {
+    width: 150px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
 /* /Components/Pages/Organization/Create/CreateOrganization.razor.rz.scp.css */
 /* Container Depth */
 .form-card[b-hu2hd8w7bm] {
@@ -684,6 +918,8 @@ main[b-v7p31fhgpr] {
     border-radius: 12px;
     padding: 1rem 1.5rem;
 }
+/* /Components/Pages/Organization/Dashboard/Dashboard.razor.rz.scp.css */
+/* /Components/Pages/Organization/OrganizationDetail/OrganizationDetails.razor.rz.scp.css */
 /* /Components/Pages/Shared/StaffInfoCard/StaffInfoCard.razor.rz.scp.css */
 .user-card[b-f1q4zj9q5m] {
     background: #fff;
@@ -811,3 +1047,4 @@ main[b-v7p31fhgpr] {
     font-weight: 700;
     margin-top: 2px;
 }
+/* /Components/Pages/Student/Dashboard/Dashboard.razor.rz.scp.css */

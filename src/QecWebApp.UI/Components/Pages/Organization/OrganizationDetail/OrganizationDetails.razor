@@ -1,0 +1,19 @@
+@inject IOrganizationApi OrganizationApi
+
+
+<h1>
+
+</h1>
+
+
+
+@code
+{
+   [Parameter] public int OrganizationId { get; set; }
+   protected override async Task OnInitializedAsync()
+   {
+      var response = await OrganizationApi.GetOrganizationById(OrganizationId);
+
+   
+   }
+}

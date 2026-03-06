@@ -16,6 +16,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<Course> Courses { get; set; } = null!;
   public DbSet<TeachingAssignment> TeachingAssignments { get; set; } = null!;
   public DbSet<StudentEnrollment> StudentEnrollments { get; set; } = null!;
+  public DbSet<StudentRequest> StudentRequestsForClassEnrollment { get; set; } = null!;
+
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -28,6 +30,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new CourseConfiguration());
     modelBuilder.ApplyConfiguration(new TeachingAssignmentConfiguration());
     modelBuilder.ApplyConfiguration(new StudentEnrollmentConfiguration());
+    modelBuilder.ApplyConfiguration(new StudentRequestConfiguration());
+
   }
 }
 

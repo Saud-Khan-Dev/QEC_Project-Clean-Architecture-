@@ -4,6 +4,5 @@ public enum Role
 {
   Student,
   Faculty,
-  Hod,
   Admin
 }

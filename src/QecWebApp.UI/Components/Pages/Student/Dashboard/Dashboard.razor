@@ -1,0 +1,12 @@
+@page "/organization/{OrganizationId:int}/student/{StudentId:int}/dasborad"
+
+<h1>The Student Id is -----> @StudentId</h1>
+
+
+@code
+{
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int StudentId { get; set; }
+
+
+}
