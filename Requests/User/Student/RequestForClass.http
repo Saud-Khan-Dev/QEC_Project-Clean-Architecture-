@@ -1,0 +1,8 @@
+POST http://localhost:4999/api/student/make-request-for-class
+Content-Type: application/json
+
+{
+  "organizationId":2002,
+  "classId": 1,
+  "studentId": 1
+}

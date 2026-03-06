@@ -1,0 +1,2 @@
+DELETE  http://localhost:4999/api/faculty/2002/reject-request/1
+Content-Type: application/json

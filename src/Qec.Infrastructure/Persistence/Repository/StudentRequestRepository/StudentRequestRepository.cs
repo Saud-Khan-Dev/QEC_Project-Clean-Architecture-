@@ -7,13 +7,19 @@ namespace Qec.Infrastructure.Persistence.Repository.StudentRequestRepository;
 
 public class StudentRequestRepository(ApplicationDbContext db) : IStudentRequestRepository
 {
-  public async Task<StudentRequest> AddRequestForEnrollment(StudentRequest request)
+  public async Task<StudentRequest?> AddRequestForEnrollment(StudentRequest request)
   {
+    var isExist = await db.StudentRequestsForClassEnrollment.FirstOrDefaultAsync(c => c.ClassId == request.ClassId && c.StudentId == request.StudentId && c.OrganizationId == request.OrganizationId);
+    if (isExist != null)
+    {
+      return null;
+    }
+
     var req = await db.StudentRequestsForClassEnrollment.AddAsync(request);
     return req.Entity;
   }
 
-  public async Task<bool> DeleteRequestForEnrollment(int reqId, int organizationId)
+  public async Task<bool> DeleteRequestForEnrollment(int organizationId, int reqId)
   {
     var studentRequest =
       await db.StudentRequestsForClassEnrollment.FirstOrDefaultAsync(r =>

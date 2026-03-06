@@ -15,12 +15,7 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
 
   public async Task<User?> GetUserByEmpId(int organizationId, string employeeId)
   {
-    var organization = await db.Organizations.AnyAsync(o => o.Id == organizationId);
-    if (!organization)
-    {
-      return null;
-    }
-    var user = await db.Users
+    return await db.Users
       .Include(u => u.Admin)
       .Include(u => u.Faculty)
       .FirstOrDefaultAsync(
@@ -29,49 +24,28 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
           u.Faculty != null && u.Faculty.EmployeeId == employeeId
           )
           );
-    if (user == null)
-    {
-      return null;
-    }
-    return user;
   }
 
 
   public async Task<User?> GetAdminByIdAsync(int organizationId, int adminId)
   {
-    var organization = await db.Organizations.AnyAsync(o => o.Id == organizationId);
-    if (!organization)
-    {
-      return null;
-    }
-    var user = await db.Users
+
+    return await db.Users
       .Where(u => u.Admin != null && u.Admin.Id == adminId && u.OrganizationId == organizationId)
       .Include(u => u.Admin)
       .AsNoTracking()
       .FirstOrDefaultAsync();
-    if (user == null)
-    {
-      return null;
-    }
-    return user;
+
   }
   public async Task<User?> GetFacultyByIdAsync(int organizationId, int facultyId)
   {
-    var organization = await db.Organizations.AnyAsync(o => o.Id == organizationId);
-    if (!organization)
-    {
-      return null;
-    }
-    var user = await db.Users
+
+    return await db.Users
       .Where(u => u.Faculty != null && u.Faculty.Id == facultyId && u.OrganizationId == organizationId)
       .Include(u => u.Faculty)
       .AsNoTracking()
       .FirstOrDefaultAsync();
-    if (user == null)
-    {
-      return null;
-    }
-    return user;
+
   }
 
   public async Task<User> UpdateUser(User user)
@@ -103,5 +77,15 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
       .Include(u => u.Faculty)
       .Include(u => u.Admin)
       .FirstOrDefaultAsync(u => u.Email == email && u.OrganizationId == organizationId);
+  }
+
+  public async Task<User?> GetStudentByIdAsync(int organizationId, int studentId)
+  {
+    return await db.Users
+     .Where(u => u.Student != null && u.Student.Id == studentId && u.OrganizationId == organizationId)
+     .Include(u => u.Student)
+     .AsNoTracking()
+     .FirstOrDefaultAsync();
+
   }
 }

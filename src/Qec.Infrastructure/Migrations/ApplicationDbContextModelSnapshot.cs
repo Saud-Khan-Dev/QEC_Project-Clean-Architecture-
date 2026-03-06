@@ -252,12 +252,7 @@ namespace Qec.Infrastructure.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UserId");
 
                     b.HasIndex("Id", "OrganizationId");
 
@@ -395,15 +390,6 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Class");
 
                     b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("Qec.Domain.Entities.cs.StudentRequest", b =>
-                {
-                    b.HasOne("Qec.Domain.Entities.cs.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.TeachingAssignment", b =>

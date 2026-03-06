@@ -4,11 +4,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.ICourseRepository;
 using Qec.Domain.Repository.IOrganizationRepository;
+using Qec.Domain.Repository.IStudentRequestRepository;
 using Qec.Domain.Repository.IUserRepository;
 using Qec.Infrastructure.Persistence.Data;
 using Qec.Infrastructure.Persistence.Repository.ClassRepository;
 using Qec.Infrastructure.Persistence.Repository.CourseRepository;
 using Qec.Infrastructure.Persistence.Repository.OrganizationRepository;
+using Qec.Infrastructure.Persistence.Repository.StudentRequestRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
 
 namespace Qec.Infrastructure.DependencyInjection;
@@ -24,7 +26,9 @@ public static class DependencyInjection
   services.AddScoped<IUserRepository, UserRepository>();
   services.AddScoped<IOrganizationRepository, OrganizationRepository>();
   services.AddScoped<IClassRepository,ClassRepository>();
-  services.AddScoped<ICourseRepository,CourseRepository>();
+  services.AddScoped<ICourseRepository, CourseRepository>();
+  services.AddScoped<IStudentRequestRepository,StudentRequestRepository>();
+
 
   return services;
  }

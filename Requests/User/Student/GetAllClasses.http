@@ -1,0 +1,2 @@
+GET  http://localhost:4999/api/student/get-classes/2002
+Content-Type: application/json

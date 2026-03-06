@@ -4,8 +4,8 @@ namespace Qec.Domain.Repository.IStudentRequestRepository;
 
 public interface IStudentRequestRepository
 {
-    Task<StudentRequest> AddRequestForEnrollment(StudentRequest request);
+    Task<StudentRequest?> AddRequestForEnrollment(StudentRequest request);
     Task<List<StudentRequest>> GetRequestsForEnrollment(int organizationId, int classId);
-    Task<bool> DeleteRequestForEnrollment(int reqId, int organizationId);
+    Task<bool> DeleteRequestForEnrollment(int organizationId,int reqId);
     Task SaveChangesInStudentRequestTable();
 }
