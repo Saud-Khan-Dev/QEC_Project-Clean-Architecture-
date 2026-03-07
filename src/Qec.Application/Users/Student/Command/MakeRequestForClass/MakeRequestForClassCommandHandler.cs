@@ -19,22 +19,27 @@ public class MakeRequestForClassCommandHandler(IOrganizationRepository organizat
     {
       return Result<RequestForClassResponseDto>.Error("No Organization found");
     }
-    var student = await userRepository.GetStudentByIdAsync(organization.Id, request.Dto.StudentId);
-    if (student == null || student.Student == null)
+    var user = await userRepository.GetStudentByIdAsync(organization.Id, request.Dto.StudentId);
+    if (user == null || user.Student == null)
     {
       return Result<RequestForClassResponseDto>.Error("User not found");
     }
+    
     var classToRequest = await classRepository.GetClassById(organization.Id, request.Dto.ClassId);
     if (classToRequest == null)
     {
       return Result<RequestForClassResponseDto>.Error("No Class found");
     }
-    var requestForClass = new StudentRequest(classToRequest.Id, organization.Id, student.Student.Id);
+    var requestForClass = new StudentRequest(classToRequest.Id, organization.Id, user.Student.Id, request.Dto.StudentName);
     var result = await studentRequestRepository.AddRequestForEnrollment(requestForClass);
     if (result == null)
     {
       return Result<RequestForClassResponseDto>.Error("Already Requested");
     }
+
+    user.Student.IsEnrollmentInPending = true;
+    user.Student.IsEnrollmentRequestAccepted = false;
+    await userRepository.UpdateUser(user);
     await studentRequestRepository.SaveChangesInStudentRequestTable();
     return Result<RequestForClassResponseDto>.Ok(mapper.Map<RequestForClassResponseDto>(result));
   }

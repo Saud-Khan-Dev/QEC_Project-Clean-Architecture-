@@ -14,22 +14,26 @@ public class StudentRequestRepository(ApplicationDbContext db) : IStudentRequest
     {
       return null;
     }
-
     var req = await db.StudentRequestsForClassEnrollment.AddAsync(request);
     return req.Entity;
   }
 
-  public async Task<bool> DeleteRequestForEnrollment(int organizationId, int reqId)
+  public async Task<StudentRequest?> DeleteRequestForEnrollment(int organizationId, int reqId)
   {
     var studentRequest =
       await db.StudentRequestsForClassEnrollment.FirstOrDefaultAsync(r =>
         r.Id == reqId && r.OrganizationId == organizationId);
     if (studentRequest == null)
     {
-      return false;
+      return null;
     }
-    db.StudentRequestsForClassEnrollment.Remove(studentRequest);
-    return true;
+    var deleted = db.StudentRequestsForClassEnrollment.Remove(studentRequest);
+    return deleted.Entity;
+  }
+
+  public async Task<StudentRequest?> GetRequestOfStudentById(int organizationId, int reqId)
+  {
+    return await db.StudentRequestsForClassEnrollment.FirstOrDefaultAsync(r => r.OrganizationId == organizationId && r.Id == reqId);
   }
 
   public async Task<List<StudentRequest>> GetRequestsForEnrollment(int organizationId, int classId)

@@ -4,5 +4,6 @@ Content-Type: application/json
 {
   "organizationId":2002,
   "classId": 1,
-  "studentId": 1
+  "studentId": 1,
+  "studentName":"Asad Khan"
 }

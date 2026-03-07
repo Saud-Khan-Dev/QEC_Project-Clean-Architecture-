@@ -4,5 +4,6 @@ public record RequestForClassResponseDto(
   int Id,
   int OrganizationId,
   int ClassId,
-  int StudentId
+  int StudentId,
+  string StudentName
 );

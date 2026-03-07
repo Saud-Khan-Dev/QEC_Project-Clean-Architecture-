@@ -13,6 +13,7 @@ public interface IUserRepository
   Task<User?> GetStudentByEmail(int organizationId, string email);
   Task<User?> GetStaffByEmail(int organizationId, string email);
   Task<List<User>> GetAllFacultiesByOrgId(int organizationId);
+  Task<List<User>> GetAllStudentsByOrgId(int organizationId);
 
   Task<User> AddAsync(User user);
   Task<User> UpdateUser(User user);

@@ -11,7 +11,6 @@ public class TeachingAssignment
   }
 
   public int Id { get; set; }
-
   public int OrganizationId { get; set; }
   public int FacultyId { get; set; }
   public Faculty Faculty { get; set; } = null!;

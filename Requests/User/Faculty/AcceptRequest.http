@@ -1,0 +1,11 @@
+POST  http://localhost:4999/api/faculty/accpet-request
+Content-Type: application/json
+
+{
+  "organizationId":2002,
+  "classId": 1,
+  "studentId": 1,
+  "reqId":10
+}
+
+

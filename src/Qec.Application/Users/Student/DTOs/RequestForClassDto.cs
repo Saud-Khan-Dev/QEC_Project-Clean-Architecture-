@@ -3,5 +3,6 @@ namespace Qec.Application.Users.Student.DTOs;
 public record RequestForClassDto(
   int OrganizationId,
   int ClassId,
-int StudentId
+  int StudentId,
+  string StudentName
 );

@@ -88,4 +88,11 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
      .FirstOrDefaultAsync();
 
   }
+
+  public async Task<List<User>> GetAllStudentsByOrgId(int organizationId)
+  {
+    var users = await db.Users.Include(f => f.Student).Include(o => o.Organization)
+      .Where(o => o.OrganizationId == organizationId).ToListAsync();
+    return users;
+  }
 }

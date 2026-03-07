@@ -9,5 +9,7 @@ public class ClassRequestConfigs : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<RequestForClassDto, StudentRequest>();
+    config.NewConfig<RequestForClassResponseDto, StudentRequest>();
+
   }
 }
