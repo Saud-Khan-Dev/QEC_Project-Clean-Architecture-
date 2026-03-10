@@ -1,0 +1,62 @@
+.enrolled-class-card[b-gku6l9snvz] {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.enrolled-class-card:hover[b-gku6l9snvz] {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* Status Vertical Strip */
+.card-status-strip[b-gku6l9snvz] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+}
+
+.bg-active[b-gku6l9snvz] { background-color: #40c057; }
+.bg-inactive[b-gku6l9snvz] { background-color: #fa5252; }
+
+/* Icon Box */
+.class-icon[b-gku6l9snvz] {
+    width: 42px;
+    height: 42px;
+    background: #f0f4ff;
+    color: #3b5bdb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Status Badges */
+.status-active[b-gku6l9snvz] { background-color: #ebfbee; color: #2f9e44; }
+.status-inactive[b-gku6l9snvz] { background-color: #fff5f5; color: #e03131; }
+
+.class-title[b-gku6l9snvz] {
+    color: #212529;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.btn-outline-primary[b-gku6l9snvz] {
+    border-color: #edf2ff;
+    background-color: #f8faff;
+    color: #3b5bdb;
+}
+
+.btn-outline-primary:hover[b-gku6l9snvz] {
+    background-color: #3b5bdb;
+    border-color: #3b5bdb;
+    color: white;
+}

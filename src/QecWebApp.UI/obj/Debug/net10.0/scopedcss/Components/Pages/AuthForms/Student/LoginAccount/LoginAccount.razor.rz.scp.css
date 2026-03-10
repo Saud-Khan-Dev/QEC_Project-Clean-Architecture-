@@ -1,0 +1,68 @@
+/* Background wrapper to fill the screen */
+.login-wrapper[b-rw5dfk6lz9] {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #f0f2f5; /* Light subtle grey/blue */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Card Styling */
+.login-card[b-rw5dfk6lz9] {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+/* Icon Styling */
+.login-icon-circle[b-rw5dfk6lz9] {
+    width: 60px;
+    height: 60px;
+    background-color: #e7f0ff;
+    color: #0d6efd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+/* Form Controls */
+.form-control[b-rw5dfk6lz9] {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus[b-rw5dfk6lz9] {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+/* Primary Button */
+.btn-student-primary[b-rw5dfk6lz9] {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.1s active;
+}
+
+.btn-student-primary:hover[b-rw5dfk6lz9] {
+    background-color: #0b5ed7;
+    color: white;
+}
+
+.btn-student-primary:active[b-rw5dfk6lz9] {
+    transform: scale(0.98);
+}
+
+/* Small UI Adjustments */
+.extra-small[b-rw5dfk6lz9] {
+    font-size: 0.75rem;
+}
+
+.text-uppercase[b-rw5dfk6lz9] {
+    letter-spacing: 0.5px;
+}

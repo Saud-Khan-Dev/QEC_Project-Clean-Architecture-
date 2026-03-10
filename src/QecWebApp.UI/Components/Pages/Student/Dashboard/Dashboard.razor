@@ -1,12 +1,94 @@
-@page "/organization/{OrganizationId:int}/student/{StudentId:int}/dasborad"
+@page "/organization/{OrganizationId:int}/student/{StudentId:int}/dashboard"
+@inject NavigationManager Nav
+@inject IStudentApi StudentApi
+@rendermode InteractiveServer
 
-<h1>The Student Id is -----> @StudentId</h1>
+<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
 
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
+                <div class="info-card-wrapper mb-4 shadow-sm rounded-4 overflow-hidden">
+                    <StudentInfoCard OrganizationId="OrganizationId" StudentId="StudentId" />
+                </div>
 
-@code
-{
+                <div class="welcome-banner p-4 rounded-4 shadow-sm bg-white border">
+                    <h6 class="fw-bold text-dark mb-2">Student Portal</h6>
+                    <p class="text-muted small mb-0">Manage your active enrollments and access your class materials
+                        below.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-xl-9">
+                <div class="content-area">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="section-header d-flex align-items-center">
+                            <div class="section-dot bg-primary"></div>
+                            <h5 class="mb-0 ms-2">My Enrolled Classes</h5>
+                        </div>
+                        <button class="btn btn-primary px-4 rounded-pill shadow-sm hover-lift"
+                                @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
+                            <i class="bi bi-plus-lg me-1"></i> Join New Class
+                        </button>
+                    </div>
+
+                    @if (_enrolledClasses == null)
+                    {
+                        <div class="text-center py-5 bg-white rounded-4 border shadow-sm">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-3 text-muted fw-semibold">Fetching your curriculum...</p>
+                        </div>
+                    }
+                    else if (!_enrolledClasses.Any())
+                    {
+                        <div class="empty-state text-center py-5 rounded-4 border border-dashed bg-white shadow-sm">
+                            <div class="icon-circle bg-light mb-3 mx-auto">
+                                <i class="bi bi-journal-x display-5 text-muted"></i>
+                            </div>
+                            <h5 class="text-dark fw-bold">No Enrollments Yet</h5>
+                            <p class="text-muted px-5 mb-4">You haven't joined any classes yet. Start by exploring the available
+                                courses in your organization.</p>
+                                <button class="btn btn-outline-primary px-4 rounded-pill"
+                                        @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
+                                    Browse All Classes
+                                </button>
+                            </div>
+                        }
+                else
+                        {
+                            <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-4">
+                                @foreach (var classItem in _enrolledClasses)
+                                {
+                                    <div class="col">
+                                        <div class="class-card-wrapper h-100">
+                                            <EnrolledClassCard Enrollment="classItem" OnEnterClass="NavigateToClass" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+@code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int StudentId { get; set; }
 
+    private List<EnrolledClassModel>? _enrolledClasses;
 
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await StudentApi.StudentEnrolledIn(OrganizationId, StudentId);
+        _enrolledClasses = response.IsSuccess ? response.Value : new List<EnrolledClassModel>();
+    }
+
+    private void NavigateToClass(int classId)
+    {
+        Nav.NavigateTo($"/organization/{OrganizationId}/class/{classId}");
+    }
 }

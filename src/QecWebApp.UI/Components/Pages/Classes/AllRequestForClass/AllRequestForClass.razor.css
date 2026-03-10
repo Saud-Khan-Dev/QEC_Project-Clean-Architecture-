@@ -1,0 +1,90 @@
+.requests-container {
+    max-width: 1000px;
+}
+
+/* Request Counter Widget */
+.request-count {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.count-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0d6efd;
+    line-height: 1;
+}
+
+.count-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #adb5bd;
+    font-weight: 700;
+}
+
+/* Table Styling */
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: #6c757d;
+    padding: 15px 10px;
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    background: #e9ecef;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #495057;
+    font-size: 0.8rem;
+}
+
+/* Action Buttons */
+.btn-accept {
+    background-color: #ebfbee;
+    color: #2f9e44;
+    border: 1px solid #d3f9d8;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.btn-accept:hover {
+    background-color: #40c057;
+    color: white;
+}
+
+.btn-reject {
+    background-color: #fff5f5;
+    color: #e03131;
+    border: 1px solid #ffe3e3;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.btn-reject:hover {
+    background-color: #fa5252;
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+}
+
+.text-light-gray {
+    color: #dee2e6;
+}

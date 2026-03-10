@@ -1,0 +1,155 @@
+@page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/assign-course"
+@inject ICourseApi CourseApi
+@inject IMapper Mapper
+@inject IFacultyApi FacultyApi
+@inject IClassApi ClassApi
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h3 class="fw-bold text-dark mb-1">Assign Course to Class</h3>
+                    <p class="text-muted small">Select the appropriate course and class to link them.</p>
+                </div>
+
+                <div class="card-body p-4">
+                    @if (isLoading)
+                    {
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-2 text-muted">Loading options...</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @if (!string.IsNullOrEmpty(statusMessage))
+                        {
+                            <div class="alert @(isError ? "alert-danger" : "alert-success") border-0 shadow-sm mb-4">
+                                @statusMessage
+                            </div>
+                        }
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Select Course</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-book text-primary"></i></span>
+                                    <select class="form-select border-start-0 bg-light" @bind="assignmentModel.CourseId">
+                                        <option value="0">-- Choose a Course --</option>
+                                        @foreach (var course in courses)
+                                        {
+                                            <option value="@course.Id">@course.CourseTitle</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Select Class</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i
+                                        class="bi bi-mortarboard text-primary"></i></span>
+                                        <select class="form-select border-start-0 bg-light" @bind="assignmentModel.ClassId">
+                                            <option value="0">-- Choose a Class --</option>
+                                            @foreach (var cls in classes)
+                                            {
+                                                <option value="@cls.Id">@cls.ClassName</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5">
+                                    <button class="btn btn-light px-4 fw-semibold rounded-3" @onclick="Cancel">
+                                        Cancel
+                                    </button>
+                                    <button class="btn btn-primary px-5 fw-semibold rounded-3 shadow-sm" @onclick="HandleAssignment"
+                                            disabled="@(isSubmitting || assignmentModel.CourseId == 0 || assignmentModel.ClassId == 0)">
+                                        @if (isSubmitting)
+                                        {
+                                            <span class="spinner-border spinner-border-sm me-2"></span>
+                                        }
+                                        Assign Course
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+@code {
+    [Parameter] public int FacultyId { get; set; }
+    [Parameter] public int OrganizationId { get; set; }
+
+    private AssignCourseToClassModel assignmentModel = new();
+    private List<CourseResponseModel> courses = new();
+    private List<ClassResponseModel> classes = new();
+
+    private bool isLoading = true;
+    private bool isSubmitting = false;
+    private string? statusMessage;
+    private bool isError = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Set initial IDs in model
+        assignmentModel.OrganizationId = OrganizationId;
+        assignmentModel.FacultyId = FacultyId;
+
+        var coursesResponse = await CourseApi.GetAllCourseByCreatedById(OrganizationId, FacultyId);
+        var classesResponse = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+
+        if (coursesResponse.IsSuccess && classesResponse.IsSuccess)
+        {
+            courses = coursesResponse.Value ?? new();
+            classes = classesResponse.Value ?? new();
+        }
+        else
+        {
+            statusMessage = "Error loading data. Please try again.";
+            isError = true;
+        }
+
+        isLoading = false;
+    }
+
+    private async Task HandleAssignment()
+    {
+        isSubmitting = true;
+        statusMessage = null;
+
+
+
+        var request = Mapper.Map<AssignCourseToClassRequest>(assignmentModel);
+
+
+
+        var result = await FacultyApi.AssignCourseToClass(request);
+
+        if (result.IsSuccess)
+        {
+            statusMessage = "Course assigned to class successfully!";
+            isError = false;
+            // Optionally redirect after a short delay
+            // await Task.Delay(1500);
+            // Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/dashboard");
+        }
+        else
+        {
+            statusMessage = result.Message;
+            isError = true;
+        }
+
+        isSubmitting = false;
+    }
+
+    private void Cancel()
+    {
+        Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/dashboard");
+    }
+}

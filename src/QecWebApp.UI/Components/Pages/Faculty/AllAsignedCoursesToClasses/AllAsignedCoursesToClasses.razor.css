@@ -1,0 +1,48 @@
+/* Custom Icon Boxes */
+.icon-box-sm {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.bg-blue-subtle { background-color: #e7f5ff; }
+.bg-purple-subtle { background-color: #f3f0ff; }
+.text-purple { color: #7950f2; }
+
+/* Table Styling */
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: #6c757d;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Empty State */
+.border-dashed {
+    border: 2px dashed #dee2e6 !important;
+}
+
+.btn-outline-danger {
+    border-color: #ffc9c9;
+    color: #fa5252;
+}
+
+.btn-outline-danger:hover {
+    background-color: #fa5252;
+    border-color: #fa5252;
+}

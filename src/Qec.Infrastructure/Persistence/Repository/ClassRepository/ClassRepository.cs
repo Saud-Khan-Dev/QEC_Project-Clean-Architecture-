@@ -33,7 +33,7 @@ public class ClassRepository(ApplicationDbContext db) : IClassRepository
     return await db.Classes.Where(c => c.CreatedById == facultyId && c.OrganizationId == organizationId).ToListAsync();
   }
 
-  public async Task<List<Class>> GetAllClassesById(int organizationId)
+  public async Task<List<Class>> GetAllClassesByOrgId(int organizationId)
   {
     return await db.Classes.Where(c => c.OrganizationId == organizationId).ToListAsync();
   }

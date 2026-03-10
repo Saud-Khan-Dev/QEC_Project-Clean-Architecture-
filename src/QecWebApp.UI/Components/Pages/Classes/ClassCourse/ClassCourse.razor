@@ -1,0 +1,138 @@
+@page "/organization/{OrganizationId:int}/class/{ClassId:int}"
+@rendermode InteractiveServer
+@inject ICourseApi CourseApi
+
+<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
+                @if (course != null)
+                {
+                    <div class="course-info-card p-4 rounded-4 shadow-sm bg-white border">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="course-icon-bg shadow-sm">
+                                <i class="bi bi-book-half text-primary"></i>
+                            </div>
+                            <div class="ms-3">
+                                <span class="text-uppercase text-muted fw-bold"
+                                      style="font-size: 0.7rem; letter-spacing: 1px;">Course Details</span>
+                                <h5 class="fw-bold text-dark mb-0">@course.CourseTitle</h5>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-4">@course.Description</p>
+
+                        <div class="syllabus-stats bg-light p-3 rounded-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small"><i class="bi bi-clock me-2"></i>Lectures</span>
+                                <span class="fw-bold small">@course.LectureHours hrs</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small"><i class="bi bi-cpu me-2"></i>Lab Work</span>
+                                <span class="fw-bold small">@course.LabHours hrs</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted small"><i class="bi bi-info-circle me-2"></i>Type</span>
+                                <span
+                                    class="badge @(course.IsElective ? "bg-warning-subtle text-warning" : "bg-primary-subtle text-primary") rounded-pill">
+                                    @(course.IsElective ? "Elective" : "Core")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="support-box mt-4 p-3 rounded-4 bg-primary text-white shadow-sm">
+                    <h6 class="fw-bold mb-1 small"><i class="bi bi-question-circle me-2"></i>Need Help?</h6>
+                    <p class="mb-0" style="font-size: 0.75rem; opacity: 0.9;">Contact your faculty member if you cannot
+                        access specific resources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-xl-9">
+                <div class="content-area">
+
+                    <div class="section-header d-flex align-items-center mb-4">
+                        <div class="section-dot bg-primary"></div>
+                        <h5 class="mb-0 ms-2 text-uppercase fw-bold" style="font-size: 0.8rem; letter-spacing: 1px;">
+                            Classroom Material</h5>
+                        </div>
+
+                        @if (course == null && string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="text-center py-5">
+                                <div class="spinner-grow text-primary" role="status"></div>
+                                <p class="mt-3 text-muted">Syncing classroom data...</p>
+                            </div>
+                        }
+                        else if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="alert alert-soft-danger rounded-4 border-0 d-flex align-items-center">
+                                <i class="bi bi-exclamation-octagon-fill me-3 fs-4"></i>
+                                <div>@errorMessage</div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item p-4 border-bottom-0 hover-bg">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <div class="file-icon bg-danger-subtle text-danger me-3">
+                                                    <i class="bi bi-file-earmark-pdf"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 fw-bold text-dark">Course Syllabus.pdf</h6>
+                                                    <span class="text-muted small">Updated 2 days ago • 1.2 MB</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-light rounded-circle border shadow-sm">
+                                                <i class="bi bi-download"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="list-group-item p-4 border-top hover-bg">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <div class="file-icon bg-primary-subtle text-primary me-3">
+                                                    <i class="bi bi-play-circle"></i>
+                                                </div>
+                                                <div>
+                                                    <h6 class="mb-1 fw-bold text-dark">Lecture 01 - Intro to OOP</h6>
+                                                    <span class="text-muted small">Video Lesson • 45 mins</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-primary btn-sm px-3 rounded-pill">
+                                                Watch Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int ClassId { get; set; }
+
+    private CourseResponseModel? course;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await CourseApi.GetCourseByClassId(OrganizationId, ClassId);
+
+        if (result.IsSuccess)
+            course = result.Value;
+        else
+            errorMessage = result.Message;
+    }
+}

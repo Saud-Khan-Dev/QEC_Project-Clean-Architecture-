@@ -7,6 +7,7 @@ using Qec.Application.Course.Command.DeleteCourse;
 using Qec.Application.Course.Command.UpdateCourse;
 using Qec.Application.Course.DTOs;
 using Qec.Application.Course.Query.GetAllCoursesByCreatorId;
+using Qec.Application.Course.Query.GetCourseByClassId;
 using Qec.Application.Course.Query.GetCourseById;
 using Qec.Contract.Course.DTOs;
 
@@ -43,6 +44,17 @@ namespace Qec.WebApi.Controllers
         public async Task<IActionResult> GetAllCourseByCreatedById([FromRoute] int organizatioId, [FromRoute] int createdById)
         {
             var result = await mediator.Send(new GetAllCoursesByCreatorIdQuery(organizatioId, createdById));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [HttpGet("get-all-class-course/{organizatioId}/{classId}")]
+        public async Task<IActionResult> GetAllCourseByClassById([FromRoute] int organizatioId, [FromRoute] int classId)
+        {
+            var result = await mediator.Send(new GetCourseByClassIdQuery(organizatioId, classId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

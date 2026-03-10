@@ -16,6 +16,6 @@ public class StaffMappingConfig : IRegister
       .Map(dest => dest.Dto, src => src);
     config.NewConfig<StaffLoginRequest,StaffLoginQuery>()
       .Map(dest => dest.Dto, src => src);
-    ;
+    
   }
 }

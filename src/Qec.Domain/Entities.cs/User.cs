@@ -11,7 +11,6 @@ public class User
   public string Email { get; private set; } = null!;
   public string PasswordHash { get; private set; } = null!;
   public Role Role { get; private set; }
-
   public bool IsActive { get; set; } = true;
   public string? PhoneNumber { get; set; }
   public string? Gender { get; set; }

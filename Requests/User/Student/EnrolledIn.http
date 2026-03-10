@@ -1,0 +1,2 @@
+GET http://localhost:4999/api/student/enrolled-in-classes/2002/1
+Content-Type: application/json

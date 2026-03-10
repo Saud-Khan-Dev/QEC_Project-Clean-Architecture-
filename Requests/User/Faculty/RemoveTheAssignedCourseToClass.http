@@ -1,0 +1,2 @@
+DELETE  http://localhost:4999/api/faculty/2002/1/remove-assigned-course-to-class
+Content-Type: application/json

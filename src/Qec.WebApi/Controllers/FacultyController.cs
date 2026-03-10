@@ -2,11 +2,15 @@ using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Users.Faculty.Command.AcceptStudentRequest;
+using Qec.Application.Users.Faculty.Command.AssignCourseToClass;
 using Qec.Application.Users.Faculty.Command.RejectStudentRequest;
+using Qec.Application.Users.Faculty.Command.RemoveTheAssignedCourseToClass;
 using Qec.Application.Users.Faculty.Query.GetAllFacultiesByOrgIdQuery;
 using Qec.Application.Users.Faculty.Query.GetAllRequestForClass;
+using Qec.Application.Users.Faculty.Query.GetAssignedCoursesToClass;
 using Qec.Application.Users.Faculty.Query.GetFacultyByIdQuery;
 using Qec.Contract.ClassRequest.DTOs;
+using Qec.Contract.User.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
@@ -65,6 +69,40 @@ namespace Qec.WebApi.Controllers
         public async Task<IActionResult> RejectRequest([FromRoute] int organizationId, [FromRoute] int reqId)
         {
             var result = await mediator.Send(new RejectStudentRequestCommand(organizationId, reqId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [HttpPost("assign-course-to-class")]
+        public async Task<IActionResult> AssignCourseToClass([FromBody] AssignCourseToClassRequest request)
+        {
+            var command = mapper.Map<AssignCourseToClassCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpGet("{organizationId}/{facultyId}/assigned-courses-to-class")]
+        public async Task<IActionResult> AssignedCourseToClass([FromRoute] int organizationId, [FromRoute] int facultyId)
+        {
+            var result = await mediator.Send(new GetAssignedCoursesToClassQuery(organizationId, facultyId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [HttpDelete("{organizationId}/{assignmentId}/remove-assigned-course-to-class")]
+        public async Task<IActionResult> RemoveAssignedCourseToClass([FromRoute] int organizationId, [FromRoute] int assignmentId)
+        {
+
+            var result = await mediator.Send(new RemoveTheAssignedCourseToClassCommand(organizationId, assignmentId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

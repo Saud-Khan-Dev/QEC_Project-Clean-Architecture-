@@ -1,0 +1,118 @@
+.student-card-container {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header & Avatar (Matches your reference image) */
+.header-blue {
+    background: linear-gradient(135deg, #3b5bdb 0%, #4c6ef5 100%);
+    height: 110px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    margin-top: -55px;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #3b5bdb;
+    border: 4px solid white;
+}
+
+/* Body Content */
+.card-body-custom {
+    padding: 20px 24px 32px;
+    text-align: center;
+}
+
+.student-name {
+    font-weight: 800;
+    color: #1a1b1e;
+    margin-bottom: 2px;
+}
+
+.student-email {
+    color: #909296;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Badges */
+.badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.custom-badge {
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.role-badge { background-color: #edf2ff; color: #4263eb; }
+.status-badge.active { background-color: #ebfbee; color: #2f9e44; }
+.status-badge.inactive { background-color: #fff5f5; color: #e03131; }
+
+/* The Multi-Property Grid */
+.info-grid {
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two column layout */
+    gap: 16px;
+    padding: 20px;
+    text-align: left;
+}
+
+.info-group label {
+    display: block;
+    color: #adb5bd;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.info-group span {
+    color: #212529;
+    font-weight: 700;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.full-width {
+    grid-column: span 2; /* Spans across both columns */
+    border-top: 1px solid #e9ecef;
+    padding-top: 12px;
+}
+
+.loading-placeholder {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+

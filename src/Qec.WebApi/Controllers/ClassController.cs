@@ -7,6 +7,7 @@ using Qec.Application.Class.Command.Delete;
 using Qec.Application.Class.Command.Update;
 using Qec.Application.Class.DTOs;
 using Qec.Application.Class.Query.GetAllClassByFacultyId;
+using Qec.Application.Class.Query.GetAllClassesByOrgId;
 using Qec.Application.Class.Query.GetClassById;
 using Qec.Contract.Class.DTOs;
 
@@ -35,6 +36,17 @@ namespace Qec.WebApi.Controllers
             var result = await mediator.Send(new GetAllClassByFacultyIdQuery(facultyId, organizationId));
 
 
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpGet("{organizationId}/all-classes")]
+        public async Task<IActionResult> GetAllClassesbyOrgId([FromRoute] int facultyId, [FromRoute] int organizationId)
+        {
+            var result = await mediator.Send(new GetAllClassesByOrgIdQuery(organizationId));
 
             if (!result.IsSuccess)
             {

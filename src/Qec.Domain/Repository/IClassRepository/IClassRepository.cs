@@ -7,7 +7,7 @@ namespace Qec.Domain.Repository.IClassRepository
     Task<Class> AddClass(Class classReq);
     Task<Class?> GetClassById(int organizationId, int classId);
     Task<List<Class>> GetAllClassesByFacultyId(int organizationId, int facultyId);
-    Task<List<Class>> GetAllClassesById(int organizationId);
+    Task<List<Class>> GetAllClassesByOrgId(int organizationId);
 
     Task<Class?> UpdateClass(int organizationId, int classId, Class classReq);
     Task<bool> DeleteClass(int organizationId, int classId);

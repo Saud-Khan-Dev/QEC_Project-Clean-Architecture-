@@ -2,7 +2,8 @@ using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Users.Student.Command.MakeRequestForClass;
-using Qec.Application.Users.Student.Query.GetAllClasses;
+using Qec.Application.Users.Student.Query.GetEnrolledInClass;
+using Qec.Application.Users.Student.Query.GetStudentById;
 using Qec.Contract.ClassRequest.DTOs;
 
 namespace Qec.WebApi.Controllers
@@ -11,11 +12,10 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class StudentController(IMediator mediator, IMapper mapper) : ControllerBase
     {
-        [HttpGet("get-classes/{organizationId}")]
-        public async Task<IActionResult> GetAllClasses([FromRoute] int organizationId)
+        [HttpGet("{organizationId}/{studentId}")]
+        public async Task<IActionResult> GetStudentById([FromRoute] int organizationId, [FromRoute] int studentId)
         {
-            var command = new GetAllClassesQuery(organizationId);
-            var result = await mediator.Send(command);
+            var result = await mediator.Send(new GetStudentByIdQuery(organizationId, studentId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -23,7 +23,16 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [HttpGet("enrolled-in-classes/{organizationId}/{studentId}")]
+        public async Task<IActionResult> GetEnrolledClasses([FromRoute] int organizationId, [FromRoute] int studentId)
+        {
+            var result = await mediator.Send(new GetEnrolledInClassQuery(organizationId, studentId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
 
         [HttpPost("make-request-for-class")]
         public async Task<IActionResult> MakeRequestForClass([FromBody] RequestForClassRequest request)

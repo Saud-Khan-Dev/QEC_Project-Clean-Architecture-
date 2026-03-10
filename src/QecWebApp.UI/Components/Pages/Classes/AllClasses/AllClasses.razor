@@ -1,6 +1,4 @@
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/all-class"
-@using System.Text.Json
-@using QecWebApp.UI.Models.Staff
 @rendermode InteractiveServer
 @inject IClassApi ClassApi
 @inject NavigationManager Navigation
@@ -18,14 +16,14 @@
         </a>
     </div>
 
-    @if (!string.IsNullOrEmpty(statusMessage))
+    @if (!string.IsNullOrEmpty(_statusMessage))
     {
-        <div class="alert @statusClass alert-dismissible fade-in-section border-0 shadow-sm mb-4" role="alert">
+        <div class="alert @_statusClass alert-dismissible fade-in-section border-0 shadow-sm mb-4" role="alert">
             <div class="d-flex align-items-center">
-                <i            class="bi @(statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
-                <div>@statusMessage</div>
+                <i            class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
+                <div>@_statusMessage</div>
             </div>
-            <button type="button" class="btn-close" @onclick="() => statusMessage = null"></button>
+            <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
         </div>
     }
 
@@ -42,7 +40,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if (!isLoading && _models.Any())
+                        @if (!_isLoading && _models.Any())
                         {
                             @foreach (var cls in _models)
                             {
@@ -60,22 +58,32 @@
                                         <span class="badge bg-light text-dark border">@cls.OrganizationId</span>
                                     </td>
                                     <td class="text-center text-muted small">User #@cls.CreatedById</td>
-                                    <td class="pe-4 text-end">
-                                        <div class="btn-group">
-                                            <a href="/org/@OrganizationId/faculty/@FacultyId/class/@cls.Id/edit"
-                                                   class="btn btn-sm btn-light border-0" title="Edit">
-                                                <i class="bi bi-pencil-square text-primary"></i>
-                                            </a>
-                                            <button @onclick="@(()=>DeleteClass(cls.OrganizationId,cls.Id))" class="btn btn-sm btn-light border-0"
-                                                    disabled="@isDeleting" title="Delete">
-                                                <i class="bi bi-trash3 text-danger"></i>
-                                            </button>
-                                        </div>
-                                    </td>
+                                  <td class="pe-4 text-end">
+    <div class="btn-group shadow-sm rounded-3 overflow-hidden">
+        <a href="/org/@OrganizationId/faculty/@FacultyId/class/@cls.Id/edit"
+           class="btn btn-sm btn-light border-0" 
+           title="Edit Class Details">
+            <i class="bi bi-pencil-square text-primary"></i>
+        </a>
+
+        <a href="/org/@OrganizationId/class/@cls.Id/all-requests"
+           class="btn btn-sm btn-light border-0" 
+           title="View Enrollment Requests">
+            <i class="bi bi-person-plus-fill text-info"></i>
+        </a>
+
+        <button @onclick="@(()=>DeleteClass(cls.OrganizationId,cls.Id))" 
+                class="btn btn-sm btn-light border-0"
+                disabled="@_isDeleting" 
+                title="Delete Class">
+            <i class="bi bi-trash3 text-danger"></i>
+        </button>
+    </div>
+</td>
                                 </tr>
                             }
                         }
-                        else if (isLoading)
+                        else if (_isLoading)
                         {
                             <tr>
                                 <td colspan="4" class="text-center py-5">
@@ -105,11 +113,11 @@
     [Parameter] public int FacultyId { get; set; }
 
     private List<ClassResponseModel> _models = new();
-    private bool isLoading = true;
-    private bool isDeleting = false;
+    private bool _isLoading = true;
+    private bool _isDeleting ;
 
-    private string? statusMessage;
-    private string statusClass = "";
+    private string? _statusMessage;
+    private string _statusClass = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -118,7 +126,7 @@
 
     private async Task LoadClasses()
     {
-        isLoading = true;
+        _isLoading = true;
         var response = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
         if (response.IsSuccess)
         {
@@ -128,14 +136,14 @@
         {
             ShowMessage(response.Message, false);
         }
-        isLoading = false;
+        _isLoading = false;
     }
 
 
 
     private async Task DeleteClass(int orgId, int classId)
     {
-        isDeleting = true;
+        _isDeleting = true;
 
         var response = await ClassApi.DeleteClass(orgId, classId);
 
@@ -148,18 +156,18 @@
         {
             ShowMessage(response.Message, false);
         }
-        isDeleting = false;
+        _isDeleting = false;
     }
 
     private void ShowMessage(string message, bool isSuccess)
     {
-        statusMessage = message;
-        statusClass = isSuccess ? "alert-success text-success" : "alert-danger text-danger";
+        _statusMessage = message;
+        _statusClass = isSuccess ? "alert-success text-success" : "alert-danger text-danger";
 
         // Auto-hide message after 4 seconds
         Task.Delay(4000).ContinueWith(_ =>
         {
-            statusMessage = null;
+            _statusMessage = null;
             InvokeAsync(StateHasChanged);
         });
     }

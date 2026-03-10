@@ -78,6 +78,14 @@ build_metadata.AdditionalFiles.CssScope = b-rw5dfk6lz9
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0FsbENsYXNzZXMvQWxsQ2xhc3Nlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-1a6t9hog01
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/AllRequestForClass/AllRequestForClass.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0FsbFJlcXVlc3RGb3JDbGFzcy9BbGxSZXF1ZXN0Rm9yQ2xhc3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-yl4qym5kxe
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/ClassCourse/ClassCourse.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0NsYXNzQ291cnNlL0NsYXNzQ291cnNlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-m6xyexiah3
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/ClassDetails/ClassDetails.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0NsYXNzRGV0YWlscy9DbGFzc0RldGFpbHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-8v967r8p4c
@@ -93,6 +101,14 @@ build_metadata.AdditionalFiles.CssScope = b-4uz4wkd40o
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Course/CreateCourseForm/CreateCourseForm.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Db3Vyc2UvQ3JlYXRlQ291cnNlRm9ybS9DcmVhdGVDb3Vyc2VGb3JtLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-2jj2t23yxj
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzL0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-j5nggz2jjx
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/AssignCourseToClass/AssignCourseToClass.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0Fzc2lnbkNvdXJzZVRvQ2xhc3MvQXNzaWduQ291cnNlVG9DbGFzcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-yrnn70y85m
 
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/Dashboard/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0Rhc2hib2FyZC9Ib21lLnJhem9y
@@ -118,6 +134,18 @@ build_metadata.AdditionalFiles.CssScope = b-2ngpo4wrv0
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TaGFyZWQvU3RhZmZJbmZvQ2FyZC9TdGFmZkluZm9DYXJkLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-f1q4zj9q5m
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/AllClasses/AllClass.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L0FsbENsYXNzZXMvQWxsQ2xhc3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-i0ql33ixi8
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/Dashboard/Dashboard.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L0Rhc2hib2FyZC9EYXNoYm9hcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-3ytcq3wt23
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/EnrolledClassCard/EnrolledClassCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L0Vucm9sbGVkQ2xhc3NDYXJkL0Vucm9sbGVkQ2xhc3NDYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-gku6l9snvz
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/StudentInfoCard/StudentInfoCard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L1N0dWRlbnRJbmZvQ2FyZC9TdHVkZW50SW5mb0NhcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-yhbdtq09ob

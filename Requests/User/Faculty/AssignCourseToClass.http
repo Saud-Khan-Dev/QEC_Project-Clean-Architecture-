@@ -1,0 +1,9 @@
+POST http://localhost:4999/api/faculty/assign-course-to-class
+Content-Type: application/json
+
+{
+  "organizationId": 2002,
+  "facultyId": 1002,
+  "courseId": 2,
+  "classId": 1
+}

@@ -55,3 +55,18 @@
 .card[b-1a6t9hog01] {
     border: 1px solid rgba(0,0,0,.05) !important;
 }
+.btn-group[b-1a6t9hog01] {
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.btn-group .btn:hover[b-1a6t9hog01] {
+    background-color: #e9ecef;
+    transform: scale(1.05); /* Slight pop effect */
+    transition: all 0.2s ease;
+}
+
+/* Add a vertical divider between buttons */
+.btn-group .btn:not(:last-child)[b-1a6t9hog01] {
+    border-right: 1px solid #dee2e6 !important;
+}

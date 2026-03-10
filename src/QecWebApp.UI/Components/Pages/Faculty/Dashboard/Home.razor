@@ -2,26 +2,114 @@
 @rendermode InteractiveServer
 @inject NavigationManager Nav
 
-<div>
-    <StaffInfoCard OrganizationId="OrganizationId" Role="@Role" StaffId="FacultyId" />
-</div>
+<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
 
-<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/class/create"))">Create
-    Class</button>
-    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">All Classes
-    </button>
-    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/all-courses/{FacultyId}"))">All
-        Course
-    </button>
-    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/create-course/{FacultyId}"))">Create
-        Course
-    </button>
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
+                <div class="info-card-wrapper mb-4">
+                    <StaffInfoCard OrganizationId="OrganizationId" Role="@Role" StaffId="FacultyId" />
+                </div>
 
-@code
-{
-    [Parameter]
-    public int OrganizationId { get; set; }
-    [Parameter]
-    public int FacultyId { get; set; }
+                <div class="quick-summary p-4 rounded-4 shadow-sm bg-white border">
+                    <h6 class="fw-bold text-dark mb-2">Faculty Hub</h6>
+                    <p class="text-muted small">Manage your academic schedule, curriculum, and class assignments from
+                        one central location.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-xl-9">
+                <div class="action-grid-container">
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="section-title"><i class="bi bi-mortarboard-fill me-2 text-primary"></i>Class
+                                Management</h5>
+                            </div>
+                            <div class="col-md-6 col-xxl-4 mb-3">
+                                <div class="action-card h-100"
+                                     @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/class/create"))">
+                                    <div class="icon-wrapper bg-primary-subtle text-primary">
+                                        <i class="bi bi-plus-circle-dotted"></i>
+                                    </div>
+                                    <h6>Create Class</h6>
+                                    <p>Set up a new student group or section.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xxl-4 mb-3">
+                                <div class="action-card h-100"
+                                     @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">
+                                    <div class="icon-wrapper bg-info-subtle text-info">
+                                        <i class="bi bi-collection"></i>
+                                    </div>
+                                    <h6>All Classes</h6>
+                                    <p>View and manage your existing classes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="section-title"><i class="bi bi-book-half me-2 text-success"></i>Course & Curriculum
+                                </h5>
+                            </div>
+                            <div class="col-md-6 col-xxl-4 mb-3">
+                                <div class="action-card h-100"
+                                     @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/create-course/{FacultyId}"))">
+                                    <div class="icon-wrapper bg-success-subtle text-success">
+                                        <i class="bi bi-journal-plus"></i>
+                                    </div>
+                                    <h6>Create Course</h6>
+                                    <p>Design a new course curriculum.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xxl-4 mb-3">
+                                <div class="action-card h-100"
+                                     @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/course/all-courses/{FacultyId}"))">
+                                    <div class="icon-wrapper bg-warning-subtle text-warning">
+                                        <i class="bi bi-journals"></i>
+                                    </div>
+                                    <h6>Course Library</h6>
+                                    <p>Browse available course materials.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <h5 class="section-title"><i class="bi bi-calendar-check me-2 text-indigo"></i>Planning &
+                                    Assignments</h5>
+                                </div>
+                                <div class="col-md-6 col-xxl-4 mb-3">
+                                    <div class="action-card featured h-100"
+                                         @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assign-course"))">
+                                        <div class="icon-wrapper bg-primary text-white">
+                                            <i class="bi bi-link-45deg"></i>
+                                        </div>
+                                        <h6>Assign Course</h6>
+                                        <p>Link a course to a specific class.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-xxl-4 mb-3">
+                                    <div class="action-card h-100"
+                                         @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assigned-courses"))">
+                                        <div class="icon-wrapper bg-secondary-subtle text-secondary">
+                                            <i class="bi bi-eye"></i>
+                                        </div>
+                                        <h6>View Assignments</h6>
+                                        <p>Review active class pairings.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int FacultyId { get; set; }
     private string Role { get; } = Roles.Faculty;
 }

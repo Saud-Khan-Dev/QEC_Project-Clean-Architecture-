@@ -15,7 +15,9 @@ public static class DependencyInjection
     services.AddScoped<IClassApi, ClassApi>();
     services.AddScoped<IFacultyApi, FacultyApi>();
     services.AddScoped<ICourseApi, CourseApi>();
-    services.AddScoped<IAuthApi,AuthApi>();
+    services.AddScoped<IAuthApi, AuthApi>();
+    services.AddScoped<IStudentApi, StudentApi>();
+
     services.AddScoped(_ => new HttpClient
     {
       BaseAddress = new Uri(baseUrl)

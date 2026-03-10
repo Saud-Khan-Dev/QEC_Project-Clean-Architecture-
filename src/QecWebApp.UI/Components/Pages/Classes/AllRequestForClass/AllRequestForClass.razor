@@ -1,0 +1,179 @@
+@page "/org/{OrganizationId:int}/class/{ClassId:int}/all-requests"
+@rendermode InteractiveServer
+@inject IMapper Mapper
+@inject IFacultyApi FacultyApi
+
+<div class="requests-container container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Student Enrollment Requests</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item text-primary">Org #@OrganizationId</li>
+                    <li class="breadcrumb-item active">Class #@ClassId</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="request-count shadow-sm">
+            <span class="count-number">@(requests?.Count ?? 0)</span>
+            <span class="count-label">Pending</span>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <div class="alert alert-success shadow-sm border-0 d-flex align-items-center mb-3">
+            <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+            @successMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger shadow-sm border-0 d-flex align-items-center mb-3">
+            <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
+            @errorMessage
+        </div>
+    }
+
+    @if (requests == null && string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-3 text-muted">Fetching requests...</p>
+        </div>
+    }
+    else if (requests != null && !requests.Any())
+    {
+        <div class="empty-state text-center py-5 shadow-sm rounded-4">
+            <i class="bi bi-inbox display-1 text-light-gray mb-3"></i>
+            <h4 class="fw-bold text-dark">No Pending Requests</h4>
+            <p class="text-muted">All students are caught up for this class.</p>
+        </div>
+    }
+    else if (requests != null)
+    {
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Request ID</th>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var request in requests)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">#@request.Id</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-3">
+                                            @request.StudentName[0]
+                                        </div>
+                                        <span class="fw-semibold">@request.StudentName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        ID: @request.StudentId
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group gap-2">
+                                        <button class="btn btn-accept rounded-3 px-3" @onclick="() => AcceptRequest(request)">
+                                            <i class="bi bi-check-lg me-1"></i> Accept
+                                        </button>
+
+                                        <button class="btn btn-reject rounded-3 px-3"
+                                                @onclick="() => RejectRequest(request.Id)">
+                                            <i class="bi bi-x-lg me-1"></i> Reject
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+
+    [Parameter] public int ClassId { get; set; }
+    [Parameter] public int OrganizationId { get; set; }
+
+    private List<AllRequestsForClassResponseModel>? requests;
+    private string? errorMessage;
+    private string? successMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await FacultyApi.GetAllRequestForClass(OrganizationId, ClassId);
+
+        if (response.IsSuccess)
+        {
+            requests = response.Value;
+        }
+        else
+        {
+            errorMessage = response.Message;
+        }
+    }
+
+    private async Task AcceptRequest(AllRequestsForClassResponseModel request)
+    {
+        successMessage = null;
+        errorMessage = null;
+
+        var acceptModel = new AcceptRequestForClassModel()
+        {
+            OrganizationId = OrganizationId,
+            ClassId = ClassId,
+            StudentId = request.StudentId,
+            ReqId = request.Id
+        };
+
+        var result = Mapper.Map<AcceptClassRequest>(acceptModel);
+
+        var response = await FacultyApi.AcceptRequestForClass(result);
+
+        if (response.IsSuccess)
+        {
+            successMessage = "Request accepted successfully.";
+            requests?.Remove(request);
+        }
+        else
+        {
+            errorMessage = response.Message;
+        }
+    }
+
+    private async Task RejectRequest(int requestId)
+    {
+        successMessage = null;
+        errorMessage = null;
+
+        var response = await FacultyApi.RejectRequestForClass(OrganizationId, requestId);
+
+        if (response.IsSuccess)
+        {
+            successMessage = "Request rejected successfully.";
+
+            var req = requests?.FirstOrDefault(x => x.Id == requestId);
+            if (req != null)
+            {
+                requests?.Remove(req);
+            }
+        }
+        else
+        {
+            errorMessage = response.Message;
+        }
+    }
+}

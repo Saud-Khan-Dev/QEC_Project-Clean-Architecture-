@@ -65,6 +65,32 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
       // api/class/2002/1002/all-classes
       var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/{facultyId}/all-classes");
 
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<ClassResponseModel>>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<ClassResponseModel>>>() ?? ApiResult<List<ClassResponseModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<ClassResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<ClassResponseModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<List<ClassResponseModel>>> GetAllClassByOrgId(int organizationId)
+  {
+    try
+    {
+
+      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/all-classes");
+
 
       if (!response.IsSuccessStatusCode)
       {

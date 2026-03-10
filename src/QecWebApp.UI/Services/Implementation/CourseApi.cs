@@ -81,6 +81,30 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
+  public async Task<ApiResult<CourseResponseModel>> GetCourseByClassId(int organizatioId, int classId)
+  {
+    try
+    {
+      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-all-class-course/{organizatioId}/{classId}");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<CourseResponseModel>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<CourseResponseModel>>() ?? ApiResult<CourseResponseModel>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<CourseResponseModel>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<CourseResponseModel>.Error("An unexpected error occurred");
+
+    }
+  }
+
   public async Task<ApiResult<CourseResponseModel>> GetCourseById(int organizatioId, int courseId)
   {
     try
