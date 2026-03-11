@@ -1,72 +1,74 @@
-/* Container Animation */
-.fade-in-section {
-    animation: slideUp 0.5s ease-out;
+.dashboard-wrapper {
+    background-color: #f8f9fc;
+    min-height: 100vh;
 }
 
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.sticky-sidebar {
+    position: sticky;
+    top: 1.5rem;
 }
 
-/* Custom Table Styling */
-.table thead th {
-    border-top: none;
-    background-color: #f8f9fa;
-    letter-spacing: 0.05em;
+/* Icon Design */
+.icon-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
 }
 
-.table tbody tr {
-    transition: background-color 0.2s ease;
-}
-
-.table tbody tr:hover {
-    background-color: #fcfcfc;
-}
-
-/* UI Elements */
-.avatar-icon {
-    width: 38px;
-    height: 38px;
-    background: #e7f1ff;
+.avatar-sq {
+    width: 40px;
+    height: 40px;
+    background: #f0f7ff;
     color: #0d6efd;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    font-weight: bold;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 1px solid #e1e9f4;
+}
+
+/* Table Enhancements */
+.extra-small { font-size: 0.7rem; }
+.letter-spacing-1 { letter-spacing: 1px; }
+
+.table thead th {
+    font-size: 0.7rem;
+    background-color: #fafbfc;
+    border-bottom: 1px solid #edf2f7;
 }
 
 .btn-white {
     background-color: #fff;
-    border-color: #dee2e6;
 }
 
 .btn-white:hover {
     background-color: #f8f9fa;
-    border-color: #ced4da;
 }
 
-/* Breadcrumb Styling */
-.breadcrumb-item + .breadcrumb-item::before {
-    content: "|";
-    color: #dee2e6;
+/* Hover Effects */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card {
-    border: 1px solid rgba(0,0,0,.05) !important;
-}
-.btn-group {
-    border: 1px solid #dee2e6;
-    background-color: #f8f9fa;
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
 }
 
-.btn-group .btn:hover {
-    background-color: #e9ecef;
-    transform: scale(1.05); /* Slight pop effect */
-    transition: all 0.2s ease;
+/* Animation */
+.fade-in-section {
+    animation: fadeIn 0.4s ease-out;
 }
 
-/* Add a vertical divider between buttons */
-.btn-group .btn:not(:last-child) {
-    border-right: 1px solid #dee2e6 !important;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
+
+.bg-success-subtle { background-color: #f0fdf4 !important; }

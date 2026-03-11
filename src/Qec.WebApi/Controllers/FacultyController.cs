@@ -8,6 +8,7 @@ using Qec.Application.Users.Faculty.Command.RemoveTheAssignedCourseToClass;
 using Qec.Application.Users.Faculty.Query.GetAllFacultiesByOrgIdQuery;
 using Qec.Application.Users.Faculty.Query.GetAllRequestForClass;
 using Qec.Application.Users.Faculty.Query.GetAssignedCoursesToClass;
+using Qec.Application.Users.Faculty.Query.GetEnrolledStudentInClass;
 using Qec.Application.Users.Faculty.Query.GetFacultyByIdQuery;
 using Qec.Contract.ClassRequest.DTOs;
 using Qec.Contract.User.DTOs;
@@ -109,6 +110,19 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [HttpGet("{organizationId}/{classId}/enrolled-students")]
+        public async Task<IActionResult> GetEnrolledStudentsInClass([FromRoute] int organizationId, [FromRoute] int classId)
+        {
+            var result = await mediator.Send(new GetEnrolledStudentInClassQuery(organizationId, classId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
 
     }
 }

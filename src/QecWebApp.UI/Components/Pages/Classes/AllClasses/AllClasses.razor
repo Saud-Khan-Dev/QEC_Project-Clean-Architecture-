@@ -3,111 +3,151 @@
 @inject IClassApi ClassApi
 @inject NavigationManager Navigation
 
+@inject IClassApi ClassApi
+@inject NavigationManager Navigation
 
-<div class="container mt-4 fade-in-section">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold text-dark mb-1">Faculty Classes</h2>
-            <p class="text-muted small">Managing @(_models?.Count ?? 0) Classes</p>
-        </div>
-        <a href="/org/@OrganizationId/faculty/@FacultyId/class/create"
-               class="btn btn-primary shadow-sm rounded-pill px-4">
-            <i class="bi bi-plus-lg me-2"></i>Add New Class
-        </a>
-    </div>
+<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
+        
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
+                <div class="summary-card p-4 rounded-4 shadow-sm bg-white border mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-circle bg-primary text-white shadow-sm">
+                            <i class="bi bi-layers-half"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="fw-bold mb-0">Class Manager</h5>
+                            <small class="text-muted">Faculty Hub</small>
+                        </div>
+                    </div>
 
-    @if (!string.IsNullOrEmpty(_statusMessage))
-    {
-        <div class="alert @_statusClass alert-dismissible fade-in-section border-0 shadow-sm mb-4" role="alert">
-            <div class="d-flex align-items-center">
-                <i            class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
-                <div>@_statusMessage</div>
+                    <div class="stats-row bg-light rounded-3 p-3 mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-bold">Active Classes</span>
+                            <span class="badge bg-primary rounded-pill">@(_models?.Count ?? 0)</span>
+                        </div>
+                    </div>
+
+                    <p class="text-muted small mb-4">Manage your teaching schedule, monitor enrollment requests, and access student rosters for each class.</p>
+
+                    <a href="/org/@OrganizationId/faculty/@FacultyId/class/create"
+                       class="btn btn-primary w-100 rounded-pill shadow-sm hover-lift py-2">
+                        <i class="bi bi-plus-lg me-2"></i>Create New Class
+                    </a>
+                </div>
+
+                <div class="info-banner p-3 rounded-4 border-start border-4 border-info bg-white shadow-sm">
+                    <p class="small text-muted mb-0">
+                        <i class="bi bi-info-circle-fill text-info me-1"></i> 
+                        Click on <strong>"View Enrollments"</strong> to manage students and upload marks.
+                    </p>
+                </div>
             </div>
-            <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
         </div>
-    }
 
-    <div class="card shadow-sm border-0 rounded-4">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light">
-                        <tr>
-                            <th class="ps-4 py-3 text-uppercase small fw-bold text-muted">Class Information</th>
-                            <th class="py-3 text-uppercase small fw-bold text-muted text-center">Org ID</th>
-                            <th class="py-3 text-uppercase small fw-bold text-muted text-center">Creator</th>
-                            <th class="pe-4 py-3 text-uppercase small fw-bold text-muted text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (!_isLoading && _models.Any())
-                        {
-                            @foreach (var cls in _models)
-                            {
+        <div class="col-lg-8 col-xl-9">
+            <div class="content-area fade-in-section">
+                
+                @if (!string.IsNullOrEmpty(_statusMessage))
+                {
+                    <div class="alert @_statusClass alert-dismissible border-0 shadow-sm mb-4 rounded-4 py-3" role="alert">
+                        <div class="d-flex align-items-center">
+                            <i class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-3 fs-5"></i>
+                            <div>@_statusMessage</div>
+                        </div>
+                        <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
+                    </div>
+                }
+
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0 text-uppercase small text-muted letter-spacing-1">Class Schedule List</h6>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
                                 <tr>
-                                    <td class="ps-4">
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-icon me-3">@cls.ClassName.Substring(0, 1).ToUpper()</div>
-                                            <div>
-                                                <div class="fw-bold text-dark">@cls.ClassName</div>
-                                                <div class="text-muted extra-small">ID: @cls.Id</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge bg-light text-dark border">@cls.OrganizationId</span>
-                                    </td>
-                                    <td class="text-center text-muted small">User #@cls.CreatedById</td>
-                                  <td class="pe-4 text-end">
-    <div class="btn-group shadow-sm rounded-3 overflow-hidden">
-        <a href="/org/@OrganizationId/faculty/@FacultyId/class/@cls.Id/edit"
-           class="btn btn-sm btn-light border-0" 
-           title="Edit Class Details">
-            <i class="bi bi-pencil-square text-primary"></i>
-        </a>
-
-        <a href="/org/@OrganizationId/class/@cls.Id/all-requests"
-           class="btn btn-sm btn-light border-0" 
-           title="View Enrollment Requests">
-            <i class="bi bi-person-plus-fill text-info"></i>
-        </a>
-
-        <button @onclick="@(()=>DeleteClass(cls.OrganizationId,cls.Id))" 
-                class="btn btn-sm btn-light border-0"
-                disabled="@_isDeleting" 
-                title="Delete Class">
-            <i class="bi bi-trash3 text-danger"></i>
-        </button>
-    </div>
-</td>
+                                    <th class="ps-4 py-3 text-uppercase extra-small fw-bold text-muted">Class & ID</th>
+                                    <th class="py-3 text-uppercase extra-small fw-bold text-muted text-center">Organization</th>
+                                    <th class="py-3 text-uppercase extra-small fw-bold text-muted text-center">Status</th>
+                                    <th class="pe-4 py-3 text-uppercase extra-small fw-bold text-muted text-end">Management</th>
                                 </tr>
-                            }
-                        }
-                        else if (_isLoading)
-                        {
-                            <tr>
-                                <td colspan="4" class="text-center py-5">
-                                    <div class="spinner-grow text-primary" role="status"></div>
-                                    <p class="mt-2 text-muted mb-0">Syncing with server...</p>
-                                </td>
-                            </tr>
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="4" class="text-center py-5">
-                                    <i class="bi bi-inbox display-1 text-light"></i>
-                                    <p class="mt-3 text-secondary">No classes found in this faculty.</p>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+                            </thead>
+                            <tbody>
+                                @if (!_isLoading && _models.Any())
+                                {
+                                    @foreach (var cls in _models)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 py-3">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sq me-3 shadow-sm">@cls.ClassName.Substring(0, 1).ToUpper()</div>
+                                                    <div>
+                                                        <div class="fw-bold text-dark mb-0">@cls.ClassName</div>
+                                                        <div class="text-muted extra-small">Ref: #@cls.Id</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-light text-secondary border">ORG @cls.OrganizationId</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span>
+                                            </td>
+                                            <td class="pe-4 text-end">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift"
+                                                            @onclick="() => NavigateToClassDetails(cls.Id)">
+                                                        <i class="bi bi-people-fill me-1"></i> View Enrollments
+                                                    </button>
+
+                                                    <div class="btn-group rounded-pill overflow-hidden border shadow-sm">
+                                                        <a href="/org/@OrganizationId/faculty/@FacultyId/class/@cls.Id/edit" class="btn btn-sm btn-white border-0" title="Edit">
+                                                            <i class="bi bi-pencil text-primary"></i>
+                                                        </a>
+                                                        <a href="/org/@OrganizationId/class/@cls.Id/all-requests" class="btn btn-sm btn-white border-0" title="Enrollment Requests">
+                                                            <i class="bi bi-person-plus text-info"></i>
+                                                        </a>
+                                                        <button @onclick="@(()=>DeleteClass(cls.OrganizationId,cls.Id))" 
+                                                                class="btn btn-sm btn-white border-0" 
+                                                                disabled="@_isDeleting" title="Delete">
+                                                            <i class="bi bi-trash3 text-danger"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else if (_isLoading)
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-5">
+                                            <div class="spinner-grow text-primary spinner-grow-sm" role="status"></div>
+                                            <p class="mt-2 text-muted small mb-0 fw-medium">Synchronizing classes...</p>
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-5">
+                                            <i class="bi bi-clipboard2-x display-4 text-light mb-3 d-block"></i>
+                                            <p class="text-secondary fw-medium">No active classes found.</p>
+                                            <a href="/org/@OrganizationId/faculty/@FacultyId/class/create" class="btn btn-link btn-sm">Create one now</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
 @code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int FacultyId { get; set; }
@@ -157,6 +197,11 @@
             ShowMessage(response.Message, false);
         }
         _isDeleting = false;
+    }
+
+    private async Task NavigateToClassDetails(int classId)
+    {
+        Navigation.NavigateTo($"/org/{OrganizationId}/{FacultyId}/class/{classId}/students");
     }
 
     private void ShowMessage(string message, bool isSuccess)

@@ -4,6 +4,7 @@ using Qec.Contract.ClassRequest.DTOs;
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.ClassRequestModel;
 using QecWebApp.UI.Models.Course;
+using QecWebApp.UI.Models.EnrolledClass;
 using QecWebApp.UI.Models.Staff;
 using QecWebApp.UI.Services.Abstraction;
 using QecWebApp.UI.Services.Shared;
@@ -161,6 +162,29 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         catch (Exception)
         {
             return ApiResult<List<AssignedCourseToClassModel>>.Error("An unexpected error occurred");
+        }
+    }
+
+    public async Task<ApiResult<List<EnrolledStudentModel>>> GetEnrolledStudentInClass(int organizationId, int classId)
+    {
+        try
+        {
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{classId}/enrolled-students");
+            if (!response.IsSuccessStatusCode)
+            {
+                var message = await response.Content.ReadAsStringAsync();
+                return ApiResult<List<EnrolledStudentModel>>.Error(message);
+            }
+            var data = await response.Content.ReadFromJsonAsync<ApiResult<List<EnrolledStudentModel>>>() ?? ApiResult<List<EnrolledStudentModel>>.Error("Empty Response from server");
+            return data;
+        }
+        catch (HttpRequestException)
+        {
+            return ApiResult<List<EnrolledStudentModel>>.Error("Could not connect to the server. Please check your internet.");
+        }
+        catch (Exception)
+        {
+            return ApiResult<List<EnrolledStudentModel>>.Error("An unexpected error occurred");
         }
     }
 

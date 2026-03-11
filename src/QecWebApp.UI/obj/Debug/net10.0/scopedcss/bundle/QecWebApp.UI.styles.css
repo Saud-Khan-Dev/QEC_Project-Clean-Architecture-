@@ -537,78 +537,80 @@ main[b-v7p31fhgpr] {
     letter-spacing: 0.5px;
 }
 /* /Components/Pages/Classes/AllClasses/AllClasses.razor.rz.scp.css */
-/* Container Animation */
-.fade-in-section[b-1a6t9hog01] {
-    animation: slideUp-b-1a6t9hog01 0.5s ease-out;
+.dashboard-wrapper[b-1a6t9hog01] {
+    background-color: #f8f9fc;
+    min-height: 100vh;
 }
 
-@keyframes slideUp-b-1a6t9hog01 {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.sticky-sidebar[b-1a6t9hog01] {
+    position: sticky;
+    top: 1.5rem;
 }
 
-/* Custom Table Styling */
-.table thead th[b-1a6t9hog01] {
-    border-top: none;
-    background-color: #f8f9fa;
-    letter-spacing: 0.05em;
+/* Icon Design */
+.icon-circle[b-1a6t9hog01] {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
 }
 
-.table tbody tr[b-1a6t9hog01] {
-    transition: background-color 0.2s ease;
-}
-
-.table tbody tr:hover[b-1a6t9hog01] {
-    background-color: #fcfcfc;
-}
-
-/* UI Elements */
-.avatar-icon[b-1a6t9hog01] {
-    width: 38px;
-    height: 38px;
-    background: #e7f1ff;
+.avatar-sq[b-1a6t9hog01] {
+    width: 40px;
+    height: 40px;
+    background: #f0f7ff;
     color: #0d6efd;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    font-weight: bold;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 1px solid #e1e9f4;
+}
+
+/* Table Enhancements */
+.extra-small[b-1a6t9hog01] { font-size: 0.7rem; }
+.letter-spacing-1[b-1a6t9hog01] { letter-spacing: 1px; }
+
+.table thead th[b-1a6t9hog01] {
+    font-size: 0.7rem;
+    background-color: #fafbfc;
+    border-bottom: 1px solid #edf2f7;
 }
 
 .btn-white[b-1a6t9hog01] {
     background-color: #fff;
-    border-color: #dee2e6;
 }
 
 .btn-white:hover[b-1a6t9hog01] {
     background-color: #f8f9fa;
-    border-color: #ced4da;
 }
 
-/* Breadcrumb Styling */
-.breadcrumb-item + .breadcrumb-item[b-1a6t9hog01]::before {
-    content: "|";
-    color: #dee2e6;
+/* Hover Effects */
+.hover-lift[b-1a6t9hog01] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card[b-1a6t9hog01] {
-    border: 1px solid rgba(0,0,0,.05) !important;
-}
-.btn-group[b-1a6t9hog01] {
-    border: 1px solid #dee2e6;
-    background-color: #f8f9fa;
+.hover-lift:hover[b-1a6t9hog01] {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
 }
 
-.btn-group .btn:hover[b-1a6t9hog01] {
-    background-color: #e9ecef;
-    transform: scale(1.05); /* Slight pop effect */
-    transition: all 0.2s ease;
+/* Animation */
+.fade-in-section[b-1a6t9hog01] {
+    animation: fadeIn-b-1a6t9hog01 0.4s ease-out;
 }
 
-/* Add a vertical divider between buttons */
-.btn-group .btn:not(:last-child)[b-1a6t9hog01] {
-    border-right: 1px solid #dee2e6 !important;
+@keyframes fadeIn-b-1a6t9hog01 {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
+
+.bg-success-subtle[b-1a6t9hog01] { background-color: #f0fdf4 !important; }
 /* /Components/Pages/Classes/AllRequestForClass/AllRequestForClass.razor.rz.scp.css */
 .requests-container[b-yl4qym5kxe] {
     max-width: 1000px;
@@ -702,7 +704,7 @@ main[b-v7p31fhgpr] {
 }
 /* /Components/Pages/Classes/ClassCourse/ClassCourse.razor.rz.scp.css */
 .dashboard-wrapper[b-m6xyexiah3] {
-    background-color: #f8f9fc;
+
     min-height: 100vh;
 }
 
@@ -759,7 +761,6 @@ main[b-v7p31fhgpr] {
     height: 8px;
     border-radius: 50%;
 }
-/* /Components/Pages/Classes/ClassDetails/ClassDetails.razor.rz.scp.css */
 /* /Components/Pages/Classes/ClassForm/ClassForm.razor.rz.scp.css */
 /* --- Form Layout Animations --- */
 .fade-in-section[b-pto7vummkb] {
@@ -806,6 +807,71 @@ main[b-v7p31fhgpr] {
 .custom-btn:active:not(:disabled)[b-pto7vummkb] {
     transform: translateY(0);
     box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
+}
+/* /Components/Pages/Classes/EnrolledStudenInClass/EnrolledStudenInClass.razor.rz.scp.css */
+.dashboard-wrapper[b-y9k9is4u8n] {
+    background-color: #f8f9fc;
+    min-height: 100vh;
+}
+
+.sticky-sidebar[b-y9k9is4u8n] {
+    position: sticky;
+    top: 1.5rem;
+}
+
+.icon-box[b-y9k9is4u8n] {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Table Styling */
+.table thead th[b-y9k9is4u8n] {
+    border-top: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.avatar-circle[b-y9k9is4u8n] {
+    width: 38px;
+    height: 38px;
+    background-color: #eef2ff;
+    color: #4f46e5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid #e0e7ff;
+}
+
+.hover-lift[b-y9k9is4u8n] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover[b-y9k9is4u8n] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15) !important;
+}
+
+.section-dot[b-y9k9is4u8n] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.border-dashed[b-y9k9is4u8n] {
+    border: 2px dashed #dee2e6 !important;
+}
+
+.search-box .form-control:focus[b-y9k9is4u8n] {
+    box-shadow: none;
+    border-color: #dee2e6;
 }
 /* /Components/Pages/Course/AllCoursesByCreatorId/AllCoursesByCreatorId.razor.rz.scp.css */
 /* Color Palette & Background */
