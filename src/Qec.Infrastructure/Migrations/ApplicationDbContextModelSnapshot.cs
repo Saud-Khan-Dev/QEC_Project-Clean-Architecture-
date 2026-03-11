@@ -49,6 +49,49 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Admins");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Assessment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AssessmentTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("BaseMarks")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClassId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("CreatedAt")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FacultyId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FacultyId1")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassId");
+
+                    b.HasIndex("FacultyId");
+
+                    b.HasIndex("FacultyId1");
+
+                    b.HasIndex("Id");
+
+                    b.ToTable("Assessments");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Class", b =>
                 {
                     b.Property<int>("Id")
@@ -199,6 +242,32 @@ namespace Qec.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Students");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudentAssessment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssessmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ObtainedMarks")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("AssessmentId", "Id");
+
+                    b.ToTable("StudentAssessments");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.StudentEnrollment", b =>
@@ -355,6 +424,29 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Assessment", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
+                        .WithMany("Assessments")
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Qec.Domain.Entities.cs.Faculty", "Faculty")
+                        .WithMany()
+                        .HasForeignKey("FacultyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Qec.Domain.Entities.cs.Faculty", null)
+                        .WithMany("Assessments")
+                        .HasForeignKey("FacultyId1");
+
+                    b.Navigation("Class");
+
+                    b.Navigation("Faculty");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.User", "User")
@@ -375,6 +467,25 @@ namespace Qec.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudentAssessment", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Assessment", "Assessment")
+                        .WithMany("StudentAssessments")
+                        .HasForeignKey("AssessmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Qec.Domain.Entities.cs.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Assessment");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.StudentEnrollment", b =>
@@ -434,8 +545,15 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Organization");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Assessment", b =>
+                {
+                    b.Navigation("StudentAssessments");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Class", b =>
                 {
+                    b.Navigation("Assessments");
+
                     b.Navigation("Enrollments");
 
                     b.Navigation("TeachingAssignments");
@@ -448,6 +566,8 @@ namespace Qec.Infrastructure.Migrations
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>
                 {
+                    b.Navigation("Assessments");
+
                     b.Navigation("TeachingAssignments");
                 });
 

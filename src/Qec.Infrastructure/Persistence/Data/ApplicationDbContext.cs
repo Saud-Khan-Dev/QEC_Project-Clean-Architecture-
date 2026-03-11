@@ -17,6 +17,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<TeachingAssignment> TeachingAssignments { get; set; } = null!;
   public DbSet<StudentEnrollment> StudentEnrollments { get; set; } = null!;
   public DbSet<StudentRequest> StudentRequestsForClassEnrollment { get; set; } = null!;
+  public DbSet<Assessment> Assessments { get; set; } = null!;
+  public DbSet<StudentAssessment> StudentAssessments { get; set; } = null!;
+
+
 
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -31,6 +35,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new TeachingAssignmentConfiguration());
     modelBuilder.ApplyConfiguration(new StudentEnrollmentConfiguration());
     modelBuilder.ApplyConfiguration(new StudentRequestConfiguration());
+    modelBuilder.ApplyConfiguration(new AssessmentConfiguration());
+    modelBuilder.ApplyConfiguration(new StudentAssessmentConfiguration());
+
+
 
   }
 }

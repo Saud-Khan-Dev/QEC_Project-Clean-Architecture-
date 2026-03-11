@@ -91,7 +91,7 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
 
       var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/all-classes");
 
-
+      
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

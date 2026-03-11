@@ -1,4 +1,5 @@
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/assign-course"
+@using System.Text.Json
 @inject ICourseApi CourseApi
 @inject IMapper Mapper
 @inject IFacultyApi FacultyApi
@@ -111,7 +112,11 @@
         }
         else
         {
-            statusMessage = "Error loading data. Please try again.";
+            statusMessage = classesResponse.Message.Length != 0 ? classesResponse.Message : coursesResponse.Message;
+            if (string.IsNullOrWhiteSpace(statusMessage))
+            {
+                statusMessage = "something went wrong";
+            }
             isError = true;
         }
 

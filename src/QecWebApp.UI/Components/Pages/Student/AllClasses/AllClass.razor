@@ -1,4 +1,5 @@
 @page "/organization/{OrganizationId:int}/{StudentId:int}/all-classes"
+@using System.Text.Json
 @inject IClassApi ClassApi
 @inject IMapper Mapper
 @inject IStudentApi StudentApi
@@ -95,44 +96,46 @@
     [Parameter] public int StudentId { get; set; }
     private string StudentName { get; set; } = string.Empty;
 
-    private List<ClassResponseModel>? _classList;
+    private List<ClassResponseModel>? _classList = new List<ClassResponseModel>();
     private List<int> _enrolledClassIds = new();
     private string? _errorMessage;
 
     protected override async Task OnInitializedAsync()
     {
-        _classList = null;
         _errorMessage = null;
 
         var student = await StudentApi.GetStudentById(OrganizationId, StudentId);
-
         if (!student.IsSuccess)
         {
             _errorMessage = student.Message;
+            return; // stop if student fetch fails
         }
 
         StudentName = student.Value.Name;
 
-
-        // 1. Fetch all classes for the organization
         var classResult = await ClassApi.GetAllClassByOrgId(OrganizationId);
-        
-        // 2. Fetch the student's current enrollments
         var enrollmentResult = await StudentApi.StudentEnrolledIn(OrganizationId, StudentId);
 
-        if (classResult.IsSuccess && enrollmentResult.IsSuccess)
+        if (!classResult.IsSuccess)
         {
-            _classList = classResult.Value;
-            
-            // Extract only the Class IDs into a list for fast searching
-            _enrolledClassIds = enrollmentResult.Value
-                                .Select(x => x.ClassId)
-                                .ToList();
+            _errorMessage = classResult.Message;
+            return;
+        }
+
+        _classList = classResult.Value ?? new List<ClassResponseModel>();
+
+        // Handle student enrollments gracefully
+        if (!enrollmentResult.IsSuccess || enrollmentResult.Value == null)
+        {
+            _enrolledClassIds = new List<int>(); // student not enrolled in any class yet
         }
         else
         {
-            _errorMessage = classResult.Message ?? enrollmentResult.Message;
+            _enrolledClassIds = enrollmentResult.Value.Select(x => x.ClassId).ToList();
         }
+
+        if (_classList.Count == 0)
+            _errorMessage = "No classes found for this organization.";
     }
 
     private async Task RequestJoin(int classId)
