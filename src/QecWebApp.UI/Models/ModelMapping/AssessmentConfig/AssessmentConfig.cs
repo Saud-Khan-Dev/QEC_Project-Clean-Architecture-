@@ -1,0 +1,13 @@
+using Mapster;
+using Qec.Contract.Assessment.DTOs;
+using QecWebApp.UI.Models.AssessmentModel;
+
+namespace QecWebApp.UI.Models.ModelMapping.AssessmentConfig;
+
+public class AssessmentConfig : IRegister
+{
+  public void Register(TypeAdapterConfig config)
+  {
+    config.NewConfig<CreateAssessmentModel, CreateAssessmentRequest>();
+  }
+}

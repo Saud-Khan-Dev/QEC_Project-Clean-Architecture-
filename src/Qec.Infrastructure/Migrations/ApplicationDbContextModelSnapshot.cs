@@ -70,13 +70,10 @@ namespace Qec.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly?>("CreatedAt")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("FacultyId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("FacultyId1")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -84,10 +81,6 @@ namespace Qec.Infrastructure.Migrations
                     b.HasIndex("ClassId");
 
                     b.HasIndex("FacultyId");
-
-                    b.HasIndex("FacultyId1");
-
-                    b.HasIndex("Id");
 
                     b.ToTable("Assessments");
                 });
@@ -433,14 +426,10 @@ namespace Qec.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Faculty", "Faculty")
-                        .WithMany()
+                        .WithMany("Assessments")
                         .HasForeignKey("FacultyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("Qec.Domain.Entities.cs.Faculty", null)
-                        .WithMany("Assessments")
-                        .HasForeignKey("FacultyId1");
 
                     b.Navigation("Class");
 

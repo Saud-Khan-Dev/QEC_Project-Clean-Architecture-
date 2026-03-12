@@ -17,6 +17,8 @@ public static class DependencyInjection
     services.AddScoped<ICourseApi, CourseApi>();
     services.AddScoped<IAuthApi, AuthApi>();
     services.AddScoped<IStudentApi, StudentApi>();
+    services.AddScoped<IAssessmentApi, AssessmentApi>();
+
 
     services.AddScoped(_ => new HttpClient
     {
@@ -25,4 +27,4 @@ public static class DependencyInjection
     services.AddModelMappings();
     return services;
   }
-}
+} 

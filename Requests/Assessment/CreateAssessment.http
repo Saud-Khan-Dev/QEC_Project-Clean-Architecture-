@@ -1,0 +1,11 @@
+POST  http://localhost:4999/api/assessment/create-assessment
+Content-Type: application/json
+
+{
+  "assessmentTitle": "Quiz 1",
+  "baseMarks": 20,
+  "facultyId": 1,
+  "organizationId": 1,
+  "classId": 1,
+  "category": "Quiz"
+}

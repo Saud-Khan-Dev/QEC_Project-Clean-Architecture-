@@ -1,5 +1,6 @@
 using FluentValidation;
 using Qec.Application.Assessment.Command;
+using Qec.Application.Assessment.Command.CreateAssessment;
 
 namespace Qec.Application.Assessment.Validator;
 
@@ -16,6 +17,8 @@ public class CreateAssessmentCommandValidator : AbstractValidator<CreateAssessme
 
         RuleFor(x => x.Dto.FacultyId)
             .GreaterThan(0).WithMessage("Faculty Id must be a valid positive number.");
+        RuleFor(x => x.Dto.OrganizationId)
+           .GreaterThan(0).WithMessage("Organization Id must be a valid positive number.");
 
         RuleFor(x => x.Dto.ClassId)
             .GreaterThan(0).WithMessage("Class Id must be a valid positive number.");

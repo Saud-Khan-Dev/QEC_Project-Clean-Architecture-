@@ -11,7 +11,7 @@ public class Admin
 
   private Admin() { }
 
-  public Admin(int userId, string employeeId,string qualification)
+  public Admin(int userId, string employeeId, string qualification)
   {
     if (string.IsNullOrWhiteSpace(employeeId))
       throw new ArgumentException("Employee ID is required.");

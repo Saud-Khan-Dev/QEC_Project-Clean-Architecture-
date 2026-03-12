@@ -1,0 +1,6 @@
+POST  http://localhost:4999/api/assessment/upload-marks
+Content-Type: application/json
+
+{
+  
+}

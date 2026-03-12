@@ -108,6 +108,11 @@
                 </div>
             </div>
 
+
+            <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create"))">
+                Create the Assessment
+            </button>
+
 @code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int FacultyId { get; set; }

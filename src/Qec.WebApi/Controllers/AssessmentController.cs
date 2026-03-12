@@ -1,0 +1,49 @@
+using MapsterMapper;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Qec.Application.Assessment.Command.CreateAssessment;
+using Qec.Application.Assessment.Command.UploadMarks;
+using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
+using Qec.Contract.Assessment.DTOs;
+
+namespace Qec.WebApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AssessmentController(IMediator mediator, IMapper mapper) : ControllerBase
+    {
+        [HttpPost("create-assessment")]
+        public async Task<IActionResult> CreateAssessment([FromBody] CreateAssessmentRequest request)
+        {
+            var command = mapper.Map<CreateAssessmentCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpGet("{organizationId}/{classId}/all-assessments")]
+        public async Task<IActionResult> GetAllAssessmentsByClassId([FromRoute] int organizationId, [FromRoute] int classId)
+        {
+            var result = await mediator.Send(new GetAllAssessmentsByClassIdQuery(organizationId, classId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpPost("upload-marks")]
+        public async Task<IActionResult> UploadMarks([FromBody] UploadMarksRequest request)
+        {
+            var command = mapper.Map<UploadMarksCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+    }
+
+}
