@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Assessment.Command.CreateAssessment;
 using Qec.Application.Assessment.Command.UploadMarks;
 using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
+using Qec.Application.Assessment.Query.GetStudentMarks;
 using Qec.Contract.Assessment.DTOs;
 
 namespace Qec.WebApi.Controllers
@@ -38,6 +39,17 @@ namespace Qec.WebApi.Controllers
         {
             var command = mapper.Map<UploadMarksCommand>(request);
             var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [HttpGet("{organizationId}/class/{classId}/get-marks/{studentId}")]
+        public async Task<IActionResult> GetStudentMarks([FromRoute] int organizationId, [FromRoute] int classId, [FromRoute] int studentId)
+        {
+            var result = await mediator.Send(new GetStudentMarksQuery(organizationId, studentId, classId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

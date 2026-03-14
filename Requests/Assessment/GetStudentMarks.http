@@ -1,0 +1,2 @@
+GET  http://localhost:4999/api/assessment/1/class/1/get-marks/1
+Content-Type: application/json

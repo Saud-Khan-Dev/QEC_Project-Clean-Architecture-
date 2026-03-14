@@ -100,7 +100,7 @@
                         </td>
                         <td class="text-end pe-4">
                           <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift"
-                                  @onclick="() => NavigateToUploadMarks(student.StudentId)">
+                                  @onclick="() => NavigateToUploadMarks()">
                             <i class="bi bi-file-earmark-plus me-1"></i> Upload Marks
                           </button>
                         </td>
@@ -138,9 +138,9 @@
     }
   }
 
-  private void NavigateToUploadMarks(int studentId)
+  private void NavigateToUploadMarks()
   {
     // Navigate to your marks upload page
-    Nav.NavigateTo($"/org/{OrganizationId}/class/{ClassId}/student/{studentId}/upload-marks");
+    Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/class/{ClassId}/upload-marks");
   }
 }

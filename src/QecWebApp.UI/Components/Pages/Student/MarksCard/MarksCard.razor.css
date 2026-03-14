@@ -1,0 +1,144 @@
+/* Container & Base Typography */
+.marks-dashboard {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1a1d23;
+}
+
+/* Hero Card: Modern Gradient Style */
+.performance-hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.15);
+}
+
+.hero-text .label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.hero-text .score {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hero-text .score span {
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+.hero-stats .stat-item {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+}
+
+/* Assessment Tile Grid */
+.assessment-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.assessment-tile {
+    background: #ffffff;
+    border: 1px solid #f0f2f5;
+    border-radius: 16px;
+    padding: 1.25rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.assessment-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+    border-color: #d1d9e6;
+}
+
+/* Header inside Tile */
+.tile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-group h6 {
+    margin: 0;
+    font-weight: 700;
+    color: #344054;
+}
+
+.category-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Marks Pill */
+.marks-pill {
+    background: #f9fafb;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid #eaecf0;
+}
+
+.marks-pill .total { color: #667085; font-size: 0.8rem; }
+
+/* Modern Progress Bar */
+.progress-wrapper {
+    margin-top: 10px;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #667085;
+    margin-bottom: 6px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #f2f4f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-out;
+}
+
+/* Status Colors */
+.status-success { background-color: #10b981 !important; color: #10b981; }
+.status-warning { background-color: #f59e0b !important; color: #f59e0b; }
+.status-danger { background-color: #ef4444 !important; color: #ef4444; }
+
+/* Loading & Empty States */
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #667085;
+}

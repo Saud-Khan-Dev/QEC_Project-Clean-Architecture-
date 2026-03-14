@@ -1,0 +1,107 @@
+@inject IAssessmentApi AssessmentApi
+
+
+<div class="marks-dashboard">
+    @if (_isLoading)
+    {
+        <div class="loading-state text-center py-5">
+            <div class="spinner-grow text-primary" role="status"></div>
+            <p class="mt-2 text-muted">Loading marks...</p>
+        </div>
+    }
+    else if (_studentMarks != null && _studentMarks.Any())
+    {
+        <div class="performance-hero mb-4">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="label">Course Aggregate</span>
+                    <h2 class="score">@CalculateAverage()<span>%</span></h2>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="bi bi-check2-circle me-1"></i>
+                        <span>@_studentMarks.Count Assessments</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="assessment-grid">
+            @foreach (var mark in _studentMarks)
+            {
+                @if (mark.Assessment != null)
+                {
+                    var percentage = (double)mark.ObtainedMarks / mark.Assessment.BaseMarks * 100;
+
+                    <div class="assessment-tile shadow-sm mb-3">
+                        <div class="tile-header d-flex justify-content-between align-items-center">
+                            <div class="title-group d-flex align-items-center">
+                                <div class="category-dot @GetProgressColor(percentage) me-2"></div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold text-dark">@mark.Assessment.AssessmentTitle</h6>
+                                    <span class="badge bg-light text-muted fw-normal"
+                                          style="font-size: 0.65rem; border: 1px solid #eee;">
+                                        @mark.Assessment.Category.ToString()
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="marks-pill">
+                                <span class="obtained">@mark.ObtainedMarks</span>
+                                <span class="divider">/</span>
+                                <span class="total">@mark.Assessment.BaseMarks</span>
+                            </div>
+                        </div>
+
+                        <div class="tile-body mt-3">
+                            <div class="progress-wrapper">
+                                <div class="progress-meta d-flex justify-content-between mb-1">
+                                    <span class="pct-text small text-muted">Score</span>
+                                    <span class="pct-val small fw-bold">@Math.Round(percentage)%</span>
+                                </div>
+                                <div class="progress-track" style="height: 8px; background: #eee; border-radius: 4px;">
+                                    <div class="progress-fill @GetProgressColor(percentage)"
+                                         style="width: @(percentage > 100 ? 100 : percentage)%; height: 100%; border-radius: 4px; transition: width 0.5s;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center py-5 border rounded-4 bg-light">
+            <i class="bi bi-clipboard-x fs-1 text-muted"></i>
+            <p class="text-muted mt-2">No assessment data available.</p>
+        </div>
+    }
+</div>
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int StudentId { get; set; }
+    [Parameter] public int ClassId { get; set; }
+
+    private List<GetStudentMarksModel>? _studentMarks;
+    private bool _isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _isLoading = true;
+        var response = await AssessmentApi.GetStudentMarks(OrganizationId, StudentId, ClassId);
+
+
+        if (response != null && response.IsSuccess) _studentMarks = response.Value;
+        _isLoading = false;
+    }
+
+    private double CalculateAverage()
+    {
+        if (_studentMarks == null || !_studentMarks.Any()) return 0;
+        return Math.Round(_studentMarks.Average(x => (double)x.ObtainedMarks / x.Assessment.BaseMarks * 100), 1);
+    }
+
+    private string GetProgressColor(double p) => p >= 80 ? "status-success" : (p >= 50 ? "status-warning" :
+"status-danger");
+}

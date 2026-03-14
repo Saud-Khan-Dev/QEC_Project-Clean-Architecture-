@@ -9,5 +9,6 @@ public class AssessmentConfig : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<CreateAssessmentModel, CreateAssessmentRequest>();
+    config.NewConfig<UploadMarksModel, UploadMarksRequest>();
   }
 }

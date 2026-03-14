@@ -1,4 +1,5 @@
 using Qec.Contract.Assessment.DTOs;
+using QecWebApp.UI.Models.AssessmentModel;
 using QecWebApp.UI.Services.Abstraction;
 using QecWebApp.UI.Services.Shared;
 
@@ -11,6 +12,85 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/create-assessment", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return data;
+
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<bool>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssessmentsByClassId(int organizationId, int classId)
+  {
+    try
+    {
+      // GET http://localhost:4999/api/assessment/1/1/all-assessments
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/{classId}/all-assessments");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<AssessmentResponseModel>>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<AssessmentResponseModel>>>() ?? ApiResult<List<AssessmentResponseModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<AssessmentResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<AssessmentResponseModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<List<GetStudentMarksModel>>> GetStudentMarks(int organizationId, int studentId, int classId)
+  {
+    try
+    {
+      //  http://localhost:4999/api/assessment/1/class/1/get-marks/1
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/class/{classId}/get-marks/{studentId}");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<GetStudentMarksModel>>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<GetStudentMarksModel>>>() ?? ApiResult<List<GetStudentMarksModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<GetStudentMarksModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<GetStudentMarksModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<bool>> UploadMarks(UploadMarksRequest request)
+  {
+    try
+    {
+      foreach (var student in request.StudentMarkDtos)
+      {
+        Console.WriteLine($"StudentId: {student.StudentId}, ObtainedMarks: {student.ObtainedMarks}");
+      }
+
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/upload-marks", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

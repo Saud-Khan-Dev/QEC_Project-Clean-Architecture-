@@ -1,0 +1,56 @@
+.upload-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    background: #f0f4ff;
+    color: #4e73df;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.table thead th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #858796;
+    border-top: none;
+    padding: 12px 15px;
+}
+
+.table-danger-light {
+    background-color: #fff5f5 !important;
+}
+
+.form-select-lg {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+}
+
+.card {
+    border: 1px solid #e3e6f0;
+}
+
+/* Style the numeric input for better touch targets */
+input[type=number] {
+    max-width: 150px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Alert glass effect */
+.alert {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.alert-success { border-left: 5px solid #1cc88a; color: #155724; }
+.alert-danger { border-left: 5px solid #e74a3b; color: #721c24; }

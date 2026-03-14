@@ -2,5 +2,13 @@ POST  http://localhost:4999/api/assessment/upload-marks
 Content-Type: application/json
 
 {
-  
+  "organizationId": 1,
+  "classId": 1,
+  "assessmentId": 1,
+  "studentMarkDtos": [
+    {
+      "studentId": 1,
+      "obtainedMarks": 5
+    }
+  ]
 }

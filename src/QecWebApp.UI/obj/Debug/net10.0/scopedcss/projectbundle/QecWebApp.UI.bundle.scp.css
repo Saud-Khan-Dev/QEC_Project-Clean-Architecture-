@@ -1212,6 +1212,63 @@ main[b-v7p31fhgpr] {
 
 /* Indigo helper if not in standard Bootstrap */
 .text-indigo[b-cy474fjqsc] { color: #6610f2; }
+/* /Components/Pages/Faculty/UploadMarks/UploadMarks.razor.rz.scp.css */
+.upload-container[b-i804iczj8i] {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.avatar-sm[b-i804iczj8i] {
+    width: 32px;
+    height: 32px;
+    background: #f0f4ff;
+    color: #4e73df;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.table thead th[b-i804iczj8i] {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #858796;
+    border-top: none;
+    padding: 12px 15px;
+}
+
+.table-danger-light[b-i804iczj8i] {
+    background-color: #fff5f5 !important;
+}
+
+.form-select-lg[b-i804iczj8i] {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+}
+
+.card[b-i804iczj8i] {
+    border: 1px solid #e3e6f0;
+}
+
+/* Style the numeric input for better touch targets */
+input[type=number][b-i804iczj8i] {
+    max-width: 150px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Alert glass effect */
+.alert[b-i804iczj8i] {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.alert-success[b-i804iczj8i] { border-left: 5px solid #1cc88a; color: #155724; }
+.alert-danger[b-i804iczj8i] { border-left: 5px solid #e74a3b; color: #721c24; }
 /* /Components/Pages/Home.razor.rz.scp.css */
 /* Container styling */
 .landing-wrapper[b-w6eyc6zx8y] {
@@ -1781,6 +1838,151 @@ main[b-v7p31fhgpr] {
     background-color: #3b5bdb;
     border-color: #3b5bdb;
     color: white;
+}
+/* /Components/Pages/Student/MarksCard/MarksCard.razor.rz.scp.css */
+/* Container & Base Typography */
+.marks-dashboard[b-xw976a8yn9] {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1a1d23;
+}
+
+/* Hero Card: Modern Gradient Style */
+.performance-hero[b-xw976a8yn9] {
+    background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.15);
+}
+
+.hero-text .label[b-xw976a8yn9] {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.hero-text .score[b-xw976a8yn9] {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hero-text .score span[b-xw976a8yn9] {
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+.hero-stats .stat-item[b-xw976a8yn9] {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+}
+
+/* Assessment Tile Grid */
+.assessment-grid[b-xw976a8yn9] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.assessment-tile[b-xw976a8yn9] {
+    background: #ffffff;
+    border: 1px solid #f0f2f5;
+    border-radius: 16px;
+    padding: 1.25rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.assessment-tile:hover[b-xw976a8yn9] {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+    border-color: #d1d9e6;
+}
+
+/* Header inside Tile */
+.tile-header[b-xw976a8yn9] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.title-group[b-xw976a8yn9] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-group h6[b-xw976a8yn9] {
+    margin: 0;
+    font-weight: 700;
+    color: #344054;
+}
+
+.category-dot[b-xw976a8yn9] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Marks Pill */
+.marks-pill[b-xw976a8yn9] {
+    background: #f9fafb;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid #eaecf0;
+}
+
+.marks-pill .total[b-xw976a8yn9] { color: #667085; font-size: 0.8rem; }
+
+/* Modern Progress Bar */
+.progress-wrapper[b-xw976a8yn9] {
+    margin-top: 10px;
+}
+
+.progress-meta[b-xw976a8yn9] {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #667085;
+    margin-bottom: 6px;
+}
+
+.progress-track[b-xw976a8yn9] {
+    height: 8px;
+    background: #f2f4f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill[b-xw976a8yn9] {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-out;
+}
+
+/* Status Colors */
+.status-success[b-xw976a8yn9] { background-color: #10b981 !important; color: #10b981; }
+.status-warning[b-xw976a8yn9] { background-color: #f59e0b !important; color: #f59e0b; }
+.status-danger[b-xw976a8yn9] { background-color: #ef4444 !important; color: #ef4444; }
+
+/* Loading & Empty States */
+.loading-state[b-xw976a8yn9], .empty-state[b-xw976a8yn9] {
+    text-align: center;
+    padding: 3rem;
+    color: #667085;
 }
 /* /Components/Pages/Student/StudentInfoCard/StudentInfoCard.razor.rz.scp.css */
 .student-card-container[b-yhbdtq09ob] {

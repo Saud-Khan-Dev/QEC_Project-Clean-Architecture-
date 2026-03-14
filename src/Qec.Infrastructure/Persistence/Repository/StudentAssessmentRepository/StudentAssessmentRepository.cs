@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Qec.Domain.Entities.cs;
 using Qec.Domain.Repository.IStudentAssessmentRepository;
 using Qec.Infrastructure.Persistence.Data;
@@ -8,6 +9,7 @@ public class StudentAssessmentRepository(ApplicationDbContext db) : IStudentAsse
 {
   public async Task UploadStudentMarks(IList<StudentAssessment> studentAssessment)
   {
+    
     await db.StudentAssessments.AddRangeAsync(studentAssessment);
   }
   public async Task SaveChangesInStudentAssessmentTable()
@@ -15,4 +17,41 @@ public class StudentAssessmentRepository(ApplicationDbContext db) : IStudentAsse
     await db.SaveChangesAsync();
   }
 
+  public async Task UpdateMarks(int assessmentId, int studentId, int obtainedMarks)
+  {
+    var existing = await db.StudentAssessments.FirstOrDefaultAsync(s =>
+      s.AssessmentId == assessmentId && s.StudentId == studentId);
+    if (existing != null)
+    {
+      existing.ObtainedMarks = obtainedMarks;
+      db.StudentAssessments.Update(existing);
+    }
+  }
+
+  public async Task<bool> IsStudentAssessmentExist(int assessmentId, int studentId)
+  {
+    var existing = await db.StudentAssessments.FirstOrDefaultAsync(s =>
+      s.AssessmentId == assessmentId && s.StudentId == studentId);
+    if (existing == null)
+    {
+      return true;
+    }
+
+    return false;
+  }
+
+  public async Task<List<StudentAssessment>> GetStudentMarks(int organizationId, int studentId, int classId)
+  {
+
+    var res = await db.StudentAssessments
+        .Where(s =>
+            s.StudentId == studentId &&
+            s.Assessment.ClassId == classId &&
+            s.Assessment.Class.OrganizationId == organizationId)
+        .Include(s => s.Assessment)
+        .ToListAsync();
+
+    return res;
+
+  }
 }

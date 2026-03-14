@@ -22,7 +22,6 @@ public class Assessment
     public int FacultyId { get; set; }
     public Faculty Faculty { get; set; } = null!;
     public DateTime? CreatedAt { get; set; } = DateTime.UtcNow;
-
     public ICollection<StudentAssessment> StudentAssessments { get; set; }
         = new List<StudentAssessment>();
 }

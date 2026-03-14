@@ -1,4 +1,3 @@
-using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +9,7 @@ namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AdminController(IMapper mapper, IMediator mediator) : ControllerBase
+    public class AdminController(IMediator mediator) : ControllerBase
     {
 
         [HttpGet("get-admin/{organizationId}/{adminId}")]

@@ -5,6 +5,7 @@ using Qec.Domain.Repository.IAssessmentRepository;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.ICourseRepository;
 using Qec.Domain.Repository.IOrganizationRepository;
+using Qec.Domain.Repository.IStudentAssessmentRepository;
 using Qec.Domain.Repository.IStudentEnrollmentInClass;
 using Qec.Domain.Repository.IStudentRequestRepository;
 using Qec.Domain.Repository.ITeachingAssignmentsRepository;
@@ -14,6 +15,7 @@ using Qec.Infrastructure.Persistence.Repository.AssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.ClassRepository;
 using Qec.Infrastructure.Persistence.Repository.CourseRepository;
 using Qec.Infrastructure.Persistence.Repository.OrganizationRepository;
+using Qec.Infrastructure.Persistence.Repository.StudentAssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentEnrollmentInClassRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentRequestRepository;
 using Qec.Infrastructure.Persistence.Repository.TeachingAssignmentsRepository;
@@ -37,6 +39,8 @@ public static class DependencyInjection
   services.AddScoped<IStudentEnrollmentInClass, StudentEnrollmentInClassRepository>();
   services.AddScoped<ITeachingAssignmentsRepository, TeachingAssignmentsRepository>();
   services.AddScoped<IAssessmentRepository, AssessmentRepository>();
+  services.AddScoped<IStudentAssessmentRepository, StudentAssessmentRepository>();
+
 
 
 

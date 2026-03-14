@@ -17,6 +17,7 @@ public class UploadMarksCommandHandler(
 {
   public async Task<Result<bool>> Handle(UploadMarksCommand request, CancellationToken cancellationToken)
   {
+
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
     if (organization == null)
       return Result<bool>.Error("No organization found");
@@ -28,19 +29,32 @@ public class UploadMarksCommandHandler(
     var assessment = await assessmentRepository.GetAssessmentsByClassId(organization.Id, classEntity.Id);
     if (assessment == null)
       return Result<bool>.Error("No assessment found");
-
     var studentAssessments = new List<StudentAssessment>();
 
     foreach (var mark in request.Dto.StudentMarkDtos)
     {
-      var studentAssessment = new StudentAssessment(
-          mark.StudentId,
-          assessment.Id,
-          mark.ObtainedMarks
-      );
 
-      studentAssessments.Add(studentAssessment);
+      var isExist =
+        await studentAssessmentRepository.IsStudentAssessmentExist(request.Dto.AssessmentId, mark.StudentId);
+
+      if (!isExist)
+      {
+        await studentAssessmentRepository.UpdateMarks(request.Dto.AssessmentId, mark.StudentId, mark.ObtainedMarks);
+      }
+      else
+      {
+        var studentAssessment = new StudentAssessment(
+         mark.StudentId,
+         request.Dto.AssessmentId,
+         mark.ObtainedMarks
+     );
+
+        studentAssessments.Add(studentAssessment);
+      }
+
     }
+
+
 
     await studentAssessmentRepository.UploadStudentMarks(studentAssessments);
 
