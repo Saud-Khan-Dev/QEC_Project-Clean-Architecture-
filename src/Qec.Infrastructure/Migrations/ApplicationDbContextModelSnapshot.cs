@@ -181,6 +181,81 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Faculties");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Feedback", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Subject")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Target")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id", "OrganizationId");
+
+                    b.ToTable("Feedbacks");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.FeedbackSubmission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("FeedbackId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SubmittedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SubmittedBy")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeedbackId");
+
+                    b.ToTable("FeedbackSubmissions");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Organization", b =>
                 {
                     b.Property<int>("Id")
@@ -447,6 +522,17 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.FeedbackSubmission", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Feedback", "Feedback")
+                        .WithMany("FeedbackSubmissions")
+                        .HasForeignKey("FeedbackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feedback");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Student", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.User", "User")
@@ -558,6 +644,11 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Assessments");
 
                     b.Navigation("TeachingAssignments");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Feedback", b =>
+                {
+                    b.Navigation("FeedbackSubmissions");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Organization", b =>

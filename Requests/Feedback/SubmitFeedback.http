@@ -1,0 +1,11 @@
+POST http://localhost:4999/api/feedback/submit-feedback
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "feedbackId": 1,
+  "subjectId": 1,
+  "submittedBy": 1,
+  "rating": 4,
+  "comment": "The faculty explained the concepts very clearly."
+}

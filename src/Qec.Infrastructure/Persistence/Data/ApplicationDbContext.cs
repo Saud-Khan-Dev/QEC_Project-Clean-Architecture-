@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Qec.Domain.Entities.cs;
+using Qec.Domain.Repository.IFeedbackSubmissionRepository;
 using Qec.Infrastructure.Persistence.EntityConfiguration;
 
 namespace Qec.Infrastructure.Persistence.Data;
@@ -19,6 +20,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<StudentRequest> StudentRequestsForClassEnrollment { get; set; } = null!;
   public DbSet<Assessment> Assessments { get; set; } = null!;
   public DbSet<StudentAssessment> StudentAssessments { get; set; } = null!;
+  public DbSet<Feedback> Feedbacks { get; set; } = null!;
+  public DbSet<FeedbackSubmission> FeedbackSubmissions { get; set; } = null!;
+
+
 
 
 
@@ -37,9 +42,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new StudentRequestConfiguration());
     modelBuilder.ApplyConfiguration(new AssessmentConfiguration());
     modelBuilder.ApplyConfiguration(new StudentAssessmentConfiguration());
-
-
-
+    modelBuilder.ApplyConfiguration(new FeedbackConfiguration());
+    modelBuilder.ApplyConfiguration(new FeedbackSubmissionConfiguration());
   }
 }
 

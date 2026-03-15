@@ -1,0 +1,11 @@
+POST http://localhost:4999/api/feedback/create-feedback
+Content-Type: application/json
+
+{
+  "title": "Teaching Quality",
+  "message": "Please rate the quality of the teaching.",
+  "target": "Students",
+  "subject": "Faculty",
+  "createdBy": 1,
+  "organizationId": 1
+}
