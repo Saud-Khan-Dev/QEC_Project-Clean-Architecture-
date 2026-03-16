@@ -19,7 +19,9 @@ public class CreateFeedbackTemplateCommandHandler(IOrganizationRepository organi
       request.Dto.Target,
       request.Dto.Subject,
       request.Dto.CreatedBy,
-      organization.Id
+      organization.Id,
+      request.Dto.StartTime,
+      request.Dto.EndTime
       );
     await feedbackRepository.CreateFeedback(feedback);
     await feedbackRepository.SaveChangesInFeedbackTable();

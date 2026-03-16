@@ -1,0 +1,38 @@
+.feedback-container {
+    background-color: #f8f9fc;
+    min-height: 100vh;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+/* Toggle Button Styling for Target/Subject */
+.btn-outline-primary, .btn-outline-secondary {
+    border-width: 2px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-outline-primary.active {
+    background-color: #4e73df;
+    border-color: #4e73df;
+    color: white;
+}
+
+.btn-outline-secondary.active {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.form-control:focus {
+    border-color: #bac8f3;
+    box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.1);
+}
+
+.form-label {
+    color: #4e73df;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}

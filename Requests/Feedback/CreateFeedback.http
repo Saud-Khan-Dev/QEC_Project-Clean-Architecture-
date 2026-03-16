@@ -2,10 +2,12 @@ POST http://localhost:4999/api/feedback/create-feedback
 Content-Type: application/json
 
 {
-  "title": "Teaching Quality",
-  "message": "Please rate the quality of the teaching.",
-  "target": "Students",
-  "subject": "Faculty",
+  "title": "Course Instrument",
+  "message": "Are the provided facilities to the course enough.",
+  "target": "Faculty",
+  "subject": "Course",
   "createdBy": 1,
-  "organizationId": 1
+  "organizationId": 1,
+  "startTime": "2026-03-16T16:00:00",
+  "endTime": "2026-03-18T16:00:00"
 }

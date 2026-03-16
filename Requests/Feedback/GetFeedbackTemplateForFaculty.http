@@ -1,0 +1,2 @@
+GET http://localhost:4999/api/feedback/1/1/faculties/get-feedback-for-submission
+Content-Type: application/json

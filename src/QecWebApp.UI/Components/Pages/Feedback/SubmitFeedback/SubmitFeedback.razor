@@ -1,0 +1,196 @@
+@page "/org/{OrganizationId:int}/{UserId:int}/{FeedbackFor}/feedback/submit"
+@inject IFeedbackApi FeedbackApi
+@inject IMapper Mapper
+@rendermode InteractiveServer
+
+<div class="submit-feedback-container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            @if (!string.IsNullOrEmpty(_statusMessage))
+            {
+                <div class="alert @(_isSuccess ? "alert-success" : "alert-danger") alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center"
+                     role="alert">
+                    <i class="bi @(_isSuccess ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-3 fs-4"></i>
+                    <div>
+                        <strong class="d-block">@(_isSuccess ? "Thank You!" : "Submission Failed")</strong>
+                        @_statusMessage
+                    </div>
+                    <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
+                </div>
+            }
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-white border-bottom-0 pt-5 px-5 pb-0">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 rounded-pill fw-bold"
+                              style="letter-spacing: 1px;">
+                            @FeedbackFor.ToUpper() FEEDBACK
+                        </span>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-dark">Submit Your Feedback</h2>
+                    <p class="text-muted">Your honest feedback helps us improve our academic environment.</p>
+                </div>
+
+                <div class="card-body p-5">
+                    @if (_isLoading)
+                    {
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-3 text-muted">Loading available feedback forms...</p>
+                        </div>
+                    }
+                    else if (_availableFeedbacks == null || !_availableFeedbacks.Any())
+                    {
+                        <div class="text-center py-5 bg-light rounded-4">
+                            <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
+                            <h5 class="fw-bold text-dark">No Pending Feedback</h5>
+                            <p class="text-muted mb-0">You don't have any pending feedback requests at this time.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <EditForm Model="_model" OnValidSubmit="HandleSubmit">
+                            <DataAnnotationsValidator />
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark">Select Feedback Topic</label>
+                                <InputSelect @bind-Value="_model.FeedbackId"
+                                             class="form-select form-select-lg rounded-3 shadow-sm">
+                                    <option value="0" disabled>-- Choose a topic --</option>
+                                    @foreach (var template in _availableFeedbacks)
+                                    {
+                                        <option value="@template.Id">@template.Title</option>
+                                    }
+                                </InputSelect>
+                                <ValidationMessage For="@(() => _model.FeedbackId)" class="text-danger small mt-1" />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark d-block">Your Rating</label>
+                                <div class="rating-group d-flex gap-2">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        var ratingValue = i;
+                                        <button type="button" class="rating-btn @(_model.Rating == ratingValue ? "active" : "")"
+                                                @onclick="() => SetRating(ratingValue)">
+                                            @ratingValue
+                                        </button>
+                                    }
+                                </div>
+                                <div class="d-flex justify-content-between text-muted small mt-2 px-1">
+                                    <span>Needs Improvement</span>
+                                    <span>Excellent</span>
+                                </div>
+                                <ValidationMessage For="@(() => _model.Rating)" class="text-danger small mt-1" />
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="form-label fw-bold text-dark">Additional Comments <span
+                                    class="text-muted fw-normal">(Optional)</span></label>
+                                    <InputTextArea @bind-Value="_model.Comment" class="form-control rounded-3 shadow-sm"
+                                                   rows="4" placeholder="Share your thoughts, suggestions, or concerns here..." />
+                                    <ValidationMessage For="@(() => _model.Comment)" class="text-danger small mt-1" />
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill shadow-sm fw-bold fs-6"
+                                        disabled="@(_isSubmitting || _model.FeedbackId == 0)">
+                                    @if (_isSubmitting)
+                                    {
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        <span>Submitting...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Submit Feedback</span>
+                                    }
+                                </button>
+                            </EditForm>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int UserId { get; set; }
+    [Parameter] public string FeedbackFor { get; set; } = string.Empty;
+
+    private List<FeedbackResponseModel> _availableFeedbacks = new();
+    private SubmitFeedbackModel _model = new();
+
+    private bool _isLoading = true;
+    private bool _isSubmitting;
+    private string? _statusMessage;
+    private bool _isSuccess;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _isLoading = true;
+
+        // Initialize Model with Route Parameters
+        _model.OrganizationId = OrganizationId;
+        _model.SubmittedBy = UserId;
+        _model.Rating = 0; // Forces user to click a rating
+
+        // Fetch appropriate templates based on role
+        if (FeedbackFor.Equals("faculty", StringComparison.OrdinalIgnoreCase))
+        {
+            var response = await FeedbackApi.GetFeedbackTemplateForFaculty(OrganizationId, UserId);
+            if (response.IsSuccess) _availableFeedbacks = response.Value ?? new();
+        }
+        else if (FeedbackFor.Equals("student", StringComparison.OrdinalIgnoreCase))
+        {
+            var response = await FeedbackApi.GetFeedbackTemplateForStudents(OrganizationId, UserId);
+            if (response.IsSuccess) _availableFeedbacks = response.Value ?? new();
+        }
+
+        _isLoading = false;
+    }
+
+    private void SetRating(int rating)
+    {
+        _model.Rating = rating;
+    }
+
+    private async Task HandleSubmit()
+    {
+        _isSubmitting = true;
+        _statusMessage = null;
+
+        try
+        {
+            var request = Mapper.Map<SubmitFeedbackRequest>(_model);
+            var response = await FeedbackApi.SubmitFeedback(request);
+
+            if (response.IsSuccess)
+            {
+                _isSuccess = true;
+                _statusMessage = "Feedback has been successfully recorded.";
+
+                // Clear the form after a successful submission
+                _model = new SubmitFeedbackModel
+                {
+                    OrganizationId = OrganizationId,
+                    SubmittedBy = UserId,
+                    Rating = 0
+                };
+            }
+            else
+            {
+                _isSuccess = false;
+                _statusMessage = response.Message;
+            }
+        }
+        catch (Exception)
+        {
+            _isSuccess = false;
+            _statusMessage = "An unexpected error occurred while processing your request.";
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+}

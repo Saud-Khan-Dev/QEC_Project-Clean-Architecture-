@@ -6,7 +6,9 @@ public record CreateFeedbackRequest(
     string Target,
     string Subject,
     int CreatedBy,
-    int OrganizationId
+    int OrganizationId,
+    DateTime StartTime,
+    DateTime EndTime
 );
 
 

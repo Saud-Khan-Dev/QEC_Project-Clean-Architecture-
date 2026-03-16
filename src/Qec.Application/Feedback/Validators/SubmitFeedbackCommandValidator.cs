@@ -15,9 +15,6 @@ public class SubmitFeedbackCommandValidator : AbstractValidator<SubmitFeedbackCo
             .GreaterThan(0)
             .WithMessage("FeedbackId must be a valid ID.");
 
-        RuleFor(x => x.Dto.SubjectId)
-            .GreaterThan(0)
-            .WithMessage("SubjectId must be a valid ID.");
 
         RuleFor(x => x.Dto.SubmittedBy)
             .GreaterThan(0)

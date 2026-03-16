@@ -11,7 +11,10 @@ public class Feedback
         FeedbackFor target,
         FeedbackAbout subject,
         int createdBy,
-        int organizationId
+        int organizationId,
+        DateTime startTime,
+        DateTime endTime
+
     )
     {
         Title = title;
@@ -20,7 +23,8 @@ public class Feedback
         Subject = subject;
         CreatedBy = createdBy;
         OrganizationId = organizationId;
-        CreatedAt = DateTime.UtcNow;
+        StartTime = startTime;
+        EndTime = endTime;
     }
 
     private Feedback() { }
@@ -30,12 +34,9 @@ public class Feedback
     public FeedbackFor Target { get; private set; }
     public FeedbackAbout Subject { get; private set; }
     public int CreatedBy { get; private set; }
+    public DateTime StartTime { get; set; }
+    public DateTime EndTime { get; set; }
     public int OrganizationId { get; private set; }
-    public DateTime CreatedAt { get; private set; }
-    public bool IsActive { get; set; } = true;
     public ICollection<FeedbackSubmission> FeedbackSubmissions = new List<FeedbackSubmission>();
-    public void Deactivate()
-    {
-        IsActive = false;
-    }
+
 }

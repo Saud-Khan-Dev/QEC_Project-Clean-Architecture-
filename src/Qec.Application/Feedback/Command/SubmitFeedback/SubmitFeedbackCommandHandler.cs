@@ -43,7 +43,6 @@ public class SubmitFeedbackCommandHandler(IUserRepository userRepository, IOrgan
 
     var submitFeedback = new FeedbackSubmission(
       feedback.Id,
-      request.Dto.SubjectId,
       request.Dto.SubmittedBy,
       request.Dto.Rating,
       request.Dto.Comment

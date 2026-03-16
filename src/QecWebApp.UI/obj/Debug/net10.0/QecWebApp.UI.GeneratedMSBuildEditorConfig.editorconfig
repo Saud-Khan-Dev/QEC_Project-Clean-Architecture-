@@ -122,6 +122,14 @@ build_metadata.AdditionalFiles.CssScope = b-cy474fjqsc
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1VwbG9hZE1hcmtzL1VwbG9hZE1hcmtzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-i804iczj8i
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Feedback/CreateFeedback/CreateFeedback.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GZWVkYmFjay9DcmVhdGVGZWVkYmFjay9DcmVhdGVGZWVkYmFjay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-wdm3h2orz4
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Feedback/SubmitFeedback/SubmitFeedback.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GZWVkYmFjay9TdWJtaXRGZWVkYmFjay9TdWJtaXRGZWVkYmFjay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-b2jpmu8vmo
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ib21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-w6eyc6zx8y

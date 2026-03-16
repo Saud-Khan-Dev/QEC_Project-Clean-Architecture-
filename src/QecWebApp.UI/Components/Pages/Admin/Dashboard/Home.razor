@@ -9,6 +9,10 @@
 </div>
 <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/admin/create-faculty"))">Create Faculty</button>
 <h1>@AdminId</h1>
+
+
+<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">Create
+Feedback</button>
 //Organization Detail Route
 
 @code {

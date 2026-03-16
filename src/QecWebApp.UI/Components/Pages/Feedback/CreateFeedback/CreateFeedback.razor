@@ -1,0 +1,159 @@
+@page "/org/{OrganizationId:int}/{CreatedBy:int}/feedback/create"
+
+@inject  IMapper Mapper
+@inject IFeedbackApi FeedbackApi
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<div class="feedback-container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            @if (!string.IsNullOrEmpty(_statusMessage))
+            {
+                <div class="alert @(_isSuccess ? "alert-success" : "alert-danger") shadow-sm rounded-4 mb-4 border-0 d-flex align-items-center animate__animated animate__fadeIn">
+                    <i class="bi @(_isSuccess ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-3 fs-4"></i>
+                    <div>@_statusMessage</div>
+                </div>
+            }
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white p-4 border-0">
+                    <h3 class="fw-bold mb-1">Create Feedback Campaign</h3>
+                    <p class="mb-0 opacity-75">Define who receives the feedback and what it is regarding.</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <EditForm Model="Model" OnValidSubmit="HandleSubmit">
+                        <DataAnnotationsValidator />
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Feedback Title</label>
+                                <InputText @bind-Value="Model.Title" class="form-control form-control-lg rounded-3"
+                                           placeholder="e.g., Mid-Term Course Evaluation 2026" />
+                                <ValidationMessage For="@(() => Model.Title)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Who is this feedback for?</label>
+                                <div class="d-flex gap-2">
+                                    @foreach (var val in Enum.GetValues<FeedbackFor>())
+                                    {
+                                        <button type="button"
+                                                class="btn btn-outline-primary flex-grow-1 py-2 @(Model.Target == val.ToString() ? "active" : "")"
+                                                @onclick="() => Model.Target = val.ToString()">
+                                            @val
+                                        </button>
+                                    }
+                                </div>
+                                <ValidationMessage For="@(() => Model.Target)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">What is this about?</label>
+                                <div class="d-flex gap-2">
+                                    @foreach (var val in Enum.GetValues<FeedbackAbout>())
+                                    {
+                                        <button type="button"
+                                                class="btn btn-outline-secondary flex-grow-1 py-2 @(Model.Subject == val.ToString() ? "active" : "")"
+                                                @onclick="() => Model.Subject = val.ToString()">
+                                            @val
+                                        </button>
+                                    }
+                                </div>
+                                <ValidationMessage For="@(() => Model.Subject)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Start Date & Time</label>
+                                <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.StartTime"
+                                           class="form-control rounded-3" />
+                                <ValidationMessage For="@(() => Model.StartTime)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">End Date & Time</label>
+                                <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="Model.EndTime"
+                                           class="form-control rounded-3" />
+                                <ValidationMessage For="@(() => Model.EndTime)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Instruction / Message</label>
+                                <InputTextArea @bind-Value="Model.Message" class="form-control rounded-3" rows="4"
+                                               placeholder="Describe the purpose of this feedback..." />
+                                <ValidationMessage For="@(() => Model.Message)" class="text-danger small" />
+                            </div>
+
+                            <div class="col-12 mt-5 border-top pt-4 d-flex gap-3 justify-content-end">
+                                <button type="button" class="btn btn-light px-4 py-2 rounded-pill"
+                                        @onclick="Cancel">Cancel</button>
+                                <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow"
+                                        disabled="@_isSubmitting">
+                                    @if (_isSubmitting)
+                                    {
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        <span>Saving...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Create Feedback</span>
+                                    }
+                                </button>
+                            </div>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int CreatedBy { get; set; }
+
+    private CreateFeedbackModel Model = new();
+    private string? _statusMessage;
+    private bool _isSuccess;
+    private bool _isSubmitting;
+
+    protected override void OnInitialized()
+    {
+        // Set default values
+        Model.OrganizationId = OrganizationId;
+        Model.CreatedBy = CreatedBy;
+        Model.StartTime = DateTime.Now;
+        Model.EndTime = DateTime.Now.AddDays(7);
+        Model.Target = FeedbackFor.Students.ToString(); // Default selection
+        Model.Subject = FeedbackAbout.Course.ToString(); // Default selection
+    }
+
+    private async Task HandleSubmit()
+    {
+        _isSubmitting = true;
+        _statusMessage = null;
+        var request = Mapper.Map<CreateFeedbackRequest>(Model);
+
+        var result = await FeedbackApi.CreateFeedback(request);
+
+        if (result.IsSuccess)
+        {
+            _isSuccess = true;
+            _statusMessage = "Feedback campaign created successfully!";
+            // Reset or Redirect
+            await Task.Delay(2000);
+            Navigation.NavigateTo($"/org/{OrganizationId}/feedback/list");
+        }
+        else
+        {
+            _isSuccess = false;
+            _statusMessage = result.Message;
+        }
+
+        _isSubmitting = false;
+    }
+
+    private void Cancel() => Navigation.NavigateTo($"/org/{OrganizationId}/dashboard");
+}
