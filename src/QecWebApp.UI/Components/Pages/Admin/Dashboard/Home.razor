@@ -13,7 +13,12 @@
 
 <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">Create
 Feedback</button>
-//Organization Detail Route
+
+
+  <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/submitted-feedbacks"))">View Submitted
+Feedbacks</button>
+
+
 
 @code {
 

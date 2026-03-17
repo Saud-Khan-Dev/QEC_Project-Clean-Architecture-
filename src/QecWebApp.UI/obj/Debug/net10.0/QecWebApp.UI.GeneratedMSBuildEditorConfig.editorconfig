@@ -130,6 +130,10 @@ build_metadata.AdditionalFiles.CssScope = b-wdm3h2orz4
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GZWVkYmFjay9TdWJtaXRGZWVkYmFjay9TdWJtaXRGZWVkYmFjay5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-b2jpmu8vmo
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Feedback/SubmittedFeedbacks/SubmittedFeedbacks.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GZWVkYmFjay9TdWJtaXR0ZWRGZWVkYmFja3MvU3VibWl0dGVkRmVlZGJhY2tzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-a404c06qzs
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ib21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-w6eyc6zx8y

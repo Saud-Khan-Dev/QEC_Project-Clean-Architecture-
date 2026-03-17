@@ -29,6 +29,8 @@ public class FeedbackRepository(ApplicationDbContext db) : IFeedbackRepository
                     && f.EndTime >= now)
         .ToListAsync();
   }
+
+
   public async Task SaveChangesInFeedbackTable()
   {
     await db.SaveChangesAsync();

@@ -1,0 +1,172 @@
+@page "/org/{OrgannizationId:int}/submitted-feedbacks"
+@inject IFeedbackApi FeedbackApi
+@rendermode  InteractiveServer
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary mb-0">Submitted Feedbacks</h2>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4 filter-panel">
+        <div class="card-body bg-light rounded">
+            <div class="row g-3 align-items-end">
+                
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold text-muted small">Category</label>
+                    <select class="form-select" @bind="Category">
+                        <option value="">All Categories</option>
+                        @foreach (var cat in Enum.GetValues<FeedbackAbout>())
+                        {
+                            <option value="@cat.ToString()">@cat.ToString()</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold text-muted small">Sort By Date</label>
+                    <select class="form-select" @bind="SortBydate">
+                        <option value="">Default</option>
+                        <option value="desc">Newest First</option>
+                        <option value="asc">Oldest First</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold text-muted small">Sort By Rating</label>
+                    <select class="form-select" @bind="SortByRating">
+                        <option value="">Default</option>
+                        <option value="desc">Highest Rating</option>
+                        <option value="asc">Lowest Rating</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <button class="btn btn-primary w-100" @onclick="LoadFeedbacksAsync" disabled="@IsLoading">
+                        @if (IsLoading)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <span>Loading...</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-funnel-fill me-2"></i> <span>Apply Filters</span>
+                        }
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-muted">Fetching feedbacks...</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="alert alert-danger shadow-sm" role="alert">
+            <h4 class="alert-heading">Oops! Something went wrong.</h4>
+            <p>@ErrorMessage</p>
+        </div>
+    }
+    else if (!Model.Any())
+    {
+        <div class="text-center py-5 bg-white rounded shadow-sm border-0">
+            <h4 class="text-muted">No feedbacks found.</h4>
+            <p class="text-muted small">Try adjusting your filters or check back later.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach (var feedback in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 feedback-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold mb-0 text-truncate" title="@feedback.Title">@feedback.Title</h5>
+                                <span class="badge bg-secondary">@feedback.Subject</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= feedback.Rating)
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star text-muted" style="opacity: 0.3;"></i>
+                                    }
+                                }
+                                <span class="ms-2 small text-muted">(@feedback.Rating/5)</span>
+                            </div>
+
+                            <p class="card-text text-muted feedback-comment">
+                                "@feedback.Comment"
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0 pt-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted fw-semibold">Target: @feedback.Target</small>
+                                @if (DateTime.TryParse(feedback.SubmittedAt, out DateTime parsedDate))
+                                {
+                                    <small class="text-muted"><i class="bi bi-clock me-1"></i>@parsedDate.ToString("MMM dd, yyyy")</small>
+                                }
+                                else
+                                {
+                                    <small class="text-muted"><i class="bi bi-clock me-1"></i>@feedback.SubmittedAt</small>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int OrgannizationId { get; set; }
+    
+    // Filter State
+    private string? SortByRating { get; set; } = string.Empty;
+    private string? Category { get; set; } = string.Empty;
+    private string? SortBydate { get; set; } = string.Empty;
+    
+    // UI State
+    private List<SubmittedFeedbackResponseModel> Model { get; set; } = new();
+    private bool IsLoading { get; set; } = true;
+    private string? ErrorMessage { get; set; } = null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadFeedbacksAsync();
+    }
+
+    private async Task LoadFeedbacksAsync()
+    {
+        IsLoading = true;
+        ErrorMessage = null;
+        StateHasChanged(); // Force UI update to show loading spinner
+
+        var response = await FeedbackApi.GetSubmittedFeedback(OrgannizationId, SortByRating, Category, SortBydate);
+
+        if (response.IsSuccess && response.Value != null)
+        {
+            Model = response.Value;
+        }
+        else
+        {
+            ErrorMessage = response.Message ?? "Failed to load feedbacks. Please try again.";
+        }
+
+        IsLoading = false;
+        StateHasChanged(); // Update UI with new data
+    }
+}

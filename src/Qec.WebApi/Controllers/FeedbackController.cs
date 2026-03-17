@@ -5,6 +5,7 @@ using Qec.Application.Feedback.Command.CreateFeedbackTemplate;
 using Qec.Application.Feedback.Command.SubmitFeedback;
 using Qec.Application.Feedback.Query.GetFeedbackTemplateForFaculties;
 using Qec.Application.Feedback.Query.GetFeedbackTemplateForStudents;
+using Qec.Application.Feedback.Query.GetSubmittedFeedback;
 using Qec.Contract.Feedback.DTOs;
 
 namespace Qec.WebApi.Controllers
@@ -63,5 +64,25 @@ namespace Qec.WebApi.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet("{organizationId}/submissions")]
+        public async Task<IActionResult> GetSubmittedFeedback(
+            [FromRoute] int organizationId,
+            [FromQuery] string? sortByRating,
+            [FromQuery] string? category,
+            [FromQuery] string? sortBydate)
+        {
+            var query = new GetSubmittedFeedbackQuery(organizationId, sortByRating, category, sortBydate);
+            var result = await mediator.Send(query);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+
+            return Ok(result);
+        }
+
+
+
     }
 }

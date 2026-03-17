@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Qec.Domain.Entities.cs;
+using Qec.Domain.Enums.Feedback.FeedbackAbout;
 using Qec.Domain.Repository.IFeedbackSubmissionRepository;
 using Qec.Infrastructure.Persistence.Data;
 
@@ -27,5 +28,36 @@ public class FeedbackSubmissionRepository(ApplicationDbContext db) : IFeedbackSu
     }
 
     return false;
+  }
+  public async Task<List<FeedbackSubmission>> GetSubmittedFeedback(
+     int organizationId,
+     string? sortByRating,
+     string? category,
+     string? sortBydate)
+  {
+    IQueryable<FeedbackSubmission> feedbackQuery = db.FeedbackSubmissions;
+
+    // Filter by organization FIRST
+    feedbackQuery = feedbackQuery
+        .Where(f => f.Feedback.OrganizationId == organizationId).Include(f => f.Feedback);
+
+    // Category filter (enum-safe)
+    if (!string.IsNullOrEmpty(category) &&
+        Enum.TryParse<FeedbackAbout>(category, true, out var parsedCategory))
+    {
+      feedbackQuery = feedbackQuery
+          .Where(f => f.Feedback.Subject == parsedCategory);
+    }
+
+    // Sorting
+    if (sortByRating == "des")
+      feedbackQuery = feedbackQuery.OrderByDescending(f => f.Rating);
+    else if (sortByRating == "asc")
+      feedbackQuery = feedbackQuery.OrderBy(f => f.Rating);
+
+    if (sortBydate == "recent")
+      feedbackQuery = feedbackQuery.OrderByDescending(f => f.SubmittedAt);
+
+    return await feedbackQuery.ToListAsync();
   }
 }

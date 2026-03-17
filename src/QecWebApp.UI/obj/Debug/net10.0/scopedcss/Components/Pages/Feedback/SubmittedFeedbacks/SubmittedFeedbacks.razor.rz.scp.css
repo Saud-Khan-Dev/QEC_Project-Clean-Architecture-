@@ -1,0 +1,31 @@
+/* Smooth hover effect for cards */
+.feedback-card[b-a404c06qzs] {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 12px;
+}
+
+.feedback-card:hover[b-a404c06qzs] {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Ensure long comments are handled gracefully */
+.feedback-comment[b-a404c06qzs] {
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Truncate after 4 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-style: italic;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #0d6efd; /* Bootstrap primary blue */
+}
+
+/* Styling the filter panel to stand out slightly */
+.filter-panel[b-a404c06qzs] {
+    border-radius: 10px;
+}
+
+/* Icon inclusions (Assumes you are using Bootstrap Icons) */
+/* If you don't have Bootstrap icons, you can remove the <i> tags in the Razor file or add the CDN to your index.html/App.razor */
