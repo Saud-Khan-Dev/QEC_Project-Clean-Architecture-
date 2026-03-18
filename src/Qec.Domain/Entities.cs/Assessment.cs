@@ -24,4 +24,5 @@ public class Assessment
     public DateTime? CreatedAt { get; set; } = DateTime.UtcNow;
     public ICollection<StudentAssessment> StudentAssessments { get; set; }
         = new List<StudentAssessment>();
+    public McqAssessmentOnline? McqAssessmentOnline { get; set; }
 }

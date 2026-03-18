@@ -253,6 +253,83 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("FeedbackSubmissions");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.McqAssessmentOnline", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssessmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EndTimeUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartTimeUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TotalQuestions")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssessmentId")
+                        .IsUnique();
+
+                    b.HasIndex("AssessmentId", "OrganizationId");
+
+                    b.ToTable("McqAssessmentOnlines");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.McqQuestion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CorrectOption")
+                        .HasColumnType("int");
+
+                    b.Property<int>("McqAssessmentOnlineId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OptionA")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionB")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionC")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionD")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("McqAssessmentOnlineId");
+
+                    b.ToTable("McqQuestions");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Organization", b =>
                 {
                     b.Property<int>("Id")
@@ -530,6 +607,28 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Feedback");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.McqAssessmentOnline", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Assessment", "Assessment")
+                        .WithOne("McqAssessmentOnline")
+                        .HasForeignKey("Qec.Domain.Entities.cs.McqAssessmentOnline", "AssessmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Assessment");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.McqQuestion", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.McqAssessmentOnline", "McqAssessment")
+                        .WithMany("McqQuestions")
+                        .HasForeignKey("McqAssessmentOnlineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("McqAssessment");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Student", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.User", "User")
@@ -619,6 +718,8 @@ namespace Qec.Infrastructure.Migrations
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Assessment", b =>
                 {
+                    b.Navigation("McqAssessmentOnline");
+
                     b.Navigation("StudentAssessments");
                 });
 
@@ -646,6 +747,11 @@ namespace Qec.Infrastructure.Migrations
             modelBuilder.Entity("Qec.Domain.Entities.cs.Feedback", b =>
                 {
                     b.Navigation("FeedbackSubmissions");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.McqAssessmentOnline", b =>
+                {
+                    b.Navigation("McqQuestions");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Organization", b =>
