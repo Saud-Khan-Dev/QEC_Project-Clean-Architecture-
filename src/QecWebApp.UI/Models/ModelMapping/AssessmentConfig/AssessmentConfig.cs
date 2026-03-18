@@ -10,5 +10,7 @@ public class AssessmentConfig : IRegister
   {
     config.NewConfig<CreateAssessmentModel, CreateAssessmentRequest>();
     config.NewConfig<UploadMarksModel, UploadMarksRequest>();
+    config.NewConfig<CreateOnlineAssessmentMcqModel, CreateOnlineAssessmentMcqRequest>();
+
   }
 }

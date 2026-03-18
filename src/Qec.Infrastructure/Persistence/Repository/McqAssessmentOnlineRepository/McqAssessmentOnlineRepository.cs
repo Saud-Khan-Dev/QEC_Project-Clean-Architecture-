@@ -7,9 +7,10 @@ namespace Qec.Infrastructure.Persistence.Repository.McqAssessmentOnlineRepositor
 public class McqAssessmentOnlineRepository
   (ApplicationDbContext db) : IMcqAssessmentOnlineRepository
 {
-  public async Task CreateOnlineMcqAssessment(McqAssessmentOnline mcqAssessmentOnline)
+  public async Task<McqAssessmentOnline> CreateOnlineMcqAssessment(McqAssessmentOnline mcqAssessmentOnline)
   {
-    await db.McqAssessmentOnlines.AddAsync(mcqAssessmentOnline);
+    var mcqAssessment = await db.McqAssessmentOnlines.AddAsync(mcqAssessmentOnline);
+    return mcqAssessment.Entity;
   }
 
   public async Task SaveChangesInMcqTableTask()

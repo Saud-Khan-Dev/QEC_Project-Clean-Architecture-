@@ -13,8 +13,9 @@ public class McqAssessmentOnline
 
   public ICollection<McqQuestion> McqQuestions{get; set; } = new List<McqQuestion>();
 
-  public McqAssessmentOnline(int assessmentId, int durationMinutes, int totalQuestions, DateTime startTimeUtc, DateTime endTimeUtc)
+  public McqAssessmentOnline(int organizationId, int assessmentId, int durationMinutes, int totalQuestions, DateTime startTimeUtc, DateTime endTimeUtc)
   {
+    OrganizationId = organizationId;
     AssessmentId = assessmentId;
     DurationMinutes = durationMinutes;
     TotalQuestions = totalQuestions;

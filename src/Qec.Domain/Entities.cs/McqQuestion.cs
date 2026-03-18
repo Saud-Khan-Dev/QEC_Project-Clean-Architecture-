@@ -4,8 +4,14 @@ namespace Qec.Domain.Entities.cs;
 
 public class McqQuestion
 {
-    public McqQuestion(string text,
-        string optionA, string optionB, string optionC, string optionD, OptionType correctOption)
+    public McqQuestion(
+        string text,
+        string optionA,
+        string optionB,
+        string optionC,
+        string optionD,
+        OptionType correctOption
+        )
     {
         OptionA = optionA;
         OptionB = optionB;

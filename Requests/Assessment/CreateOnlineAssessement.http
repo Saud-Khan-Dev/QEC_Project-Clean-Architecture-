@@ -1,0 +1,39 @@
+POST  http://localhost:4999/api/assessment/create-online-assessment
+Content-Type: application/json
+
+
+{
+  "organizationId": 1,
+  "createAssessment": {
+    "assessmentTitle": "Mid Term Quiz - OOP",
+    "baseMarks": 20,
+    "facultyId": 1,
+    "organizationId": 1,
+    "classId": 1,
+    "category": "Quiz"
+  },
+  "mcqs": [
+    {
+      "id": 1,
+      "text": "What is OOP?",
+      "optionA": "Object Oriented Programming",
+      "optionB": "Only One Process",
+      "optionC": "Open Output Protocol",
+      "optionD": "None of the above",
+      "correctOption": "A"
+    },
+    {
+      "id": 2,
+      "text": "Which is not a pillar of OOP?",
+      "optionA": "Encapsulation",
+      "optionB": "Inheritance",
+      "optionC": "Polymorphism",
+      "optionD": "Compilation",
+      "correctOption": "D"
+    }
+  ],
+  "durationMinutes": 60,
+  "totalQuestions": 2,
+  "startTimeUtc": "2026-03-20T09:00:00Z",
+  "endTimeUtc": "2026-03-20T10:00:00Z"
+}

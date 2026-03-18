@@ -1,0 +1,37 @@
+.max-w-1200[b-s7mp6x1ngz] {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Subtle input styling for a cleaner look */
+.form-control[b-s7mp6x1ngz], .form-select[b-s7mp6x1ngz] {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus[b-s7mp6x1ngz], .form-select:focus[b-s7mp6x1ngz] {
+    border-color: #86b7fe;
+    background-color: #fff !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Question Cards Hover Effect */
+.question-card[b-s7mp6x1ngz] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.question-card:hover[b-s7mp6x1ngz] {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important;
+}
+
+/* Make Bootstrap icons align nicely */
+.bi[b-s7mp6x1ngz] {
+    vertical-align: -0.125em;
+}
+
+/* Custom coloring for correct answer highlights */
+.bg-success-subtle[b-s7mp6x1ngz] {
+    background-color: #d1e7dd !important;
+}

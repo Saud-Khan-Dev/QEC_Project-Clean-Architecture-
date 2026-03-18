@@ -1,14 +1,18 @@
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/assessment/create"
-@using System.Text.Json
-@using Qec.Contract.Assessment.DTOs
+
+@rendermode InteractiveServer
 @inject IMapper Mapper
 @inject IClassApi ClassApi
 @inject IAssessmentApi AssessmentApi
 @inject NavigationManager Nav
-@rendermode InteractiveServer
 
-<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
-    <div class="row g-4">
+
+<button @onclick="@(()=>Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))"
+                > Online Mcqs</button >
+
+
+        <div class=" dashboard-wrapper container-fluid py-4 px-lg-5">
+<div class="row g-4">
 
         <div class="col-lg-4 col-xl-3">
             <div class="sticky-sidebar">
@@ -179,6 +183,8 @@
             ShowMessage("Please select a valid class first.", false);
             return;
         }
+
+
 
         _isSubmitting = true;
 

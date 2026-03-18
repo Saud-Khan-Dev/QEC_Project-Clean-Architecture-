@@ -2,6 +2,7 @@ using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Assessment.Command.CreateAssessment;
+using Qec.Application.Assessment.Command.CreateOnlineAssessment;
 using Qec.Application.Assessment.Command.UploadMarks;
 using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
 using Qec.Application.Assessment.Query.GetStudentMarks;
@@ -56,6 +57,18 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+        [HttpPost("create-online-assessment")]
+        public async Task<IActionResult> CreateOnlineMcqAssessment([FromBody] CreateOnlineAssessmentMcqRequest request)
+        {
+            var command = mapper.Map<CreateOnlineAssessmentCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
     }
 
 }

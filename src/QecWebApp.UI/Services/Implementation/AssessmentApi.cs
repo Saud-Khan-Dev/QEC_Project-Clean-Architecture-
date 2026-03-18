@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qec.Contract.Assessment.DTOs;
 using QecWebApp.UI.Models.AssessmentModel;
 using QecWebApp.UI.Services.Abstraction;
@@ -12,6 +13,31 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/create-assessment", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return data;
+
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<bool>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<bool>> CreateOnlineAssessmentMcqs(CreateOnlineAssessmentMcqRequest request)
+  {
+    try
+    {
+      Console.WriteLine(JsonSerializer.Serialize(request));
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/create-online-assessment", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

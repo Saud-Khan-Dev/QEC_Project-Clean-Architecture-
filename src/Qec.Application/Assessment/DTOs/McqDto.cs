@@ -4,6 +4,7 @@ namespace Qec.Application.Assessment.DTOs;
 
 public record McqDto(
         int Id,
+        int McqAssessmentOnlineId,
         string Text,
         string OptionA,
         string OptionB,
