@@ -54,4 +54,9 @@ public class StudentAssessmentRepository(ApplicationDbContext db) : IStudentAsse
     return res;
 
   }
+
+  public async Task AddStudentAssessment(StudentAssessment studentAssessment)
+  {
+    await db.StudentAssessments.AddAsync(studentAssessment);
+  }
 }

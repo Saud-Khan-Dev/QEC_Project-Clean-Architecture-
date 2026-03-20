@@ -1,0 +1,36 @@
+/* Assessments.razor.css */
+
+.assessment-card[b-ulfijst2q0] {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 12px;
+    background: #f8f9fa; /* Very light gray background */
+}
+
+.assessment-card:hover[b-ulfijst2q0] {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important; /* Bootstrap shadow-lg equivalent */
+}
+
+.btn-start-test[b-ulfijst2q0] {
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;
+}
+
+.btn-start-test:hover[b-ulfijst2q0] {
+    background-color: #0d6efd; /* Bootstrap primary blue */
+    color: white;
+    transform: scale(1.02);
+}
+
+/* Optional: Adding a subtle gradient to the top edge of the cards */
+.assessment-card[b-ulfijst2q0]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}

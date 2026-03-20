@@ -46,17 +46,17 @@ public class GetStudentMarksQueryHandler(IStudentAssessmentRepository studentAss
       return Result<List<GetStudentMarksDto>>.Error("No data found");
     }
 
-    var result = marks.Select(m => new GetStudentMarksDto(
-      m.Id,
-      m.StudentId,
-      m.ObtainedMarks,
-      new AssessmentResponseDto(
-        m.Assessment.Id,
-        m.Assessment.AssessmentTitle,
-        m.Assessment.BaseMarks,
-        m.Assessment.Category
-        )
-      )).ToList();
-    return Result<List<GetStudentMarksDto>>.Ok(result);
+    // var result = marks.Select(m => new GetStudentMarksDto(
+    //   m.Id,
+    //   m.StudentId,
+    //   m.ObtainedMarks,
+    //   new AssessmentResponseDto(
+    //     m.Assessment.Id,
+    //     m.Assessment.AssessmentTitle,
+    //     m.Assessment.BaseMarks,
+    //     m.Assessment.Category
+    //     )
+    //   )).ToList();
+    return Result<List<GetStudentMarksDto>>.Ok(mapper.Map<List<GetStudentMarksDto>>(marks));
   }
 }

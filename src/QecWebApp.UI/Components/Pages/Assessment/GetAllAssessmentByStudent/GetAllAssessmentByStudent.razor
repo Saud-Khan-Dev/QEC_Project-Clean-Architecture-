@@ -1,0 +1,104 @@
+@page "/organization/{OrganizationId:int}/{StudentId:int}/class/{ClassId:int}/assessment"
+@inject IAssessmentApi AssessmentApi
+@rendermode  InteractiveServer
+@inject NavigationManager NavigationManager
+
+<div class="container py-4">
+  <div class="mb-4 border-bottom pb-2 d-flex justify-content-between align-items-end">
+    <div>
+      <h2 class="mb-0 text-primary fw-bold">Class Assessments</h2>
+      <p class="text-muted mb-0">Select an assessment to begin your test.</p>
+    </div>
+  </div>
+
+  @if (_isLoading)
+  {
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 200px;">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+  else if (!_assessments.Any())
+  {
+    <div class="alert alert-info shadow-sm" role="alert">
+      <i class="bi bi-info-circle me-2"></i> No assessments found for this class.
+    </div>
+  }
+  else
+  {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @foreach (var assessment in _assessments)
+      {
+        <div class="col">
+          <div class="card h-100 shadow-sm assessment-card border-0">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge @GetBadgeClass(assessment.Category) px-3 py-2 rounded-pill">
+                  @assessment.Category.ToString()
+                </span>
+                <span class="text-muted small fw-bold">
+                  <i class="bi bi-star-fill text-warning"></i> @assessment.BaseMarks Marks
+                </span>
+              </div>
+              <h5 class="card-title mt-3 fw-bold text-dark">@assessment.AssessmentTitle</h5>
+            </div>
+
+            <div class="card-footer bg-white border-top-0 pt-0 pb-3 px-3">
+              @if (assessment.Category == AssessmentCategory.Quiz)
+              {
+                <button class="btn btn-outline-primary w-100 fw-semibold btn-start-test"
+                        @onclick="() => GoToTest(assessment.Id)">
+                  Start MCQ Test <i class="bi bi-arrow-right-short ms-1"></i>
+                </button>
+              }
+              else
+              {
+                <div class="text-center text-muted small py-2 bg-light rounded">
+                  <i class="bi bi-journal-text me-1"></i> Standard Assessment
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@code {
+  [Parameter] public int OrganizationId { get; set; }
+  [Parameter] public int StudentId { get; set; }
+  [Parameter] public int ClassId { get; set; }
+
+  private List<AssessmentResponseModel> _assessments = new();
+  private bool _isLoading = true;
+
+  protected override async Task OnInitializedAsync()
+  {
+    _isLoading = true;
+    var response = await AssessmentApi.GetAllAssessmentsByClassId(OrganizationId, ClassId);
+
+    if (response != null && response.IsSuccess)
+    {
+      _assessments = response.Value ?? new List<AssessmentResponseModel>();
+    }
+    _isLoading = false;
+
+  }
+
+  private void GoToTest(int assessmentId)
+  {
+    var testUrl = $"/org/{OrganizationId}/{StudentId}/assessment/{assessmentId}/take";
+    NavigationManager.NavigateTo(testUrl);
+  }
+
+  private string GetBadgeClass(AssessmentCategory category) => category switch
+  {
+    AssessmentCategory.Quiz => "bg-primary text-white",
+    AssessmentCategory.Assignment => "bg-success text-white",
+    AssessmentCategory.MidTerm => "bg-warning text-dark",
+    AssessmentCategory.FinalTerm => "bg-danger text-white",
+    _ => "bg-secondary text-white"
+  };
+}

@@ -464,6 +464,105 @@ main[b-v7p31fhgpr] {
 .bg-success-subtle[b-s7mp6x1ngz] {
     background-color: #d1e7dd !important;
 }
+/* /Components/Pages/Assessment/GetAllAssessmentByStudent/GetAllAssessmentByStudent.razor.rz.scp.css */
+/* Assessments.razor.css */
+
+.assessment-card[b-ulfijst2q0] {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 12px;
+    background: #f8f9fa; /* Very light gray background */
+}
+
+.assessment-card:hover[b-ulfijst2q0] {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important; /* Bootstrap shadow-lg equivalent */
+}
+
+.btn-start-test[b-ulfijst2q0] {
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;
+}
+
+.btn-start-test:hover[b-ulfijst2q0] {
+    background-color: #0d6efd; /* Bootstrap primary blue */
+    color: white;
+    transform: scale(1.02);
+}
+
+/* Optional: Adding a subtle gradient to the top edge of the cards */
+.assessment-card[b-ulfijst2q0]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+/* /Components/Pages/Assessment/McqAssessment/McqAssessment.razor.rz.scp.css */
+/* Container for options */
+.option-btn[b-hbldj3sodx] {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+}
+
+.option-btn:hover[b-hbldj3sodx] {
+    border-color: #0d6efd;
+    background-color: #f8fbff;
+}
+
+/* Style for the selected answer */
+.selected-option[b-hbldj3sodx] {
+    border-color: #0d6efd !important;
+    background-color: #e7f1ff !important;
+    color: #0d6efd !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.option-label[b-hbldj3sodx] {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    background: #f1f3f5;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.selected-option .option-label[b-hbldj3sodx] {
+    background: #0d6efd;
+    color: white;
+}
+
+.timer-display[b-hbldj3sodx] {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 5px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* Pulse animation when time is running out */
+@keyframes pulse-b-hbldj3sodx {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.animate-pulse[b-hbldj3sodx] {
+    animation: pulse-b-hbldj3sodx 1s infinite;
+}
+
+.card[b-hbldj3sodx] {
+    border-radius: 15px;
+}
 /* /Components/Pages/AuthForms/Staff/Login/LoginStaff.razor.rz.scp.css */
 /* Centers the login card on the screen */
 .login-container[b-6vnsq1vwe6] {

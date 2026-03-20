@@ -1,6 +1,12 @@
 @page "/organization/{OrganizationId:int}/{StudentId:int}/class/{ClassId:int}"
 @rendermode InteractiveServer
 @inject ICourseApi CourseApi
+@inject NavigationManager Nav
+
+<button
+    @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/class/{ClassId}/assessment"))">View
+    Assessments</button>
+
 
 <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
     <div class="row g-4">

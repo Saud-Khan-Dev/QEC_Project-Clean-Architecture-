@@ -7,6 +7,7 @@ using Qec.Domain.Repository.ICourseRepository;
 using Qec.Domain.Repository.IFeedbackRepository;
 using Qec.Domain.Repository.IFeedbackSubmissionRepository;
 using Qec.Domain.Repository.IMcqAssessmentOnlineRepository;
+using Qec.Domain.Repository.IMcqSubmissionRepository;
 using Qec.Domain.Repository.IOrganizationRepository;
 using Qec.Domain.Repository.IStudentAssessmentRepository;
 using Qec.Domain.Repository.IStudentEnrollmentInClass;
@@ -20,6 +21,7 @@ using Qec.Infrastructure.Persistence.Repository.CourseRepository;
 using Qec.Infrastructure.Persistence.Repository.FeedbackRepository;
 using Qec.Infrastructure.Persistence.Repository.FeedbackSubmissionRepository;
 using Qec.Infrastructure.Persistence.Repository.McqAssessmentOnlineRepository;
+using Qec.Infrastructure.Persistence.Repository.McqSubmissionRepository;
 using Qec.Infrastructure.Persistence.Repository.OrganizationRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentAssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentEnrollmentInClassRepository;
@@ -49,6 +51,8 @@ public static class DependencyInjection
   services.AddScoped<IFeedbackRepository,FeedbackRepository>();
   services.AddScoped<IFeedbackSubmissionRepository, FeedbackSubmissionRepository>();
   services.AddScoped<IMcqAssessmentOnlineRepository, McqAssessmentOnlineRepository>();
+  services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
+
 
   return services;
  }

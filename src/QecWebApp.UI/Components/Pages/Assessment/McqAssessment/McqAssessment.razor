@@ -1,0 +1,136 @@
+@page "/org/{OrganizationId:int}/{StudentId:int}/assessment/{AssessmentId:int}/take"
+@using System.Threading
+@inject IAssessmentApi AssessmentApi
+@rendermode  InteractiveServer
+@implements IDisposable
+
+<div class="container mt-5">
+    @if (_quizData == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Loading your assessment...</p>
+        </div>
+    }
+    else
+    {
+        <div class="sticky-top bg-white pt-3 pb-2 mb-4 border-bottom shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2 px-3">
+                <h4 class="mb-0 fw-bold">Question @(_currentIndex + 1) <span class="text-muted fs-6">of
+                    @_quizData.TotalQuestions</span></h4>
+                    <div class="timer-display @(_timeLeft.TotalMinutes < 2 ? "text-danger animate-pulse" : "text-dark")">
+                        <i class="bi bi-clock-history me-2"></i>
+                        @_timeLeft.ToString(@"mm\:ss")
+                    </div>
+                </div>
+                <div class="progress" style="height: 8px; border-radius: 0;">
+                    <div class="progress-bar bg-primary" role="progressbar" style="width: @(CalculateProgress())%"></div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-lg p-4 mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4 lh-base">@_currentQuestion.Text</h5>
+
+                            <div class="options-list d-grid gap-3">
+                                @foreach (var option in GetOptions(_currentQuestion))
+                                {
+                                    <button type="button"
+                                            class="btn btn-outline-light text-dark text-start p-3 option-btn @(GetSelectedClass(option.Key))"
+                                            @onclick="() => SelectOption(option.Key)">
+                                        <span class="option-label me-3">@option.Key</span>
+                                        @option.Value
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-secondary px-4 py-2" disabled="@(_currentIndex == 0)"
+                                @onclick="PrevQuestion">Previous</button>
+
+                        @if (_currentIndex < _quizData.McqQuestions.Count - 1)
+                        {
+                            <button class="btn btn-primary px-5 py-2 fw-bold" @onclick="NextQuestion">Next Question</button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-success px-5 py-2 fw-bold" @onclick="SubmitQuiz">Submit Final Answers</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int StudentId { get; set; }
+    [Parameter] public int AssessmentId { get; set; }
+
+    private McqAssessmentResponseModel? _quizData;
+    private int _currentIndex = 0;
+    private TimeSpan _timeLeft;
+    private Timer? _timer;
+    private Dictionary<int, string> _userAnswers = new(); // Stores QuestionId -> SelectedOption (A, B, C, or D)
+
+    private McqQuestion _currentQuestion => _quizData!.McqQuestions[_currentIndex];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await AssessmentApi.GetAssessmentMcqs(OrganizationId, AssessmentId);
+        if (response != null && response.IsSuccess)
+        {
+            _quizData = response.Value;
+            _timeLeft = TimeSpan.FromMinutes(_quizData.DurationMinutes);
+            StartTimer();
+        }
+    }
+
+    private void StartTimer()
+    {
+        _timer = new Timer(_ =>
+        {
+            if (_timeLeft.TotalSeconds > 0)
+            {
+                _timeLeft = _timeLeft.Subtract(TimeSpan.FromSeconds(1));
+                InvokeAsync(StateHasChanged);
+            }
+            else
+            {
+                _timer?.Dispose();
+                SubmitQuiz(); // Auto-submit when time is up
+            }
+        }, null, 0, 1000);
+    }
+
+    private void SelectOption(string optionKey) => _userAnswers[_currentQuestion.Id] = optionKey;
+
+    private string GetSelectedClass(string optionKey) =>
+        _userAnswers.ContainsKey(_currentQuestion.Id) && _userAnswers[_currentQuestion.Id] == optionKey
+        ? "selected-option" : "";
+
+    private void NextQuestion() => _currentIndex++;
+    private void PrevQuestion() => _currentIndex--;
+
+    private double CalculateProgress() => ((double)(_currentIndex + 1) / _quizData!.TotalQuestions) * 100;
+
+    private void SubmitQuiz()
+    {
+        Console.WriteLine("Quiz Submitted!");
+        // Logic to send _userAnswers to API goes here
+    }
+
+    private Dictionary<string, string> GetOptions(McqQuestion q) => new()
+    {
+        { "A", q.OptionA },
+        { "B", q.OptionB },
+        { "C", q.OptionC },
+        { "D", q.OptionD }
+    };
+
+    public void Dispose() => _timer?.Dispose();
+}

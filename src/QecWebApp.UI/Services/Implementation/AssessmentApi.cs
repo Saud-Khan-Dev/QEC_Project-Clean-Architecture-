@@ -36,7 +36,6 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
   {
     try
     {
-      Console.WriteLine(JsonSerializer.Serialize(request));
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/create-online-assessment", request);
       if (!response.IsSuccessStatusCode)
       {
@@ -79,6 +78,31 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     catch (Exception)
     {
       return ApiResult<List<AssessmentResponseModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<McqAssessmentResponseModel>> GetAssessmentMcqs(int organizationId, int assessmentId)
+  {
+    try
+    {
+      
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/{assessmentId}/mcqs");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<McqAssessmentResponseModel>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<McqAssessmentResponseModel>>() ?? ApiResult<McqAssessmentResponseModel>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<McqAssessmentResponseModel>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<McqAssessmentResponseModel>.Error("An unexpected error occurred");
     }
   }
 

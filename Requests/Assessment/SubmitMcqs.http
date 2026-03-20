@@ -1,0 +1,16 @@
+POST   http://localhost:4999/api/assessment/mcqs/submit
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "studentId": 1,
+  "assessmentId": 1026,
+  "mcqAssessmentOnlineId": 1018,
+  "mcqSubmissionAnswerDto": [
+    { "mcqQuestionId": 1030, "selectedOption": "C" },
+    { "mcqQuestionId": 1031, "selectedOption": "A" },
+    { "mcqQuestionId": 1032, "selectedOption": "A" },
+    { "mcqQuestionId": 1033, "selectedOption": "B" },
+    { "mcqQuestionId": 1034, "selectedOption": "A" }
+  ]
+}

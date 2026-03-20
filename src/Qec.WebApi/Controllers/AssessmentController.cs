@@ -3,8 +3,10 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Assessment.Command.CreateAssessment;
 using Qec.Application.Assessment.Command.CreateOnlineAssessment;
+using Qec.Application.Assessment.Command.McqSubmission;
 using Qec.Application.Assessment.Command.UploadMarks;
 using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
+using Qec.Application.Assessment.Query.GetMcqAssessmentsForSubmission;
 using Qec.Application.Assessment.Query.GetStudentMarks;
 using Qec.Contract.Assessment.DTOs;
 
@@ -68,6 +70,32 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+        [HttpGet("{organizationId}/{assessmentId}/mcqs")]
+        public async Task<IActionResult> GetMcqsAssessment([FromRoute] int organizationId, [FromRoute] int assessmentId)
+        {
+
+            var result = await mediator.Send(new GetMcqAssessmentsForSubmissionQuery(organizationId, assessmentId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
+        [HttpPost("mcqs/submit")]
+        public async Task<IActionResult> SubmitMcqs([FromBody] McqSubmissionRequest request)
+        {
+            var command = mapper.Map<McqSubmissionCommand>(request);
+
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
 
     }
 

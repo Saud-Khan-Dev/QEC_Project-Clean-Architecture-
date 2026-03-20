@@ -13,27 +13,53 @@ Content-Type: application/json
     "category": "Quiz"
   },
   "mcqs": [
-    {
-      "id": 1,
-      "text": "What is OOP?",
-      "optionA": "Object Oriented Programming",
-      "optionB": "Only One Process",
-      "optionC": "Open Output Protocol",
-      "optionD": "None of the above",
-      "correctOption": "A"
-    },
-    {
-      "id": 2,
-      "text": "Which is not a pillar of OOP?",
-      "optionA": "Encapsulation",
-      "optionB": "Inheritance",
-      "optionC": "Polymorphism",
-      "optionD": "Compilation",
-      "correctOption": "D"
-    }
+     {
+    "text": "Which concept allows using the same method name with different implementations?",
+    "optionA": "Encapsulation",
+    "optionB": "Inheritance",
+    "optionC": "Polymorphism",
+    "optionD": "Abstraction",
+    "correctOption": "C"
+  },
+  {
+    "text": "Which OOP principle hides internal implementation details?",
+    "optionA": "Encapsulation",
+    "optionB": "Polymorphism",
+    "optionC": "Inheritance",
+    "optionD": "Overloading",
+    "correctOption": "A"
+  },
+  {
+
+    "text": "Which keyword is used to inherit a class in C#?",
+    "optionA": "this",
+    "optionB": "base",
+    "optionC": ":",
+    "optionD": "inherits",
+    "correctOption": "C"
+  },
+  {
+
+    "text": "Which concept allows a class to have multiple forms?",
+    "optionA": "Encapsulation",
+    "optionB": "Polymorphism",
+    "optionC": "Abstraction",
+    "optionD": "Inheritance",
+    "correctOption": "B"
+  },
+  {
+
+    "text": "What is abstraction in OOP?",
+    "optionA": "Hiding implementation and showing only functionality",
+    "optionB": "Binding data together",
+    "optionC": "Creating multiple classes",
+    "optionD": "Using multiple inheritance",
+    "correctOption": "A"
+  }
   ],
   "durationMinutes": 60,
   "totalQuestions": 2,
-  "startTimeUtc": "2026-03-20T09:00:00Z",
-  "endTimeUtc": "2026-03-20T10:00:00Z"
+  "startTimeUtc": "2026-03-20T23:23:00Z",
+  "endTimeUtc": "2026-03-22T00:00:00Z"
+
 }

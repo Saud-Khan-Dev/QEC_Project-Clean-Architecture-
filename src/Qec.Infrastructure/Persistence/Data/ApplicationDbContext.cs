@@ -24,6 +24,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<FeedbackSubmission> FeedbackSubmissions { get; set; } = null!;
   public DbSet<McqAssessmentOnline> McqAssessmentOnlines { get; set; } = null!;
   public DbSet<McqQuestion> McqQuestions { get; set; } = null!;
+  public DbSet<McqSubmission> McqSubmissions { get; set; } = null!;
+  public DbSet<McqSubmissionAnswer> McqSubmissionAnswers { get; set; } = null!;
+
+
 
 
 
@@ -45,9 +49,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new FeedbackSubmissionConfiguration());
     modelBuilder.ApplyConfiguration(new McqAssessmentOnlineConfiguration());
     modelBuilder.ApplyConfiguration(new McqQuestionConfiguration());
-
-
-
+    modelBuilder.ApplyConfiguration(new McqSubmissionConfiguration());
+    modelBuilder.ApplyConfiguration(new McqSubmissionAnswerConfiguration());
 
   }
 }
