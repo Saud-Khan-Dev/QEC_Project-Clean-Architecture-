@@ -502,66 +502,86 @@ main[b-v7p31fhgpr] {
     border-top-right-radius: 12px;
 }
 /* /Components/Pages/Assessment/McqAssessment/McqAssessment.razor.rz.scp.css */
-/* Container for options */
-.option-btn[b-hbldj3sodx] {
+/* Custom Option Cards */
+.option-card[b-hbldj3sodx] {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: #fff;
     border: 2px solid #e9ecef;
-    border-radius: 10px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    background-color: #ffffff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    height: 100%;
+    width: 100%;
 }
 
-.option-btn:hover[b-hbldj3sodx] {
+.option-card:hover[b-hbldj3sodx] {
     border-color: #0d6efd;
     background-color: #f8fbff;
+    transform: translateY(-2px);
 }
 
-/* Style for the selected answer */
-.selected-option[b-hbldj3sodx] {
-    border-color: #0d6efd !important;
-    background-color: #e7f1ff !important;
-    color: #0d6efd !important;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+.option-card.selected[b-hbldj3sodx] {
+    border-color: #0d6efd;
+    background-color: #e7f1ff;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
 }
 
-.option-label[b-hbldj3sodx] {
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    line-height: 30px;
-    text-align: center;
+.option-indicator[b-hbldj3sodx] {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
     background: #f1f3f5;
     border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
+    margin-right: 1rem;
+    color: #495057;
+    transition: 0.2s;
 }
 
-.selected-option .option-label[b-hbldj3sodx] {
+.option-card.selected .option-indicator[b-hbldj3sodx] {
     background: #0d6efd;
-    color: white;
+    color: #fff;
 }
 
-.timer-display[b-hbldj3sodx] {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 1.5rem;
-    font-weight: bold;
-    padding: 5px 15px;
-    background: #f8f9fa;
+.option-text[b-hbldj3sodx] {
+    font-size: 0.95rem;
+    color: #343a40;
+}
+
+/* Question Navigator */
+.q-nav-btn[b-hbldj3sodx] {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 8px;
+    font-weight: 600;
 }
 
-/* Pulse animation when time is running out */
+/* Timer Animation */
 @keyframes pulse-b-hbldj3sodx {
     0% { opacity: 1; }
     50% { opacity: 0.5; }
     100% { opacity: 1; }
 }
-
 .animate-pulse[b-hbldj3sodx] {
     animation: pulse-b-hbldj3sodx 1s infinite;
 }
 
-.card[b-hbldj3sodx] {
-    border-radius: 15px;
+.font-monospace[b-hbldj3sodx] {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+
+/* Smooth Scrolling for Jump-to links */
+html[b-hbldj3sodx] {
+    scroll-behavior: smooth;
 }
 /* /Components/Pages/AuthForms/Staff/Login/LoginStaff.razor.rz.scp.css */
 /* Centers the login card on the screen */

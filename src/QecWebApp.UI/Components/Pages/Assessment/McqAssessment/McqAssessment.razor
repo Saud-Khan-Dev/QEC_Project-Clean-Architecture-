@@ -1,136 +1,303 @@
 @page "/org/{OrganizationId:int}/{StudentId:int}/assessment/{AssessmentId:int}/take"
 @using System.Threading
-@inject IAssessmentApi AssessmentApi
-@rendermode  InteractiveServer
 @implements IDisposable
+@inject IAssessmentApi AssessmentApi
+@inject IMapper Mapper
+@rendermode InteractiveServer
 
-<div class="container mt-5">
-    @if (_quizData == null)
-    {
-        <div class="text-center">
-            <div class="spinner-border text-primary" role="status"></div>
-            <p>Loading your assessment...</p>
+<div class="assessment-wrapper bg-light min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="navbar-brand mb-0 h1">Assessment Portal</span>
+            
+            <div class="timer-box d-flex align-items-center bg-white rounded-pill px-4 py-2 shadow-sm">
+                <i class="bi bi-alarm me-2 @(_timeRemaining.TotalMinutes < 5 ? "text-danger animate-pulse" : "text-primary")"></i>
+                <span class="fw-bold font-monospace @(_timeRemaining.TotalMinutes < 5 ? "text-danger" : "text-dark")">
+                    @_timeRemaining.ToString(@"hh\:mm\:ss")
+                </span>
+            </div>
         </div>
-    }
-    else
-    {
-        <div class="sticky-top bg-white pt-3 pb-2 mb-4 border-bottom shadow-sm">
-            <div class="d-flex justify-content-between align-items-center mb-2 px-3">
-                <h4 class="mb-0 fw-bold">Question @(_currentIndex + 1) <span class="text-muted fs-6">of
-                    @_quizData.TotalQuestions</span></h4>
-                    <div class="timer-display @(_timeLeft.TotalMinutes < 2 ? "text-danger animate-pulse" : "text-dark")">
-                        <i class="bi bi-clock-history me-2"></i>
-                        @_timeLeft.ToString(@"mm\:ss")
+    </nav>
+
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-8">
+                @if (_isLoading)
+                {
+                    <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-3 text-muted">Initialising assessment environment...</p>
                     </div>
-                </div>
-                <div class="progress" style="height: 8px; border-radius: 0;">
-                    <div class="progress-bar bg-primary" role="progressbar" style="width: @(CalculateProgress())%"></div>
-                </div>
+                }
+                else if (_submissionResult != null)
+                {
+                    <div class="card shadow border-0 rounded-lg text-center p-5 mt-5">
+                        <div class="display-1 mb-4">
+                            <i class="bi @(_isSuccess ? "bi-check-circle text-success" : "bi-exclamation-triangle text-danger")"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">@(_isSuccess ? "Success!" : "Submission Alert")</h2>
+                        <p class="lead text-secondary">@_submissionResult</p>
+                        <button class="btn btn-primary mt-3 px-5 py-2 rounded-pill" onclick="window.location.reload()">Back to Home</button>
+                    </div>
+                }
+                else
+                {
+                    <EditForm Model="@_submitMcqModel" OnValidSubmit="Submit">
+                        <DataAnnotationsValidator />
+
+                        @foreach (var (question, index) in _mcqAssessmentResponseModel.McqQuestions.Select((q, i) => (q, i)))
+                        {
+                            var answerModel = _submitMcqModel.McqSubmissionAnswerDto.First(a => a.McqQuestionId == question.Id);
+
+                            <div class="question-card card mb-4 shadow-sm border-0" id="q-@question.Id">
+                                <div class="card-header bg-white py-3 d-flex align-items-center">
+                                    <span class="badge bg-primary me-2 px-3 py-2 rounded-pill">Question @(index + 1)</span>
+                                </div>
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold mb-4">@question.Text</h5>
+
+                                    <InputRadioGroup @bind-Value="answerModel.SelectedOption" Name="@($"question_{question.Id}")">
+                                        <div class="row g-3">
+                                            @foreach (var opt in new[] { ("A", question.OptionA), ("B", question.OptionB), ("C", question.OptionC), ("D", question.OptionD) })
+                                            {
+                                                <div class="col-md-6">
+                                                    <label class="option-card @(answerModel.SelectedOption == opt.Item1 ? "selected" : "")">
+                                                        <InputRadio Value="@opt.Item1" class="d-none" />
+                                                        <div class="option-indicator">@opt.Item1</div>
+                                                        <div class="option-text">@opt.Item2</div>
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </InputRadioGroup>
+                                    
+                                    <div class="mt-3">
+                                        <ValidationMessage For="@(() => answerModel.SelectedOption)" class="text-danger small fw-bold" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-end mb-5">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow" disabled="@_isSubmitting">
+                                @if (_isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-2"></span>
+                                    <span>Syncing Results...</span>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-send-check me-2"></i><span>Submit Final Assessment</span>
+                                }
+                            </button>
+                        </div>
+                    </EditForm>
+                }
             </div>
 
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="card border-0 shadow-lg p-4 mb-4">
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="card border-0 shadow-sm rounded-lg mb-4">
                         <div class="card-body">
-                            <h5 class="card-title mb-4 lh-base">@_currentQuestion.Text</h5>
-
-                            <div class="options-list d-grid gap-3">
-                                @foreach (var option in GetOptions(_currentQuestion))
-                                {
-                                    <button type="button"
-                                            class="btn btn-outline-light text-dark text-start p-3 option-btn @(GetSelectedClass(option.Key))"
-                                            @onclick="() => SelectOption(option.Key)">
-                                        <span class="option-label me-3">@option.Key</span>
-                                        @option.Value
-                                    </button>
-                                }
+                            <h6 class="fw-bold text-muted text-uppercase small mb-3">Overall Progress</h6>
+                            @{
+                                var answeredCount = _submitMcqModel.McqSubmissionAnswerDto.Count(a => !string.IsNullOrEmpty(a.SelectedOption));
+                                var totalCount = _mcqAssessmentResponseModel.McqQuestions.Count;
+                                var progress = totalCount > 0 ? (answeredCount * 100) / totalCount : 0;
+                            }
+                            <div class="progress mb-2" style="height: 10px; border-radius: 5px;">
+                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width: @progress%"></div>
                             </div>
+                            <small class="text-muted">You have answered @answeredCount out of @totalCount questions.</small>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between">
-                        <button class="btn btn-secondary px-4 py-2" disabled="@(_currentIndex == 0)"
-                                @onclick="PrevQuestion">Previous</button>
-
-                        @if (_currentIndex < _quizData.McqQuestions.Count - 1)
-                        {
-                            <button class="btn btn-primary px-5 py-2 fw-bold" @onclick="NextQuestion">Next Question</button>
-                        }
-                        else
-                        {
-                            <button class="btn btn-success px-5 py-2 fw-bold" @onclick="SubmitQuiz">Submit Final Answers</button>
-                        }
-                    </div>
                 </div>
             </div>
-        }
+        </div>
     </div>
+</div>
 
 @code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int StudentId { get; set; }
     [Parameter] public int AssessmentId { get; set; }
 
-    private McqAssessmentResponseModel? _quizData;
-    private int _currentIndex = 0;
-    private TimeSpan _timeLeft;
-    private Timer? _timer;
-    private Dictionary<int, string> _userAnswers = new(); // Stores QuestionId -> SelectedOption (A, B, C, or D)
+    private McqAssessmentResponseModel _mcqAssessmentResponseModel = new();
+    private SubmitMcqModel _submitMcqModel = new();
 
-    private McqQuestion _currentQuestion => _quizData!.McqQuestions[_currentIndex];
+    private bool _isLoading = true;
+    private bool _isSubmitting = false;
+    private string? _submissionResult;
+    private bool _isSuccess = false;
+
+    // Timer related fields
+    private PeriodicTimer? _timer;
+    private CancellationTokenSource _cts = new();
+    private TimeSpan _timeRemaining = TimeSpan.Zero;
+    private DateTime _deadlineUtc;
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await AssessmentApi.GetAssessmentMcqs(OrganizationId, AssessmentId);
-        if (response != null && response.IsSuccess)
+        try
         {
-            _quizData = response.Value;
-            _timeLeft = TimeSpan.FromMinutes(_quizData.DurationMinutes);
-            StartTimer();
-        }
-    }
+            var response = await AssessmentApi.GetAssessmentMcqs(OrganizationId, AssessmentId);
 
-    private void StartTimer()
-    {
-        _timer = new Timer(_ =>
-        {
-            if (_timeLeft.TotalSeconds > 0)
+            if (response != null && response.Value != null)
             {
-                _timeLeft = _timeLeft.Subtract(TimeSpan.FromSeconds(1));
-                InvokeAsync(StateHasChanged);
+                _mcqAssessmentResponseModel = response.Value;
+                InitializeSubmissionModel();
+                _ = StartServerSideTimer(); // Fire and forget the timer
             }
             else
             {
-                _timer?.Dispose();
-                SubmitQuiz(); // Auto-submit when time is up
+                _submissionResult = "Failed to load assessment data.";
             }
-        }, null, 0, 1000);
+        }
+        catch (Exception ex)
+        {
+            _submissionResult = "An error occurred while loading the assessment.";
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _isLoading = false;
+        }
     }
 
-    private void SelectOption(string optionKey) => _userAnswers[_currentQuestion.Id] = optionKey;
-
-    private string GetSelectedClass(string optionKey) =>
-        _userAnswers.ContainsKey(_currentQuestion.Id) && _userAnswers[_currentQuestion.Id] == optionKey
-        ? "selected-option" : "";
-
-    private void NextQuestion() => _currentIndex++;
-    private void PrevQuestion() => _currentIndex--;
-
-    private double CalculateProgress() => ((double)(_currentIndex + 1) / _quizData!.TotalQuestions) * 100;
-
-    private void SubmitQuiz()
+    private void InitializeSubmissionModel()
     {
-        Console.WriteLine("Quiz Submitted!");
-        // Logic to send _userAnswers to API goes here
+        // 1. Set the top-level required properties
+        _submitMcqModel.OrganizationId = OrganizationId;
+        _submitMcqModel.StudentId = StudentId;
+        _submitMcqModel.AssessmentId = AssessmentId;
+        _submitMcqModel.McqAssessmentOnlineId = _mcqAssessmentResponseModel.Id;
+
+        // 2. Pre-populate the answers list so Blazor can bind to them
+        _submitMcqModel.McqSubmissionAnswerDto = _mcqAssessmentResponseModel.McqQuestions
+            .Select(q => new McqSubmissionAnswerRequestModel
+            {
+                McqQuestionId = q.Id,
+                SelectedOption = string.Empty // Leaves radio buttons unselected initially
+            }).ToList();
     }
 
-    private Dictionary<string, string> GetOptions(McqQuestion q) => new()
+    private async Task StartServerSideTimer()
     {
-        { "A", q.OptionA },
-        { "B", q.OptionB },
-        { "C", q.OptionC },
-        { "D", q.OptionD }
-    };
+        // Use DateTime.UtcNow. This runs on the server, so local client clock changes do nothing.
+        DateTime nowUtc = DateTime.UtcNow;
 
-    public void Dispose() => _timer?.Dispose();
+        // Calculate when the test should end based on duration
+        DateTime durationDeadline = nowUtc.AddMinutes(_mcqAssessmentResponseModel.DurationMinutes);
+
+        // Ensure it doesn't exceed the absolute EndTimeUtc of the assessment
+        if (DateTime.TryParse(_mcqAssessmentResponseModel.EndTimeUtc, out DateTime parsedApiEndTime))
+        {
+            // If the API provided EndTimeUtc is earlier than the duration allowance, cap it.
+            _deadlineUtc = parsedApiEndTime < durationDeadline ? parsedApiEndTime : durationDeadline;
+        }
+        else
+        {
+            _deadlineUtc = durationDeadline;
+        }
+
+        _timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+
+        try
+        {
+            // Loop ticks exactly once per second on the server
+            while (await _timer.WaitForNextTickAsync(_cts.Token))
+            {
+                _timeRemaining = _deadlineUtc - DateTime.UtcNow;
+
+                if (_timeRemaining.TotalSeconds <= 0)
+                {
+                    _timeRemaining = TimeSpan.Zero;
+                    await InvokeAsync(StateHasChanged);
+
+                    // Time is up! Auto-submit the form.
+                    await AutoSubmit();
+                    break;
+                }
+
+                // Update UI every second
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected when component is disposed
+        }
+    }
+
+    private async Task Submit()
+    {
+        if (_isSubmitting) return;
+
+        _isSubmitting = true;
+        _submissionResult = null;
+
+        try
+        {
+            var request = Mapper.Map<McqSubmissionRequest>(_submitMcqModel);
+            var response = await AssessmentApi.SubmitMcqs(request);
+
+            if (response.IsSuccess)
+            {
+                _isSuccess = true;
+                _submissionResult = "Assessment submitted successfully!";
+                // Stop timer once successfully submitted
+                _cts.Cancel();
+            }
+            else
+            {
+                _isSuccess = false;
+                _submissionResult = response.Message ?? "Failed to submit assessment.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _isSuccess = false;
+            _submissionResult = "An unexpected error occurred during submission.";
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    private async Task AutoSubmit()
+    {
+        // Called when timer hits 0. Bypasses the EditForm validation check
+        // to force submit whatever they currently have.
+        _isSubmitting = true;
+
+        try
+        {
+            var request = Mapper.Map<McqSubmissionRequest>(_submitMcqModel);
+            var response = await AssessmentApi.SubmitMcqs(request);
+
+            _isSuccess = response.IsSuccess;
+            _submissionResult = _isSuccess ? "Time's up! Assessment auto-submitted successfully." : "Time's up! Failed to auto-submit.";
+        }
+        catch (Exception)
+        {
+            _isSuccess = false;
+            _submissionResult = "Time's up! An error occurred during auto-submission.";
+        }
+        finally
+        {
+            _isSubmitting = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose()
+    {
+        // Vital to prevent memory leaks in Blazor Server
+        _cts.Cancel();
+        _cts.Dispose();
+        _timer?.Dispose();
+    }
 }
