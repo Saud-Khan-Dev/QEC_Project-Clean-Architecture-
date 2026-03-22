@@ -154,6 +154,71 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DocumentTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("EndingDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartingDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id", "OrganizationId");
+
+                    b.ToTable("DocumentTemplates");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplateKeyword", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DocumentTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Keyword")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentTemplateId");
+
+                    b.HasIndex("Id", "DocumentTemplateId");
+
+                    b.ToTable("DocumentTemplateKeywords");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>
                 {
                     b.Property<int>("Id")
@@ -637,6 +702,17 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Faculty");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplateKeyword", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.DocumentTemplate", "DocumentTemplate")
+                        .WithMany("Keywords")
+                        .HasForeignKey("DocumentTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DocumentTemplate");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.User", "User")
@@ -809,6 +885,11 @@ namespace Qec.Infrastructure.Migrations
             modelBuilder.Entity("Qec.Domain.Entities.cs.Course", b =>
                 {
                     b.Navigation("TeachingAssignments");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplate", b =>
+                {
+                    b.Navigation("Keywords");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>

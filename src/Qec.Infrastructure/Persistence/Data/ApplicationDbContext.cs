@@ -26,6 +26,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<McqQuestion> McqQuestions { get; set; } = null!;
   public DbSet<McqSubmission> McqSubmissions { get; set; } = null!;
   public DbSet<McqSubmissionAnswer> McqSubmissionAnswers { get; set; } = null!;
+  public DbSet<DocumentTemplate> DocumentTemplates { get; set; } = null!;
+  public DbSet<DocumentTemplateKeyword> DocumentTemplateKeywords { get; set; } = null!;
+
+
 
 
 
@@ -51,6 +55,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new McqQuestionConfiguration());
     modelBuilder.ApplyConfiguration(new McqSubmissionConfiguration());
     modelBuilder.ApplyConfiguration(new McqSubmissionAnswerConfiguration());
+    modelBuilder.ApplyConfiguration(new DocumentTemplateConfiguration());
+    modelBuilder.ApplyConfiguration(new DocumentTemplateKeywordConfiguration());
+
+
 
   }
 }
