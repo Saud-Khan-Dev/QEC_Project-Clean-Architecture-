@@ -185,6 +185,9 @@ namespace Qec.Infrastructure.Migrations
                     b.Property<int>("OrganizationId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("StartingDateTime")
                         .HasColumnType("datetime2");
 

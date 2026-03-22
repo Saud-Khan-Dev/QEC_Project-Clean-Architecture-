@@ -12,11 +12,14 @@
 
 
 <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">Create
-Feedback</button>
+  Feedback</button>
 
 
   <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/submitted-feedbacks"))">View Submitted
-Feedbacks</button>
+    Feedbacks</button>
+
+    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/document/create-template"))">Create
+Document Template</button>
 
 
 

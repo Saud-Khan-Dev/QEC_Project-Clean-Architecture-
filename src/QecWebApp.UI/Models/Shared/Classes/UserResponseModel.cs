@@ -1,5 +1,4 @@
-
-namespace QecWebApp.UI.Models.Shared;
+namespace QecWebApp.UI.Models.Shared.Classes;
 
 public class UserResponseModel
 {

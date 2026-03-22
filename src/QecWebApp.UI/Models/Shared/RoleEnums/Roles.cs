@@ -1,4 +1,6 @@
-namespace QecWebApp.UI.Models.Shared;
+
+
+namespace QecWebApp.UI.Models.Shared.RoleEnums;
 
 public static class Roles
 {

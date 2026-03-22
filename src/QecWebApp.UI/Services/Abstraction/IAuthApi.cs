@@ -1,5 +1,6 @@
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.Shared;
+using QecWebApp.UI.Models.Shared.Classes;
 using QecWebApp.UI.Models.Staff;
 using QecWebApp.UI.Services.Shared;
 

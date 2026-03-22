@@ -1235,6 +1235,88 @@ html[b-hbldj3sodx] {
     background-color: #4f46e5;
     transform: translateY(-1px);
 }
+/* /Components/Pages/Document/CreateDocumentTemplate/CreateDocumentTemplate.razor.rz.scp.css */
+/* Container and Card Structure */
+.template-container[b-mjy930zznc] {
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.template-card[b-mjy930zznc] {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: none;
+    overflow: hidden;
+}
+
+/* Header and Body Padding */
+.template-header[b-mjy930zznc] {
+    background-color: #0d6efd; /* Bootstrap Primary Blue */
+    color: white;
+    padding: 1rem 1.5rem;
+}
+
+.template-body[b-mjy930zznc] {
+    padding: 1.5rem;
+}
+
+/* Form Group Styling */
+.form-group label[b-mjy930zznc] {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.required-asterisk[b-mjy930zznc] {
+    color: #dc3545; /* Bootstrap Danger Red */
+}
+
+.validation-text[b-mjy930zznc] {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Keyword Section */
+.keyword-section[b-mjy930zznc] {
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #f8f9fa;
+}
+
+.empty-keywords-text[b-mjy930zznc] {
+    color: #6c757d;
+    font-size: 0.875em;
+    margin-bottom: 0.5rem;
+}
+
+.keyword-row[b-mjy930zznc] {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.add-keyword-btn[b-mjy930zznc] {
+    margin-top: 0.25rem;
+}
+
+/* Actions and Dividers */
+.form-divider[b-mjy930zznc] {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    color: #dee2e6;
+}
+
+.form-actions[b-mjy930zznc] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
 /* /Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor.rz.scp.css */
 /* Custom Icon Boxes */
 .icon-box-sm[b-j5nggz2jjx] {

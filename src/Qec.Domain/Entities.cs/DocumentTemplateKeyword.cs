@@ -2,9 +2,8 @@ namespace Qec.Domain.Entities.cs;
 
 public class DocumentTemplateKeyword
 {
-    public DocumentTemplateKeyword(int documentTemplateId, string keyword)
+    public DocumentTemplateKeyword(string keyword)
     {
-        DocumentTemplateId = documentTemplateId;
         Keyword = keyword;
     }
 

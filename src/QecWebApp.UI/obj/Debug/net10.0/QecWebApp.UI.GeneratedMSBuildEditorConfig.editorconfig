@@ -118,6 +118,10 @@ build_metadata.AdditionalFiles.CssScope = b-4uz4wkd40o
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Db3Vyc2UvQ3JlYXRlQ291cnNlRm9ybS9DcmVhdGVDb3Vyc2VGb3JtLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-2jj2t23yxj
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/CreateDocumentTemplate/CreateDocumentTemplate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9DcmVhdGVEb2N1bWVudFRlbXBsYXRlL0NyZWF0ZURvY3VtZW50VGVtcGxhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-mjy930zznc
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzL0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-j5nggz2jjx

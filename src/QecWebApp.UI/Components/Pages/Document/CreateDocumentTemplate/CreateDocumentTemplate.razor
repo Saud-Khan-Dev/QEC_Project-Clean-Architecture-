@@ -1,0 +1,194 @@
+@page "/org/{OrganizationId:int}/{CreatedById:int}/document/create-template"
+@using System.Text.Json
+@inject IMapper Mapper
+@inject IDocumentApi DocumentApi
+@rendermode InteractiveServer
+<div class="template-container">
+    <div class="template-card">
+        <div class="template-header">
+            <h4 class="m-0"><i class="bi bi-file-earmark-plus"></i> Create Document Template</h4>
+        </div>
+
+        <div class="template-body">
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <div class="alert alert-danger">@_errorMessage</div>
+            }
+
+            @if (!string.IsNullOrEmpty(_successMessage))
+            {
+                <div class="alert alert-success">@_successMessage</div>
+            }
+
+            <EditForm Model="_createDocumentTemplateModel" OnValidSubmit="Submit" FormName="Document-Template">
+                <DataAnnotationsValidator />
+
+                <div class="row g-4">
+                    <div class="col-md-12 form-group">
+                        <label>Document Title <span class="required-asterisk">*</span></label>
+                        <InputText @bind-Value="_createDocumentTemplateModel.DocumentTitle" class="form-control"
+                                   placeholder="Enter a concise title..." />
+                        <ValidationMessage For="@(() => _createDocumentTemplateModel.DocumentTitle)"
+                                           class="validation-text" />
+                    </div>
+
+                    <div class="col-md-12 form-group">
+                        <label>Description <span class="required-asterisk">*</span></label>
+                        <InputTextArea @bind-Value="_createDocumentTemplateModel.Description" class="form-control"
+                                       rows="3" placeholder="Describe the purpose of this template..." />
+                        <ValidationMessage For="@(() => _createDocumentTemplateModel.Description)"
+                                           class="validation-text" />
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label>Starting Date & Time <span class="required-asterisk">*</span></label>
+                        <InputDate Type="InputDateType.DateTimeLocal"
+                                   @bind-Value="_createDocumentTemplateModel.StartingDateTime" class="form-control" />
+                        <ValidationMessage For="@(() => _createDocumentTemplateModel.StartingDateTime)"
+                                           class="validation-text" />
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label>Ending Date & Time <span class="required-asterisk">*</span></label>
+                        <InputDate Type="InputDateType.DateTimeLocal"
+                                   @bind-Value="_createDocumentTemplateModel.EndingDateTime" class="form-control" />
+                        <ValidationMessage For="@(() => _createDocumentTemplateModel.EndingDateTime)"
+                                           class="validation-text" />
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <label>Target Role <span class="required-asterisk">*</span></label>
+                        <InputSelect @bind-Value="_createDocumentTemplateModel.Role" class="form-select">
+                            <option value="">-- Select a Role --</option>
+                            @foreach (var role in Enum.GetValues<UserRoles>())
+                            {
+                                <option value="@role">@role.ToString()</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="@(() => _createDocumentTemplateModel.Role)" class="validation-text" />
+                    </div>
+
+                    <div class="col-md-12 form-group">
+                        <label>Keywords</label>
+                        <div class="keyword-section">
+                            @if (_createDocumentTemplateModel.Keywords.Count == 0)
+                            {
+                                <p class="empty-keywords-text">No keywords added. Adding keywords improves searchability.
+                                </p>
+                            }
+
+                            @for (int i = 0; i < _createDocumentTemplateModel.Keywords.Count; i++)
+                            {
+                                var index = i;
+                                var keyword = _createDocumentTemplateModel.Keywords[index];
+
+                                <div class="keyword-row">
+                                    <InputText @bind-Value="keyword.Keyword" class="form-control"
+                                               placeholder="e.g. Finance, Report, Q1" />
+                                    <button type="button" class="btn btn-outline-danger"
+                                            @onclick="() => RemoveKeyword(keyword)">Remove</button>
+                                </div>
+                                <ValidationMessage For="@(() => keyword.Keyword)" class="validation-text" />
+                            }
+
+                            <button type="button" class="btn btn-sm btn-secondary add-keyword-btn"
+                                    @onclick="AddKeyword">+ Add Keyword</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="form-divider" />
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-light border" @onclick="ResetForm"
+                            disabled="@_isSubmitting">Reset</button>
+                    <button type="submit" class="btn btn-primary" disabled="@_isSubmitting">
+                        @if (_isSubmitting)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <span>Saving...</span>
+                        }
+                        else
+                        {
+                            <span>Create Template</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    // The C# code block remains exactly the same as the previous version
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int CreatedById { get; set; }
+
+    [SupplyParameterFromForm(FormName = "Document-Template")]
+    private CreateDocumentTemplateModel _createDocumentTemplateModel { get; set; } = new();
+    private bool _isSubmitting = false;
+    private string? _errorMessage;
+    private string? _successMessage;
+
+    protected override void OnParametersSet()
+    {
+        if (_createDocumentTemplateModel.OrganizationId == 0)
+        {
+            InitializeModel();
+        }
+    }
+
+    private void InitializeModel()
+    {
+        _createDocumentTemplateModel = new CreateDocumentTemplateModel
+        {
+            OrganizationId = OrganizationId,
+            CreatedByUserId = CreatedById,
+            StartingDateTime = DateTime.Now,
+            EndingDateTime = DateTime.Now.AddDays(7),
+            Keywords = new List<DocumentTemplateKeywordModel> { new() }
+        };
+    }
+
+    private void AddKeyword() => _createDocumentTemplateModel.Keywords.Add(new DocumentTemplateKeywordModel());
+    private void RemoveKeyword(DocumentTemplateKeywordModel keyword) =>
+    _createDocumentTemplateModel.Keywords.Remove(keyword);
+
+    private void ResetForm()
+    {
+        _errorMessage = null;
+        _successMessage = null;
+        InitializeModel();
+    }
+
+    protected async Task Submit()
+    {
+        _isSubmitting = true;
+        _errorMessage = null;
+        _successMessage = null;
+
+        try
+        {
+            var request = Mapper.Map<CreateDocumentTemplateRequest>(_createDocumentTemplateModel);
+            var response = await DocumentApi.CreateDocumentTemplate(request);
+              
+            if (response != null && response.IsSuccess)
+            {
+                _successMessage = "Template created successfully!";
+                InitializeModel();
+            }
+            else
+            {
+                _errorMessage = "Failed to create template. Please check your inputs and try again.";
+            }
+        }
+        catch (Exception)
+        {
+            _errorMessage = "An unexpected error occurred while processing your request.";
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+}

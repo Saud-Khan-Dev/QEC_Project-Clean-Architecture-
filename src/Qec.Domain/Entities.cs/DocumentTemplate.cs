@@ -1,3 +1,5 @@
+using Qec.Domain.Enums.Roles;
+
 namespace Qec.Domain.Entities.cs;
 
 public class DocumentTemplate
@@ -6,10 +8,11 @@ public class DocumentTemplate
       int organizationId,
       string documentTitle,
       string description,
-      ICollection<DocumentTemplateKeyword> keywords,
       DateTime startingDateTime,
       DateTime endingDateTime,
-      int createdByUserId)
+      int createdByUserId,
+      Role role
+      )
   {
     if (string.IsNullOrWhiteSpace(documentTitle))
       throw new ArgumentException("Document title is required");
@@ -20,13 +23,13 @@ public class DocumentTemplate
     OrganizationId = organizationId;
     DocumentTitle = documentTitle;
     Description = description;
-    Keywords = keywords;
     StartingDateTime = startingDateTime;
     EndingDateTime = endingDateTime;
     CreatedByUserId = createdByUserId;
+    Role = role;
   }
 
-  private DocumentTemplate(){}
+  private DocumentTemplate() { }
   public int Id { get; set; }
 
   public int OrganizationId { get; set; }
@@ -34,18 +37,25 @@ public class DocumentTemplate
 
   public string Description { get; set; }
 
-  public ICollection<DocumentTemplateKeyword> Keywords { get; set; }
+  public ICollection<DocumentTemplateKeyword> Keywords { get; set; } = new List<DocumentTemplateKeyword>();
 
   public DateTime StartingDateTime { get; set; }
   public DateTime EndingDateTime { get; set; }
 
   public bool IsActive { get; set; } = true;
 
+  public Role Role { get; set; }
+
   public int CreatedByUserId { get; set; }
   public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
   public bool IsExpired => DateTime.UtcNow > EndingDateTime;
-
-
+  public void AddKeywords(IList<DocumentTemplateKeyword> keywords)
+  {
+    foreach (var documentTemplateKeyword in keywords)
+    {
+      Keywords.Add(documentTemplateKeyword);
+    }
+  }
 
 
 }

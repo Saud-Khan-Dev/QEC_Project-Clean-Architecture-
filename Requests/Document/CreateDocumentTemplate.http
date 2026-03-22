@@ -1,0 +1,23 @@
+POST http://localhost:4999/api/document/create-document-template
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "documentTitle": "Employee Policy Document",
+  "description": "This document contains company policies and guidelines.",
+  "keywords": [
+    {
+      "keyword": "Policy"
+    },
+    {
+      "keyword": "HR"
+    },
+    {
+      "keyword": "Compliance"
+    }
+  ],
+  "startingDateTime": "2026-03-22T09:00:00Z",
+  "endingDateTime": "2026-04-22T17:00:00Z",
+  "createdByUserId": 1,
+  "role": "Faculty"
+}

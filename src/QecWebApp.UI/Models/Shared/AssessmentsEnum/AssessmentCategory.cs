@@ -1,4 +1,5 @@
-namespace QecWebApp.UI.Models.Shared;
+
+namespace QecWebApp.UI.Models.Shared.AssessmentsEnum;
 
 public enum AssessmentCategory
 {
