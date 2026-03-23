@@ -1,8 +1,8 @@
-POST http://localhost:4999/api/student/student/create-student-account
+POST http://localhost:4999/api/auth/student/create-student-account
 Content-Type: application/json
 
 {
-  "organizationId": 2002,
+  "organizationId": 1,
   "name": "Asad Khan",
   "email": "asad.khan@example.com",
   "password": "StrongPassword@123"

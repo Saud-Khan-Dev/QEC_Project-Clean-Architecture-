@@ -4,4 +4,4 @@ using Qec.Application.Users.Common.DTOs;
 
 namespace Qec.Application.Users.Admin.Query.GetAdminById;
 
-public record GetAdminByIdQuery(int OrganizationId, int AdminId) : IRequest<Result<AcademicPersonResponse>>;
+public record GetAdminByIdQuery(int OrganizationId, int UserId) : IRequest<Result<AcademicPersonResponse>>;

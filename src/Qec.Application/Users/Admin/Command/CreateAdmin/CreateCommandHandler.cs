@@ -39,6 +39,7 @@ public class CreateCommandHandler(IUserRepository repository, IOrganizationRepos
        newUser.Name,
        newUser.Email,
        Role.Admin.ToString()
+      //  jwtToken.GenerateToken(user)
       );
     return Result<UserResponse>.Ok(response);
   }

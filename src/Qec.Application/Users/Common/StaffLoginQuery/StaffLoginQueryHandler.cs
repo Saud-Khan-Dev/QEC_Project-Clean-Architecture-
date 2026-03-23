@@ -42,6 +42,7 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
           user.Name,
           user.Email,
           Role.Admin.ToString()
+          // jwtToken.GenerateToken(user)
           ));
     }
     else if (user.Faculty != null)
@@ -58,6 +59,8 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
           user.Name,
           user.Email,
           Role.Faculty.ToString()
+          // jwtToken.GenerateToken(user)
+
       ));
     }
     return Result<UserResponse>.Error("Invalid Credentials");

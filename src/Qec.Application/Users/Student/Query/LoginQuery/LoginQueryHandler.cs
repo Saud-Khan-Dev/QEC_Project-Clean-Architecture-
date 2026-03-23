@@ -36,7 +36,6 @@ public class LoginQueryHandler(IOrganizationRepository organizationRepository, I
       user.Name,
       user.Email,
       Role.Student.ToString()
-
       );
     return Result<UserResponse>.Ok(result);
   }

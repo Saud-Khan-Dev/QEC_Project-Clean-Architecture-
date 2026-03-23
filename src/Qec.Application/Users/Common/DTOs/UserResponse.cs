@@ -7,4 +7,5 @@ public record UserResponse(
   string Name,
   string Email,
   string Role
+  // string Token
 );

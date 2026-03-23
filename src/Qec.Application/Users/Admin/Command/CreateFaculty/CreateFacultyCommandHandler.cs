@@ -37,6 +37,8 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IOrganizati
       newUser.Name,
       newUser.Email,
       Role.Faculty.ToString()
+          // jwtToken.GenerateToken(user)
+
     );
     return Result<UserResponse>.Ok(response);
   }

@@ -39,6 +39,8 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
             newUser.Name,
             newUser.Email,
             Role.Student.ToString()
+        //   jwtToken.GenerateToken(user)
+
             );
 
         return Result<UserResponse>.Ok(result);

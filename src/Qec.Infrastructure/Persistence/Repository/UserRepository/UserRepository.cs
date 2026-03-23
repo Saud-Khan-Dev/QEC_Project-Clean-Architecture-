@@ -95,4 +95,9 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
       .Where(o => o.OrganizationId == organizationId).ToListAsync();
     return users;
   }
+
+  public async Task<User?> GetUserByIdAsync(int organizationId, int userId)
+  {
+    return await db.Users.Include(u => u.Admin).Include(u => u.Student).Include(u => u.Faculty).FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId);
+  }
 }

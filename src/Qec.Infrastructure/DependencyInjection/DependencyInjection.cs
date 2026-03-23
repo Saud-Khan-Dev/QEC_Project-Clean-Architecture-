@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Qec.Application.Common.Interface.Security;
+using Qec.Application.Common.Interface.Token;
 using Qec.Domain.Repository.IAssessmentRepository;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.ICourseRepository;
@@ -30,6 +32,8 @@ using Qec.Infrastructure.Persistence.Repository.StudentEnrollmentInClassReposito
 using Qec.Infrastructure.Persistence.Repository.StudentRequestRepository;
 using Qec.Infrastructure.Persistence.Repository.TeachingAssignmentsRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
+using Qec.Infrastructure.Security.PasswordHasher;
+using Qec.Infrastructure.Security.Token;
 
 namespace Qec.Infrastructure.DependencyInjection;
 
@@ -43,19 +47,26 @@ public static class DependencyInjection
      });
   services.AddScoped<IUserRepository, UserRepository>();
   services.AddScoped<IOrganizationRepository, OrganizationRepository>();
-  services.AddScoped<IClassRepository,ClassRepository>();
+  services.AddScoped<IClassRepository, ClassRepository>();
   services.AddScoped<ICourseRepository, CourseRepository>();
-  services.AddScoped<IStudentRequestRepository,StudentRequestRepository>();
+  services.AddScoped<IStudentRequestRepository, StudentRequestRepository>();
   services.AddScoped<IStudentEnrollmentInClass, StudentEnrollmentInClassRepository>();
   services.AddScoped<ITeachingAssignmentsRepository, TeachingAssignmentsRepository>();
   services.AddScoped<IAssessmentRepository, AssessmentRepository>();
   services.AddScoped<IStudentAssessmentRepository, StudentAssessmentRepository>();
-  services.AddScoped<IFeedbackRepository,FeedbackRepository>();
+  services.AddScoped<IFeedbackRepository, FeedbackRepository>();
   services.AddScoped<IFeedbackSubmissionRepository, FeedbackSubmissionRepository>();
   services.AddScoped<IMcqAssessmentOnlineRepository, McqAssessmentOnlineRepository>();
   services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
   services.AddScoped<IDocumentTemplateRepository, DocumentTemplateRepository>();
 
+
+  //JWT Section
+
+  // services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
+  // services.AddSingleton<IJwtToken, JwtToken>();
+  // services.AddSingleton<IPasswordHasher, PasswordHasher>();
   return services;
  }
+
 }
