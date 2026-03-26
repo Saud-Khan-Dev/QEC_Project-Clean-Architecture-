@@ -1,0 +1,123 @@
+@page "/org/{OrganizationId:int}/address/manage"
+@using Mapster
+@inject IAddressApi AddressApi
+@rendermode InteractiveServer
+
+<div class="add-address-wrapper">
+    <div class="address-card">
+        <div class="card-header">
+            <div class="header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <line x1="12" y1="7" x2="12" y2="13"></line>
+                    <line x1="9" y1="10" x2="15" y2="10"></line>
+                </svg>
+            </div>
+            <h2>Add New Address</h2>
+            <p class="subtitle">Enter the primary location details for this organization.</p>
+        </div>
+
+        <div class="card-body">
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="alert alert-error">@ErrorMessage</div>
+            }
+            @if (!string.IsNullOrEmpty(SuccessMessage))
+            {
+                <div class="alert alert-success">@SuccessMessage</div>
+            }
+
+            <EditForm Model="@Model" OnValidSubmit="HandleSubmitAsync">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="streetNo">Street Number & Name</label>
+                        <InputText id="streetNo" class="form-control" @bind-Value="Model.StreetNo"
+                                   placeholder="e.g., 123 Main St, Suite 400" />
+                        <ValidationMessage For="@(() => Model.StreetNo)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <InputText id="city" class="form-control" @bind-Value="Model.City"
+                                   placeholder="e.g., New York" />
+                        <ValidationMessage For="@(() => Model.City)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <InputText id="country" class="form-control" @bind-Value="Model.Country"
+                                   placeholder="e.g., United States" />
+                        <ValidationMessage For="@(() => Model.Country)" />
+                    </div>
+                </div>
+
+                <div class="form-actions mt-3">
+                    <button type="submit" class="btn btn-primary" disabled="@IsSubmitting">
+                        @if (IsSubmitting)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+                        Create Address
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+
+    private AddAddressModel Model { get; set; } = new();
+    private bool IsSubmitting { get; set; } = false;
+    private string ErrorMessage { get; set; } = string.Empty;
+    private string SuccessMessage { get; set; } = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        // Bind the route parameter to the model
+        Model.OrganizationId = OrganizationId;
+    }
+
+    private async Task HandleSubmitAsync()
+    {
+        IsSubmitting = true;
+        ErrorMessage = string.Empty;
+        SuccessMessage = string.Empty;
+
+        try
+        {
+            // Map to DTO for API call
+            var request = Model.Adapt<AddressRequest>();
+
+            var result = await AddressApi.AddAddress(request);
+
+
+
+            if (result.IsSuccess) // Adjust depending on your API's response structure
+            {
+                SuccessMessage = "Address created successfully!";
+                // Reset form
+                Model = new AddAddressModel { OrganizationId = OrganizationId };
+            }
+            else
+            {
+                ErrorMessage = result.Message ?? "Failed to create the address.";
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"An unexpected error occurred: {ex.Message}";
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
+    }
+
+   
+}

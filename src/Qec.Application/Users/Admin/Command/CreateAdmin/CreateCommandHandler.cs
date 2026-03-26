@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
 using Qec.Domain.Behaviors.User;
@@ -9,21 +10,21 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Admin.Command.CreateAdmin;
 
-public class CreateCommandHandler(IUserRepository repository, IOrganizationRepository organizationRepository) : IRequestHandler<CreateCommand, Result<UserResponse>>
+public class CreateCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository) : IRequestHandler<CreateCommand, Result<UserResponseDto>>
 {
-  public async Task<Result<UserResponse>> Handle(CreateCommand request, CancellationToken cancellationToken)
+  public async Task<Result<UserResponseDto>> Handle(CreateCommand request, CancellationToken cancellationToken)
   {
     var isUserExist = await repository.GetUserByEmpId(request.Dto.OrganizationId, request.Dto.EmployeeId);
     if (isUserExist != null)
     {
-      return Result<UserResponse>.Error("Already User exist with this Id");
+      return Result<UserResponseDto>.Error("Already User exist with this Id");
     }
 
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
 
     if (organization == null)
     {
-      return Result<UserResponse>.Error("No Organization exist with this Id");
+      return Result<UserResponseDto>.Error("No Organization exist with this Id");
     }
     // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
     var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Admin);
@@ -33,14 +34,22 @@ public class CreateCommandHandler(IUserRepository repository, IOrganizationRepos
     UserBehaviors.AssignOrganizationId(newUser, request.Dto.OrganizationId);
     organization.AddUsersToOrganization(user);
     await repository.SaveChangesInUserTable();
-    var response = new UserResponse(
+    var token = jwtToken.GenerateToken(
+  new GenerateTokenParamter(
+    user.Admin!.Id,
+    organization.Id,
+    user.Email,
+    user.Role
+  ));
+
+    var response = new UserResponseDto(
        newUser.Admin!.Id,
        newUser.OrganizationId,
        newUser.Name,
        newUser.Email,
-       Role.Admin.ToString()
-      //  jwtToken.GenerateToken(user)
+       Role.Admin.ToString(),
+      token
       );
-    return Result<UserResponse>.Ok(response);
+    return Result<UserResponseDto>.Ok(response);
   }
 }

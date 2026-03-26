@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Qec.Application.Common.Interface.Security;
 using Qec.Application.Common.Interface.Token;
+using Qec.Domain.Repository.IAddressRepository;
 using Qec.Domain.Repository.IAssessmentRepository;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.ICourseRepository;
@@ -18,6 +19,7 @@ using Qec.Domain.Repository.IStudentRequestRepository;
 using Qec.Domain.Repository.ITeachingAssignmentsRepository;
 using Qec.Domain.Repository.IUserRepository;
 using Qec.Infrastructure.Persistence.Data;
+using Qec.Infrastructure.Persistence.Repository.AddressRepository;
 using Qec.Infrastructure.Persistence.Repository.AssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.ClassRepository;
 using Qec.Infrastructure.Persistence.Repository.CourseRepository;
@@ -59,13 +61,15 @@ public static class DependencyInjection
   services.AddScoped<IMcqAssessmentOnlineRepository, McqAssessmentOnlineRepository>();
   services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
   services.AddScoped<IDocumentTemplateRepository, DocumentTemplateRepository>();
+  services.AddScoped<IAddressRepository, AddressRepository>();
+
 
 
   //JWT Section
 
-  // services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
-  // services.AddSingleton<IJwtToken, JwtToken>();
-  // services.AddSingleton<IPasswordHasher, PasswordHasher>();
+  services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
+  services.AddSingleton<IJwtToken, JwtToken>();
+  services.AddSingleton<IPasswordHasher, PasswordHasher>();
   return services;
  }
 

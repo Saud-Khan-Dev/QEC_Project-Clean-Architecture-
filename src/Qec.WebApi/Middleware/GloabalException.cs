@@ -15,6 +15,10 @@ public class GloabalException(RequestDelegate next)
     {
       await HandleException(context, e);
     }
+    catch (Exception e)
+    {
+      await HandleException(context, e);
+    }
   }
 
   private Task HandleException(HttpContext context, ValidationException exception)
@@ -31,5 +35,18 @@ public class GloabalException(RequestDelegate next)
       error
     };
     return context.Response.WriteAsync(JsonSerializer.Serialize(response));
+  }
+
+  private Task HandleException(HttpContext context, Exception e)
+  {
+    context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    context.Response.ContentType = "application/json";
+    var response = new
+    {
+      message =e.Message?? "Something went wrong"
+    };
+    return context.Response.WriteAsync(
+      JsonSerializer.Serialize(response)
+  );
   }
 }

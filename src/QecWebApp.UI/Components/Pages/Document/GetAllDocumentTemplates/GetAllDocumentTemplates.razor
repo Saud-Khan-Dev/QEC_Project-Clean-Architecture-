@@ -1,0 +1,14 @@
+@page "/org/document/templates/submit"
+@using System.Text.Json
+@inject IDocumentApi DocumentApi
+
+
+@code {
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await DocumentApi.GetAllTheDocumentTemplates();
+        Console.WriteLine(JsonSerializer.Serialize(response));
+    }
+
+}

@@ -1,9 +1,13 @@
+@page "/org/{OrganizationId:int}/details"
 @inject IOrganizationApi OrganizationApi
+@inject NavigationManager Nav
+@rendermode InteractiveServer
 
 
-<h1>
+<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/address/manage"))">Add Address </button>
 
-</h1>
+<GetAddress OrganizationId="OrganizationId"></GetAddress>
+
 
 
 

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.Shared;
 using QecWebApp.UI.Models.Shared.Classes;
@@ -126,15 +127,13 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/auth/staff/login", request);
-
+      Console.WriteLine(JsonSerializer.Serialize(response));
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
         return ApiResult<UserResponseModel>.Error(message);
       }
       var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
-
-
       return ApiResult<UserResponseModel>.Ok(data.Value);
     }
     catch (HttpRequestException)

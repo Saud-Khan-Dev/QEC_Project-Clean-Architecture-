@@ -28,11 +28,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<McqSubmissionAnswer> McqSubmissionAnswers { get; set; } = null!;
   public DbSet<DocumentTemplate> DocumentTemplates { get; set; } = null!;
   public DbSet<DocumentTemplateKeyword> DocumentTemplateKeywords { get; set; } = null!;
-
-
-
-
-
+  public DbSet<Address> Addresses { get; set; } = null!;
 
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -57,9 +53,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new McqSubmissionAnswerConfiguration());
     modelBuilder.ApplyConfiguration(new DocumentTemplateConfiguration());
     modelBuilder.ApplyConfiguration(new DocumentTemplateKeywordConfiguration());
-
-
-
+    modelBuilder.ApplyConfiguration(new AddressConfiguration());
   }
 }
 

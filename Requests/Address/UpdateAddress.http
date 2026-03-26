@@ -1,0 +1,10 @@
+PUT  http://localhost:4999/api/address/update-address
+Content-Type: application/json
+
+{
+  "id":2,
+  "organizationId": 1,
+  "city": "Abbottabad",
+  "country": "Canda",
+  "streetNo": "Street 12"
+}

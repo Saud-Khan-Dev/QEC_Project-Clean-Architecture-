@@ -19,4 +19,6 @@ public class CreateOrganizationModel
   [Required(ErrorMessage = "Organization description is required.")]
   [StringLength(1000, MinimumLength = 10, ErrorMessage = "Organization description must be between 10 and 1000 characters.")]
   public string Description { get; set; } = string.Empty;
+  public OrganizationType OrganizationType { get; set; }
+
 }

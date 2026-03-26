@@ -2,7 +2,7 @@ POST http://localhost:4999/api/auth/student/login
 Content-Type: application/json
 
 {
-  "organizationId": 2002,
+  "organizationId": 1,
   "email": "asad.khan@example.com",
   "password": "StrongPassword@123"
 }

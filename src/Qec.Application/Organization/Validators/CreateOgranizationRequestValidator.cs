@@ -25,5 +25,9 @@ public class CreateOgranizationRequestValidator : AbstractValidator<CreateOrgani
       .MinimumLength(10)
       .MaximumLength(1000)
       .WithMessage("Description must be between 10 and 1000 characters.");
+
+    RuleFor(x => x.Dto.OrganizationType)
+    .IsInEnum()
+    .WithMessage("Please provide the valid the Organization Type");
   }
 }

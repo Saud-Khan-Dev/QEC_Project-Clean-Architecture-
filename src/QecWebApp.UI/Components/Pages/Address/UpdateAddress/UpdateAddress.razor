@@ -1,0 +1,152 @@
+@page "/org/{OrganizationId:int}/address/edit"
+@using Mapster
+@inject IAddressApi AddressApi
+@rendermode  InteractiveServer
+
+<div class="edit-address-container">
+    <div class="form-card">
+        <div class="card-header">
+            <div class="icon-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+            </div>
+            <h2>Update Address</h2>
+            <p>Modify the location details for Organization #@OrganizationId</p>
+        </div>
+
+        <div class="card-body">
+            @if (IsLoading)
+            {
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                    <p>Fetching address details...</p>
+                </div>
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(SuccessMessage))
+                {
+                    <div class="alert alert-success">
+                        <span>✔ @SuccessMessage</span>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        <span>✖ @ErrorMessage</span>
+                    </div>
+                }
+
+                <EditForm F Model="@updateAddressModel" OnValidSubmit="HandleUpdate">
+                    <DataAnnotationsValidator />
+
+                    <div class="input-grid">
+                        <div class="form-field full-width">
+                            <label>Street Number / Name</label>
+                            <InputText @bind-Value="updateAddressModel.StreetNo" class="form-input"
+                                       placeholder="Enter street details..." />
+                            <ValidationMessage For="@(() => updateAddressModel.StreetNo)" class="error-text" />
+                        </div>
+
+                        <div class="form-field">
+                            <label>City</label>
+                            <InputText @bind-Value="updateAddressModel.City" class="form-input" placeholder="City name" />
+                            <ValidationMessage For="@(() => updateAddressModel.City)" class="error-text" />
+                        </div>
+
+                        <div class="form-field">
+                            <label>Country</label>
+                            <InputText @bind-Value="updateAddressModel.Country" class="form-input"
+                                       placeholder="Country name" />
+                            <ValidationMessage For="@(() => updateAddressModel.Country)" class="error-text" />
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn-submit" disabled="@IsSubmitting">
+                            @if (IsSubmitting)
+                            {
+                                <span class="btn-spinner"></span>
+                                <span>Updating...</span>
+                            }
+                            else
+                            {
+                                <span>Save Changes</span>
+                            }
+                        </button>
+                    </div>
+                </EditForm>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    
+    [SupplyParameterFromForm(FormName = "Edit_form")]
+    private UpdateAddressModel updateAddressModel{get; set; } = new();
+    private bool IsLoading { get; set; } = true;
+    private bool IsSubmitting { get; set; } = false;
+    private string SuccessMessage { get; set; } = string.Empty;
+    private string ErrorMessage { get; set; } = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var response = await AddressApi.GetAddress(OrganizationId);
+
+            if (response != null && response.IsSuccess && response.Value != null)
+            {
+                // Map the Response Value to our Form Model
+                // Using Mapster: updateAddressModel = response.Value.Adapt<UpdateAddressModel>();
+                // Manual mapping for clarity:
+                updateAddressModel.Id = response.Value.Id;
+                updateAddressModel.OrganizationId = response.Value.OrganizationId;
+                updateAddressModel.City = response.Value.City;
+                updateAddressModel.Country = response.Value.Country;
+                updateAddressModel.StreetNo = response.Value.StreetNo;
+            }
+            else
+            {
+                ErrorMessage = "Failed to load address data.";
+            }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = "Connection error: " + ex.Message;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    private async Task HandleUpdate()
+    {
+        IsSubmitting = true;
+        SuccessMessage = string.Empty;
+        ErrorMessage = string.Empty;
+
+        // Map UI Model to Request DTO
+        var request = updateAddressModel.Adapt<UpdateAddressRequest>();
+        
+        var result = await AddressApi.UpdateAddress(request);
+
+        if (result.IsSuccess)
+        {
+            SuccessMessage = "Address updated successfully!";
+        }
+        else
+        {
+            ErrorMessage = result.Message ?? "Update failed. Please try again.";
+        }
+
+        IsSubmitting = false;
+    }
+}

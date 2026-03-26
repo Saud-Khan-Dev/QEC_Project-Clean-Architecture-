@@ -1,0 +1,9 @@
+POST  http://localhost:4999/api/address/add-address
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "city": "Abbottabad",
+  "country": "Pakistan",
+  "streetNo": "Street 12"
+}

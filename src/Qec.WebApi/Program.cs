@@ -8,6 +8,8 @@ var app = builder.Build();
 app.UseMiddleware<GloabalException>();
 app.UseHttpsRedirection();
 app.UseCors("MyAllowSpecificOrigin");
+app.UseAuthentication();
+app.UseAuthentication();
 app.MapControllers();
 app.Run();
 

@@ -18,7 +18,9 @@ public class CreateOrganizationCommandHandler(IOrganizationRepository organizati
 
     var organization = new Domain.Entities.cs.Organization(request.Dto.Name,
     request.Dto.Code,
-    request.Dto.Description);
+    request.Dto.Description,
+    request.Dto.OrganizationType
+    );
 
     var result = await organizationRepository.AddOrganization(organization);
     await organizationRepository.SaveChangesInOrganizationTable();

@@ -1,0 +1,83 @@
+@using System.Text.Json
+@inject IAddressApi AddressApi
+@inject NavigationManager Nav
+
+<LoadingOverlay IsLoading="_isLoading" LoadingMessage="Fetching organization address...">
+    <div class="address-container">
+        <div class="glass-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="m-0"><i class="bi bi-geo-alt me-2"></i>Organization Address</h5>
+                <button class="btn-edit" @onclick="NavigateToEdit">
+                    <i class="bi bi-pencil"></i>
+                </button>
+            </div>
+
+            <div class="card-body">
+                @if (_address != null)
+                {
+                    <div class="address-grid">
+                        <div class="address-item">
+                            <label>Street / Area</label>
+                            <p>@_address.StreetNo</p>
+                        </div>
+                        <div class="address-item">
+                            <label>City</label>
+                            <p>@_address.City</p>
+                        </div>
+                        <div class="address-item">
+                            <label>Country</label>
+                            <p>@_address.Country</p>
+                        </div>
+                    </div>
+                }
+                else if (!_isLoading)
+                {
+                    <div class="empty-state">
+                        <p>No address found for this organization.</p>
+                        <button class="btn btn-primary btn-sm" @onclick="NavigateToEdit">Add Address</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</LoadingOverlay>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    
+    private AddressResponseModel? _address;
+    private bool _isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAddressData();
+    }
+
+    private async Task LoadAddressData()
+    {
+        _isLoading = true;
+        try
+        {
+            var response = await AddressApi.GetAddress(OrganizationId);
+            
+            if (response.IsSuccess)
+            {
+                _address = response.Value;
+
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error fetching address: {ex.Message}");
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void NavigateToEdit()
+    {
+        Nav.NavigateTo($"/org/{OrganizationId}/address/edit");
+    }
+}

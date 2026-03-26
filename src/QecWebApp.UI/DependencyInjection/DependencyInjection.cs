@@ -20,6 +20,8 @@ public static class DependencyInjection
     services.AddScoped<IAssessmentApi, AssessmentApi>();
     services.AddScoped<IFeedbackApi, FeedbackApi>();
     services.AddScoped<IDocumentApi, DocumentApi>();
+    services.AddScoped<IAddressApi, AddressApi>();
+
 
 
 

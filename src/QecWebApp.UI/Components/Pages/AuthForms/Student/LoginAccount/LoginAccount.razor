@@ -1,4 +1,5 @@
 @page "/organization/{OrganizationId:int}/student/login"
+@using System.Text.Json
 @inject NavigationManager Nav
 @inject IAuthApi AuthApi
 @inject IMapper Mapper
@@ -87,7 +88,7 @@
         error = null;
         var request = Mapper.Map<StudentLoginRequest>(Model);
         var result = await AuthApi.LoginAccountStudent(request);
-
+        Console.WriteLine(JsonSerializer.Serialize(result));
         if (result.IsSuccess)
         {
             studentId = result.Value.Id;

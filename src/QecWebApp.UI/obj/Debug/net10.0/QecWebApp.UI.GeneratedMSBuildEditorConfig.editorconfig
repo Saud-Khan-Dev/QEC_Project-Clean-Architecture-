@@ -54,6 +54,18 @@ build_metadata.AdditionalFiles.CssScope = b-0kyr64r6re
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-yy8z0txrtq
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Address/AddAddress/AddressForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZGRyZXNzL0FkZEFkZHJlc3MvQWRkcmVzc0Zvcm0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-24dc4y4e8g
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Address/GetAddress/GetAddress.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZGRyZXNzL0dldEFkZHJlc3MvR2V0QWRkcmVzcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-unhb6yfk0f
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Address/UpdateAddress/UpdateAddress.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZGRyZXNzL1VwZGF0ZUFkZHJlc3MvVXBkYXRlQWRkcmVzcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-zk3i9a9ss1
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/Create/CreateFaculty/CreateFacultyForm.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9DcmVhdGUvQ3JlYXRlRmFjdWx0eS9DcmVhdGVGYWN1bHR5Rm9ybS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-wi8vtu7iah
@@ -121,6 +133,10 @@ build_metadata.AdditionalFiles.CssScope = b-2jj2t23yxj
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/CreateDocumentTemplate/CreateDocumentTemplate.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9DcmVhdGVEb2N1bWVudFRlbXBsYXRlL0NyZWF0ZURvY3VtZW50VGVtcGxhdGUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-mjy930zznc
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/GetAllDocumentTemplates/GetAllDocumentTemplates.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-1iqcv02rg3
 
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzL0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzLnJhem9y

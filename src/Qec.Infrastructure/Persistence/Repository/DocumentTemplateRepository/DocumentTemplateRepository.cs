@@ -13,34 +13,24 @@ public class DocumentTemplateRepository(ApplicationDbContext db) : IDocumentTemp
         await db.DocumentTemplates.AddAsync(documentTemplate);
     }
 
-    public async Task<List<DocumentTemplate>> GetAllTemplatesForSubmission(int organizationId, Role role)
+    public async Task<List<DocumentTemplate>> GetAllDocumentTemplates(int organizationId, Role role)
     {
         var now = DateTime.Now;
-        var docTemplates = db.DocumentTemplates
-        .Where(d => d.OrganizationId == organizationId
-        && d.StartingDateTime <= now
-        && d.EndingDateTime >= now
-        )
-        .AsQueryable();
 
-        switch (role)
+        var query = db.DocumentTemplates
+            .Where(d => d.OrganizationId == organizationId
+                     && d.StartingDateTime <= now
+                     && d.EndingDateTime >= now)
+            .Include(d => d.Keywords)
+            .AsQueryable();
+
+        // Only filter if NOT Admin
+        if (role != Role.Admin)
         {
-            case Role.Student:
-                docTemplates = docTemplates.Where(d => d.Role == Role.Student);
-                break;
-
-            case Role.Faculty:
-                docTemplates = docTemplates.Where(d => d.Role == Role.Faculty);
-
-                break;
-
-            case Role.Admin:
-                docTemplates = docTemplates.Where(d => d.Role == Role.Admin);
-                break;
+            query = query.Where(d => d.Role == role);
         }
 
-        return await docTemplates.ToListAsync();
-
+        return await query.ToListAsync();
     }
 
     public async Task SaveChangesInDocumentTable()

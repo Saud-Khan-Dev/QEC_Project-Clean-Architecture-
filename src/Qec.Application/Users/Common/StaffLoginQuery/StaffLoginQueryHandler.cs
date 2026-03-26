@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
 using Qec.Domain.Enums.Roles;
@@ -7,25 +8,25 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Common.StaffLoginQuery;
 
-public class StaffLoginQueryHandler(IOrganizationRepository organizationRepository, IUserRepository userRepository) : IRequestHandler<StaffLoginQuery, Result<UserResponse>>
+public class StaffLoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<StaffLoginQuery, Result<UserResponseDto>>
 {
-  public async Task<Result<UserResponse>> Handle(StaffLoginQuery request, CancellationToken cancellationToken)
+  public async Task<Result<UserResponseDto>> Handle(StaffLoginQuery request, CancellationToken cancellationToken)
   {
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
     if (organization == null)
     {
-      return Result<UserResponse>.Error("No organization found");
+      return Result<UserResponseDto>.Error("No organization found");
     }
 
     var userEmp = await userRepository.GetUserByEmpId(request.Dto.OrganizationId, request.Dto.EmployeeId);
     if (userEmp == null)
     {
-      return Result<UserResponse>.Error("User not found");
+      return Result<UserResponseDto>.Error("User not found");
     }
     var user = await userRepository.GetStaffByEmail(request.Dto.OrganizationId, request.Dto.Email);
     if (user == null)
     {
-      return Result<UserResponse>.Error("User not found");
+      return Result<UserResponseDto>.Error("User not found");
     }
 
     if (user.Admin != null)
@@ -33,16 +34,24 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
       if (user.Admin.EmployeeId != request.Dto.EmployeeId ||
                 user.PasswordHash != request.Dto.Password)
       {
-        return Result<UserResponse>.Error("Invalid credentials");
+        return Result<UserResponseDto>.Error("Invalid credentials");
       }
+      var token = jwtToken.GenerateToken(
+      new GenerateTokenParamter(
+        user.Admin.Id,
+        organization.Id,
+        user.Email,
+        user.Role
+    )
+    );
 
-      return Result<UserResponse>.Ok(new UserResponse(
+      return Result<UserResponseDto>.Ok(new UserResponseDto(
           user.Admin.Id,
           user.OrganizationId,
           user.Name,
           user.Email,
-          Role.Admin.ToString()
-          // jwtToken.GenerateToken(user)
+          Role.Admin.ToString(),
+          token
           ));
     }
     else if (user.Faculty != null)
@@ -50,19 +59,27 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
       if (user.Faculty.EmployeeId != request.Dto.EmployeeId ||
                 user.PasswordHash != request.Dto.Password)
       {
-        return Result<UserResponse>.Error("Invalid credentials");
+        return Result<UserResponseDto>.Error("Invalid credentials");
       }
 
-      return Result<UserResponse>.Ok(new UserResponse(
+      var token = jwtToken.GenerateToken(
+        new GenerateTokenParamter(
+          user.Faculty.Id,
+          organization.Id,
+          user.Email,
+          user.Role
+        ));
+
+      return Result<UserResponseDto>.Ok(new UserResponseDto(
           user.Faculty.Id,
           user.OrganizationId,
           user.Name,
           user.Email,
-          Role.Faculty.ToString()
-          // jwtToken.GenerateToken(user)
+          Role.Faculty.ToString(),
+      token
 
       ));
     }
-    return Result<UserResponse>.Error("Invalid Credentials");
+    return Result<UserResponseDto>.Error("Invalid Credentials");
   }
 }

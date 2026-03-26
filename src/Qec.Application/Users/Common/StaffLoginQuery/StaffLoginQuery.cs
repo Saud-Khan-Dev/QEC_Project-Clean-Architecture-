@@ -4,4 +4,4 @@ using Qec.Application.Users.Common.DTOs;
 
 namespace Qec.Application.Users.Common.StaffLoginQuery;
 
-public record StaffLoginQuery(StaffLoginDto Dto) : IRequest<Result<UserResponse>>;
+public record StaffLoginQuery(StaffLoginDto Dto) : IRequest<Result<UserResponseDto>>;

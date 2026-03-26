@@ -53,6 +53,15 @@
                   <InputTextArea @bind-Value="Model.Description" class="form-control custom-input" rows="4" />
                   <ValidationMessage For="@(() => Model.Description)" class="text-danger x-small mt-1" />
                 </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Organization Type</label>
+                  <select @bind="@Model.OrganizationType">
+                    @foreach (var o in Enum.GetValues<OrganizationType>())
+                    {
+                      <option value="@o">@o</option>
+                    }
+                  </select>
+                </div>
               </div>
               <div class="mt-5 d-flex justify-content-end">
                 <button type="submit" class="btn btn-primary btn-register shadow" disabled="@_isSubmitting">

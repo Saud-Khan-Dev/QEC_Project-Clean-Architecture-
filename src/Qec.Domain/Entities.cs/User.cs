@@ -14,7 +14,7 @@ public class User
   public bool IsActive { get; set; } = true;
   public string? PhoneNumber { get; set; }
   public string? Gender { get; set; }
-  public DateTime? DateOfJoining { get; set; }
+  public DateTime? DateOfJoining { get; set; } = DateTime.UtcNow;
 
   public Admin? Admin { get; private set; }
   public Faculty? Faculty { get; private set; }

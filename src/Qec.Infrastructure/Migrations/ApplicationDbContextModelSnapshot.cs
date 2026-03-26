@@ -22,6 +22,37 @@ namespace Qec.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Address", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OrganizationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StreetNo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId")
+                        .IsUnique();
+
+                    b.ToTable("Addresses");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Admin", b =>
                 {
                     b.Property<int>("Id")
@@ -474,6 +505,9 @@ namespace Qec.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<int>("OrganizationType")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Id", "Code");
@@ -673,6 +707,17 @@ namespace Qec.Infrastructure.Migrations
                     b.HasIndex("Id", "OrganizationId");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.Address", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Organization", "Organization")
+                        .WithOne("Address")
+                        .HasForeignKey("Qec.Domain.Entities.cs.Address", "OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Organization");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Admin", b =>
@@ -919,6 +964,9 @@ namespace Qec.Infrastructure.Migrations
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Organization", b =>
                 {
+                    b.Navigation("Address")
+                        .IsRequired();
+
                     b.Navigation("Users");
                 });
 

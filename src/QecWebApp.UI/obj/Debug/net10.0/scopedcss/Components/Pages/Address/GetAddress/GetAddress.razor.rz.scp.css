@@ -1,0 +1,63 @@
+.address-container[b-unhb6yfk0f] {
+    max-width: 100%;
+    margin-top: 1rem;
+}
+
+.glass-card[b-unhb6yfk0f] {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-header[b-unhb6yfk0f] {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: #333;
+    font-weight: 600;
+}
+
+.btn-edit[b-unhb6yfk0f] {
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: #666;
+    transition: all 0.2s;
+}
+
+.btn-edit:hover[b-unhb6yfk0f] {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.address-grid[b-unhb6yfk0f] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.address-item label[b-unhb6yfk0f] {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.address-item p[b-unhb6yfk0f] {
+    margin: 0;
+    font-weight: 500;
+    color: #222;
+    font-size: 1rem;
+}
+
+.empty-state[b-unhb6yfk0f] {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}

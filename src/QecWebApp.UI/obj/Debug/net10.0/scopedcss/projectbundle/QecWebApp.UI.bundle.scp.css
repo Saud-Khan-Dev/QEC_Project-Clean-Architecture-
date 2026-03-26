@@ -320,6 +320,335 @@ main[b-v7p31fhgpr] {
         opacity: 0;
     }
 }
+/* /Components/Pages/Address/AddAddress/AddressForm.razor.rz.scp.css */
+/* Container styling */
+.manage-address-wrapper[b-24dc4y4e8g] {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8fafc; /* light gray background */
+    min-height: 100vh;
+}
+
+.address-card[b-24dc4y4e8g] {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+}
+
+/* Header */
+.card-header[b-24dc4y4e8g] {
+    background-color: #f1f5f9;
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header-icon[b-24dc4y4e8g] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e7ff;
+    color: #4f46e5;
+    padding: 12px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.card-header h2[b-24dc4y4e8g] {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.subtitle[b-24dc4y4e8g] {
+    margin: 0.5rem 0 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Body and Form */
+.card-body[b-24dc4y4e8g] {
+    padding: 2rem;
+}
+
+.form-grid[b-24dc4y4e8g] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group.full-width[b-24dc4y4e8g] {
+    grid-column: span 2;
+}
+
+.form-group label[b-24dc4y4e8g] {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+.form-control[b-24dc4y4e8g] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.form-control:focus[b-24dc4y4e8g] {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.validation-message[b-24dc4y4e8g] {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Buttons */
+.form-actions[b-24dc4y4e8g] {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-primary[b-24dc4y4e8g] {
+    background-color: #4f46e5;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover:not(:disabled)[b-24dc4y4e8g] {
+    background-color: #4338ca;
+}
+
+.btn-primary:disabled[b-24dc4y4e8g] {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Alerts */
+.alert[b-24dc4y4e8g] {
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.alert-success[b-24dc4y4e8g] {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-error[b-24dc4y4e8g] {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Loading & Spinners */
+.loading-state[b-24dc4y4e8g] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #64748b;
+    padding: 2rem;
+}
+
+.spinner[b-24dc4y4e8g] {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4f46e5;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin-b-24dc4y4e8g 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.btn-spinner[b-24dc4y4e8g] {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    animation: spin-b-24dc4y4e8g 1s linear infinite;
+}
+
+@keyframes spin-b-24dc4y4e8g {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .form-grid[b-24dc4y4e8g] {
+        grid-template-columns: 1fr;
+    }
+    .form-group.full-width[b-24dc4y4e8g] {
+        grid-column: span 1;
+    }
+    .manage-address-wrapper[b-24dc4y4e8g] {
+        padding: 1rem;
+    }
+}
+/* /Components/Pages/Address/GetAddress/GetAddress.razor.rz.scp.css */
+.address-container[b-unhb6yfk0f] {
+    max-width: 100%;
+    margin-top: 1rem;
+}
+
+.glass-card[b-unhb6yfk0f] {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-header[b-unhb6yfk0f] {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: #333;
+    font-weight: 600;
+}
+
+.btn-edit[b-unhb6yfk0f] {
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: #666;
+    transition: all 0.2s;
+}
+
+.btn-edit:hover[b-unhb6yfk0f] {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.address-grid[b-unhb6yfk0f] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.address-item label[b-unhb6yfk0f] {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.address-item p[b-unhb6yfk0f] {
+    margin: 0;
+    font-weight: 500;
+    color: #222;
+    font-size: 1rem;
+}
+
+.empty-state[b-unhb6yfk0f] {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+/* /Components/Pages/Address/UpdateAddress/UpdateAddress.razor.rz.scp.css */
+.address-container[b-zk3i9a9ss1] {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.glass-card[b-zk3i9a9ss1] {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.card-header[b-zk3i9a9ss1] {
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 15px;
+}
+
+.address-grid[b-zk3i9a9ss1] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.address-item label[b-zk3i9a9ss1] {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.address-item p[b-zk3i9a9ss1] {
+    margin: 0;
+    font-size: 1rem;
+    color: #212529;
+}
+
+.empty-state[b-zk3i9a9ss1] {
+    text-align: center;
+    padding: 20px;
+}
+
+.btn-edit[b-zk3i9a9ss1] {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #0d6efd;
+}
+
+.alert-message[b-zk3i9a9ss1] {
+    margin-bottom: 15px;
+}
+
+.alert-success[b-zk3i9a9ss1] {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.alert-error[b-zk3i9a9ss1] {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+}
 /* /Components/Pages/Admin/Create/CreateFaculty/CreateFacultyForm.razor.rz.scp.css */
 .form-card[b-wi8vtu7iah] {
     background-color: #ffffff;
@@ -1317,6 +1646,7 @@ html[b-hbldj3sodx] {
     justify-content: flex-end;
     gap: 0.5rem;
 }
+/* /Components/Pages/Document/GetAllDocumentTemplates/GetAllDocumentTemplates.razor.rz.scp.css */
 /* /Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor.rz.scp.css */
 /* Custom Icon Boxes */
 .icon-box-sm[b-j5nggz2jjx] {
