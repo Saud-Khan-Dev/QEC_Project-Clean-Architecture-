@@ -7,5 +7,12 @@ namespace QecWebApp.UI.Services.Abstraction;
 public interface IDocumentApi
 {
     Task<ApiResult<bool>> CreateDocumentTemplate(CreateDocumentTemplateRequest request);
-    Task<ApiResult<List<DocumentTemplateResponseModel>>> GetAllTheDocumentTemplates();
+    Task<ApiResult<bool>> SubmitDocument(int organizationId, int userId, SubmitDocumentRequest request);
+    Task<ApiResult<bool>> SubmitDocumentReview(SubmitReviewRequest request);
+
+    Task<ApiResult<List<DocumentTemplateResponseModel>>> GetAllTheDocumentTemplates(int organizationId);
+    Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplateForSubmission();
+    Task<ApiResult<SubmittedDocsForReviewModel>> GetSubmittedDocumentsForReview(int organizationId, int documentTemplateId);
+
+
 }

@@ -9,5 +9,7 @@ public class DocumentConfig : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<DocumentTemplate, DocumentTemplateResponseDto>();
+    config.NewConfig<DocumentTemplate, SubmittedDocsForReviewDto>();
+
   }
 }

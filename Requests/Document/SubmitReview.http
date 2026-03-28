@@ -1,0 +1,11 @@
+POST http://localhost:4999/api/document/submit-review
+Content-Type: application/json
+
+{
+  "Id": 5,
+  "OrganizationId":1,
+  "DocumentTemplateId": 2,
+  "SubmittedById": 1,
+  "IsApproved": false,
+  "Comment": "The document needs revisions before approval."
+}

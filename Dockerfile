@@ -20,3 +20,15 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 COPY --from=build  /app .
 
 ENTRYPOINT ["dotnet", "Qec.WebApi.dll"]
+
+
+
+
+# OCR pdalll
+# FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+# # Install the missing native dependencies for PaddleOCR
+# RUN apt-get update && apt-get install -y \
+#     libgomp1 \
+#     libgdiplus \
+#     libopencv-dev \
+#     && rm -rf /var/lib/apt/lists/*

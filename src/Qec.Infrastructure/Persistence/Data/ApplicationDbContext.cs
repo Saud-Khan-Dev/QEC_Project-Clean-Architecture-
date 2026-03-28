@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Qec.Domain.Entities;
 using Qec.Domain.Entities.cs;
 using Qec.Infrastructure.Persistence.EntityConfiguration;
 
@@ -29,6 +30,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<DocumentTemplate> DocumentTemplates { get; set; } = null!;
   public DbSet<DocumentTemplateKeyword> DocumentTemplateKeywords { get; set; } = null!;
   public DbSet<Address> Addresses { get; set; } = null!;
+  public DbSet<DocumentSubmitted> DocumentSubmitteds { get; set; } = null!;
+
 
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -54,6 +57,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new DocumentTemplateConfiguration());
     modelBuilder.ApplyConfiguration(new DocumentTemplateKeywordConfiguration());
     modelBuilder.ApplyConfiguration(new AddressConfiguration());
+    modelBuilder.ApplyConfiguration(new DocumentSubmittedConfiguration());
+
   }
 }
 

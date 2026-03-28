@@ -1,18 +1,21 @@
 using MapsterMapper;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Document.Command.CreateDocumentTemplate;
+using Qec.Application.Document.Command.SubmitDocument;
+using Qec.Application.Document.Command.SubmitReview;
+using Qec.Application.Document.DTOs;
 using Qec.Application.Document.Query.GetAllDocumentTemplate;
+using Qec.Application.Document.Query.GetDocumentTemplate;
+using Qec.Application.Document.Query.GetSubmittedDocumentsForReview;
 using Qec.Contract.Document.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
-    [Authorize]
+    // [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    public class DocumentController(IMediator mediator, ICurrentUser currentUser, IMapper mapper) : ControllerBase
+    public class DocumentController(IMediator mediator, IMapper mapper) : ControllerBase
     {
         [HttpPost("create-document-template")]
 
@@ -27,19 +30,85 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("for-submission")]
+        [HttpGet("{organizationId}/for-submission")]
 
-        public async Task<IActionResult> GetDocumentTemplateForStudent()
+        public async Task<IActionResult> GetDocumentTemplateForSubmission([FromRoute] int organizationId)
         {
-            var organizationId = currentUser.OrganizationId;
-            var result = await mediator.Send(new GetAllDocumentTemplateQuery(organizationId));
-            
+
+            var result = await mediator.Send(new GetDocumentTemplateQuery(organizationId));
+
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
             }
             return Ok(result);
         }
+
+
+
+        [HttpGet("{organizationId}/all-document-templates")]
+
+        public async Task<IActionResult> GetAllDocumentTemplate([FromRoute] int organizationId)
+        {
+
+            var result = await mediator.Send(new GetAllDocumentTemplateQuery(organizationId));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
+        [HttpPost("{organizationId}/{userId}/submit")]
+
+        public async Task<IActionResult> SubmitDocument([FromRoute] int organizationId, [FromRoute] int userId, [FromBody] SubmitDocumentRequest request)
+        {
+            var data = mapper.Map<SubmitDocumentDto>(request);
+
+            var result = await mediator.Send(new SubmitDocumentCommand(organizationId, userId, data));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
+        //For Admin Only
+
+
+        [HttpGet("{organizationId}/{documentTemplateId}/submissions")]
+
+        public async Task<IActionResult> GetSubmittedDocumentsForReview([FromRoute] int organizationId, [FromRoute] int documentTemplateId)
+        {
+            var result = await mediator.Send(new GetSubmittedDocumentsForReviewQuery(organizationId, documentTemplateId));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
+        [HttpPost("submit-review")]
+
+        public async Task<IActionResult> SubmitDocsReview([FromBody] SubmitReviewRequest request)
+        {
+            var command = mapper.Map<SubmitReviewCommand>(request);
+            var result = await mediator.Send(command);
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
 
     }
 }

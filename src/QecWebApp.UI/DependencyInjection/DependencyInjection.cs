@@ -1,3 +1,4 @@
+using QecWebApp.UI.Handlers;
 using QecWebApp.UI.Models.ModelMapping.DependencyInjection;
 using QecWebApp.UI.Services.Abstraction;
 using QecWebApp.UI.Services.Implementation;
@@ -9,6 +10,19 @@ public static class DependencyInjection
   public static IServiceCollection AddAppDependency(this IServiceCollection services, IConfiguration configuration)
   {
     var baseUrl = configuration["ApiSettings:BaseUrl"]!;
+
+    services.AddTransient<CookieHandler>();
+
+    // 2. Register the HttpClient and link the handler
+    services.AddHttpClient("QecApi", client =>
+    {
+      client.BaseAddress = new Uri(baseUrl);
+    })
+    .AddHttpMessageHandler<CookieHandler>();
+
+    // 3. Keep your existing scoped registration
+    services.AddScoped(sp =>
+        sp.GetRequiredService<IHttpClientFactory>().CreateClient("QecApi"));
     services.AddScoped<IBaseApi, BaseApi>();
     services.AddScoped<IAdminApi, AdminApi>();
     services.AddScoped<IOrganizationApi, OrganizationApi>();
@@ -22,14 +36,6 @@ public static class DependencyInjection
     services.AddScoped<IDocumentApi, DocumentApi>();
     services.AddScoped<IAddressApi, AddressApi>();
 
-
-
-
-
-    services.AddScoped(_ => new HttpClient
-    {
-      BaseAddress = new Uri(baseUrl)
-    });
     services.AddModelMappings();
     return services;
   }

@@ -1,11 +1,9 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.DependencyInjection;
 using Qec.Infrastructure.DependencyInjection;
 using Qec.WebApi.Common.Mapper.DependencyInjection.cs;
-using Qec.WebApi.Services.CurrentUser;
 
 namespace Qec.WebApi.DependecyInjection;
 
@@ -18,7 +16,10 @@ public static class DependencyInjection
       {
         options.AddPolicy("MyAllowSpecificOrigin", policy =>
         {
-          policy.WithOrigins("http://localhost:5000").AllowAnyHeader().AllowAnyMethod().AllowCredentials();
+          policy.WithOrigins("http://localhost:5000")
+           .AllowAnyHeader()
+           .AllowAnyMethod()
+           .AllowCredentials();
         });
       }
       );
@@ -43,27 +44,27 @@ public static class DependencyInjection
           ValidateIssuerSigningKey = true
         };
 
-        options.Events = new JwtBearerEvents
-        {
-          OnMessageReceived = context =>
-      {
-        var token = context.Request.Cookies["AuthToken"];
+      //   options.Events = new JwtBearerEvents
+      //   {
+      //     OnMessageReceived = context =>
+      // {
+      //   var token = context.Request.Cookies["AuthToken"];
 
-        if (!string.IsNullOrEmpty(token))
-        {
-          context.Token = token;
-        }
+      //   if (!string.IsNullOrEmpty(token))
+      //   {
+      //     context.Token = token;
+      //   }
 
-        return Task.CompletedTask;
-      }
-        };
+      //   return Task.CompletedTask;
+      // }
+      //   };
       });
 
     services.AddApplication();
     services.AddInfrastructure(configuration);
     services.AddHttpContextAccessor();
     services.AddMappings();
-    services.AddScoped<ICurrentUser, CurrentUser>();
+    // services.AddScoped<ICurrentUser, CurrentUser>();
     return services;
   }
 }

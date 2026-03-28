@@ -1,0 +1,203 @@
+@page "/org/{OrganizationId:int}/{DocumentTemplateId:int}/submitted-docs"
+@inject IMapper Mapper
+@inject IDocumentApi DocumentApi
+@inject IConfiguration Configuration
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<div class="container py-5">
+    <div class="header-section mb-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/org/@OrganizationId/document-templates">Templates</a></li>
+                <li class="breadcrumb-item active">Submissions</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold">@(_data?.DocumentTitle ?? "Review Submissions")</h2>
+        <p class="text-muted">Review, comment, and decide on student submissions.</p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @_successMessage
+            <button type="button" class="btn-close" @onclick="() => _successMessage = null" aria-label="Close"></button>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(_errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @_errorMessage
+            <button type="button" class="btn-close" @onclick="() => _errorMessage = null" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (_isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-grow text-primary" role="status"></div>
+            <div class="mt-2 text-muted">Processing...</div>
+        </div>
+    }
+    else if (_data?.Submissions == null || !_data.Submissions.Any())
+    {
+        <div class="card border-0 shadow-sm text-center p-5">
+            <i class="bi bi-inbox display-1 text-light mb-3"></i>
+            <h4>No submissions yet</h4>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var sub in _data.Submissions)
+            {
+                <div class="col-12 col-lg-6">
+                    <div class="review-card shadow-sm border-0 h-100">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <div>
+                                    <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.75rem;">Submitted By
+                                    </h6>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2">U@(sub.SubmittedByUserId)</div>
+                                        <span class="fw-medium text-dark">User ID: @sub.SubmittedByUserId</span>
+                                    </div>
+                                </div>
+                                <button @onclick="() => OpenImage(sub.FilePath)" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye-fill"></i> View Image
+                                </button>
+                            </div>
+
+                            <div class="form-group mb-4 flex-grow-1">
+                                <label class="small fw-bold text-muted mb-2">Reviewer Comment</label>
+                                <textarea @bind="_comments[sub.Id]" class="form-control border-1 bg-light-soft" rows="3"
+                                          placeholder="Explain the reason for approval or rejection..."></textarea>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-auto">
+                                <button class="btn btn-success flex-grow-1 py-2 fw-bold"
+                                        @onclick="() => Decision(sub.Id, true, sub.SubmittedByUserId)">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Approve
+                                </button>
+                                <button class="btn btn-danger flex-grow-1 py-2 fw-bold"
+                                        @onclick="() => Decision(sub.Id, false, sub.SubmittedByUserId)">
+                                    <i class="bi bi-x-circle-fill me-2"></i> Reject
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int DocumentTemplateId { get; set; }
+
+    private bool _isLoading = true;
+    private SubmittedDocsForReviewModel? _data;
+    
+    // UI State
+    private string? _successMessage;
+    private string? _errorMessage;
+    
+    // Dictionary to hold individual comments for each submission safely
+    private Dictionary<int, string> _comments = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _isLoading = true;
+        _errorMessage = null; // Clear old errors when reloading
+        
+        var response = await DocumentApi.GetSubmittedDocumentsForReview(OrganizationId, DocumentTemplateId);
+        
+        if (response != null && response.IsSuccess)
+        {
+            _data = response.Value;
+            
+            // Initialize dictionary so Blazor binding doesn't throw a KeyNotFoundException
+            if (_data?.Submissions != null)
+            {
+                foreach (var sub in _data.Submissions)
+                {
+                    if (!_comments.ContainsKey(sub.Id))
+                    {
+                        _comments[sub.Id] = string.Empty;
+                    }
+                }
+            }
+        }
+        else
+        {
+            _errorMessage = "Failed to load submissions. Please try again.";
+        }
+        
+        _isLoading = false;
+    }
+
+    private async Task OpenImage(string fileName)
+    {
+        string apiBaseUrl = Configuration["ApiSettings:ImageUrl"]!;
+        var imageUrl = $"{apiBaseUrl}/{fileName}";
+        await JS.InvokeVoidAsync("open", imageUrl, "_blank");
+    }
+
+    private async Task Decision(int id, bool approved, int submittedById)
+    {
+        // 1. Reset messages
+        _successMessage = null;
+        _errorMessage = null;
+
+        // 2. Validate Comment
+        var comment = _comments.ContainsKey(id) ? _comments[id] : string.Empty;
+        if (string.IsNullOrWhiteSpace(comment))
+        {
+            _errorMessage = "A comment is required before making a decision.";
+            return;
+        }
+
+        // 3. Show loading spinner while processing
+        _isLoading = true;
+
+        // 4. Construct Request (Note: Using SubmitReviewModel based on your code context.
+        // If your API specifically requires a type named 'SubmitReviewRequest', change it here.)
+        var model = new SubmitReviewModel
+        {
+            Id = id,
+            OrganizationId = OrganizationId,
+            DocumentTemplateId = DocumentTemplateId,
+            SubmittedById = submittedById,
+            IsApproved = approved,
+            Comment = comment
+        };
+
+        var request = Mapper.Map<SubmitReviewRequest>(model);
+
+        // 5. Send to API
+        var response = await DocumentApi.SubmitDocumentReview(request);
+
+        if (response != null && response.IsSuccess)
+        {
+            _successMessage = $"Submission successfully {(approved ? "approved" : "rejected")}!";
+            // Clean up the dictionary entry
+            _comments.Remove(id);
+            // Reload data to remove the processed submission from the list
+            await LoadData();
+        }
+        else
+        {
+            _errorMessage = response?.Message ?? "An error occurred while submitting the review.";
+            _isLoading = false; // Turn off loader so user can read the error and try again
+        }
+    }
+}
+
+
+

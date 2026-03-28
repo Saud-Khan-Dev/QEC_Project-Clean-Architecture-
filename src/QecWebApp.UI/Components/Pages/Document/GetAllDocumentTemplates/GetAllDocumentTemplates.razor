@@ -1,14 +1,145 @@
-@page "/org/document/templates/submit"
-@using System.Text.Json
+@page "/org/{OrganizationId:int}/document-templates"
 @inject IDocumentApi DocumentApi
+@inject NavigationManager Nav
+@rendermode  InteractiveServer
+<div class="container-fluid py-4 px-md-5 min-vh-100 page-bg">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h2 class="fw-bold text-dark mb-0">Document Templates</h2>
+            <p class="text-muted mt-1">Manage and review organization document configurations</p>
+        </div>
+    </div>
 
+    @if (_isLoading)
+    {
+        <div class="d-flex flex-column justify-content-center align-items-center mt-5 pt-5">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3 fw-medium">Loading templates...</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(_errorMessage))
+    {
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-8 text-center">
+                <div class="alert alert-danger bg-white border-danger border-start border-4 shadow-sm rounded-3 p-4">
+                    <h5 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i> Failed to Load Data</h5>
+                    <p class="text-muted mb-4">@_errorMessage</p>
+                    <button class="btn btn-outline-danger px-4 rounded-pill fw-medium" @onclick="LoadTemplates">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    else if (_templates == null || !_templates.Any())
+    {
+        <div class="text-center mt-5 pt-5">
+            <div class="display-1 text-muted opacity-25 mb-3"><i class="bi bi-folder-x"></i></div>
+            <h4 class="fw-bold text-dark">No Templates Found</h4>
+            <p class="text-muted">There are no document templates configured for this organization yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            @foreach (var template in _templates)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm modern-card">
+                        <div class="card-header bg-transparent border-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 fw-semibold">
+                                <i class="bi bi-person-badge me-1"></i> @template.Role
+                            </span>
+                            <span class="text-muted small fw-medium">#@template.Id</span>
+                        </div>
+                        
+                        <div class="card-body px-4 pt-3 d-flex flex-column">
+                            <h5 class="card-title fw-bold text-dark mb-2 text-truncate" title="@template.DocumentTitle">
+                                @template.DocumentTitle
+                            </h5>
+                            <p class="card-text text-secondary template-desc mb-3">
+                                @template.Description
+                            </p>
+                            
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                @foreach (var kw in template.Keywords)
+                                {
+                                    <span class="modern-tag px-2 py-1 text-secondary small">@kw.Keyword</span>
+                                }
+                            </div>
+                            
+                            <div class="mt-auto bg-light rounded-3 p-3 d-flex justify-content-between align-items-center border">
+                                <div class="text-center flex-fill">
+                                    <span class="d-block text-uppercase fw-bold text-muted mb-1" style="font-size: 0.65rem; letter-spacing: 0.5px;">Start Date</span>
+                                    <span class="fw-medium text-dark small">@template.StartingDateTime.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="vr bg-secondary opacity-25"></div>
+                                <div class="text-center flex-fill">
+                                    <span class="d-block text-uppercase fw-bold text-muted mb-1" style="font-size: 0.65rem; letter-spacing: 0.5px;">End Date</span>
+                                    <span class="fw-medium text-dark small">@template.EndingDateTime.ToString("MMM dd, yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0 d-flex gap-2 mt-2">
+                            <button class="btn btn-primary rounded-3 flex-grow-1 fw-medium shadow-sm py-2" @onclick="() => ViewSubmittedDocs(template.Id)">
+                                <i class="bi bi-file-earmark-text me-1"></i> View Submitted Docs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
 
 @code {
+    // Keep the exact same C# code block as before
+    [Parameter]
+    public int OrganizationId { get; set; }
+
+    private bool _isLoading = true;
+    private string? _errorMessage;
+    private List<DocumentTemplateResponseModel> _templates = new();
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await DocumentApi.GetAllTheDocumentTemplates();
-        Console.WriteLine(JsonSerializer.Serialize(response));
+        await LoadTemplates();
+    }
+
+    private async Task LoadTemplates()
+    {
+        try
+        {
+            _isLoading = true;
+            _errorMessage = null;
+
+            var response = await DocumentApi.GetAllTheDocumentTemplates(OrganizationId);
+
+            if (response != null && response.IsSuccess && response.Value != null)
+            {
+                _templates = response.Value;
+            }
+            else
+            {
+                _errorMessage = response?.Message ?? "An unknown error occurred while retrieving templates.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"A network or server error occurred: {ex.Message}";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void ViewSubmittedDocs(int templateId)
+    {
+        Nav.NavigateTo($"/org/{OrganizationId}/{templateId}/submitted-docs");
     }
 
 }

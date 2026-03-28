@@ -1,0 +1,67 @@
+.review-card {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.review-card:hover {
+    transform: scale(1.01);
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    background: #e9ecef;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.bg-light-soft {
+    background-color: #f8f9fa;
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+.bg-light-soft:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.05);
+}
+
+/* Buttons */
+.btn-view-img {
+    background: #f0f7ff;
+    color: #0d6efd;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.btn-approve {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+}
+
+.btn-approve:hover {
+    background-color: #218838;
+}
+
+.btn-reject {
+    background-color: #fff;
+    color: #dc3545;
+    border: 2px solid #dc3545;
+    border-radius: 0.75rem;
+}
+
+.btn-reject:hover {
+    background-color: #dc3545;
+    color: white;
+}

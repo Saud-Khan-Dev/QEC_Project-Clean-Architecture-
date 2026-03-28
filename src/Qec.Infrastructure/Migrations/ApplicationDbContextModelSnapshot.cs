@@ -185,6 +185,46 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentSubmitted", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DocumentTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRejected")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("SubmittedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SubmittedByUserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentTemplateId");
+
+                    b.HasIndex("SubmittedByUserId");
+
+                    b.ToTable("DocumentSubmitteds");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplate", b =>
                 {
                     b.Property<int>("Id")
@@ -750,6 +790,17 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Faculty");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentSubmitted", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.DocumentTemplate", "DocumentTemplate")
+                        .WithMany("Submissions")
+                        .HasForeignKey("DocumentTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DocumentTemplate");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplateKeyword", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.DocumentTemplate", "DocumentTemplate")
@@ -938,6 +989,8 @@ namespace Qec.Infrastructure.Migrations
             modelBuilder.Entity("Qec.Domain.Entities.cs.DocumentTemplate", b =>
                 {
                     b.Navigation("Keywords");
+
+                    b.Navigation("Submissions");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Faculty", b =>

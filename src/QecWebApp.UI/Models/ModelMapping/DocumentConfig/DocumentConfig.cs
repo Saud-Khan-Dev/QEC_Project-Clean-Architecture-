@@ -8,6 +8,10 @@ public class DocumentConfig : IRegister
 {
   public void Register(TypeAdapterConfig config)
   {
-    config.NewConfig<CreateDocumentTemplateModel,CreateDocumentTemplateRequest>();
+    config.NewConfig<CreateDocumentTemplateModel, CreateDocumentTemplateRequest>();
+    config.NewConfig<SubmitDocumentModel, SubmitDocumentRequest>();
+    config.NewConfig<SubmitReviewModel, SubmitReviewRequest>();
+
+
   }
 }

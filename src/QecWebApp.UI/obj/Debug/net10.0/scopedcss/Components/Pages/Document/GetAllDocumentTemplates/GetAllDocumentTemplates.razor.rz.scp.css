@@ -1,0 +1,67 @@
+/* DocumentTemplates.razor.css */
+
+.page-bg[b-1iqcv02rg3] {
+    background-color: #f8f9fa; /* Very subtle light gray to make white cards pop */
+    animation: fadeIn-b-1iqcv02rg3 0.4s ease-in-out;
+}
+
+.modern-card[b-1iqcv02rg3] {
+    border-radius: 1.25rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Accent bar on hover */
+.modern-card[b-1iqcv02rg3]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #0dcaf0); /* Bootstrap primary to info colors */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modern-card:hover[b-1iqcv02rg3] {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06) !important;
+}
+
+.modern-card:hover[b-1iqcv02rg3]::before {
+    opacity: 1;
+}
+
+.template-desc[b-1iqcv02rg3] {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Truncates after 2 lines for consistency */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3rem; /* Ensures cards stay the same height even if description is short */
+    line-height: 1.5;
+}
+
+.modern-tag[b-1iqcv02rg3] {
+    background-color: #f1f3f5;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.btn-hover-secondary[b-1iqcv02rg3] {
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-hover-secondary:hover[b-1iqcv02rg3] {
+    background-color: #f8f9fa;
+    border-color: #dee2e6 !important;
+    color: #000;
+}
+
+@keyframes fadeIn-b-1iqcv02rg3 {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

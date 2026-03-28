@@ -1,0 +1,56 @@
+/* Submit.razor.css */
+.document-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.form-header {
+    border-bottom: 2px solid #f8f9fa;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+}
+
+.upload-zone {
+    border: 2px dashed #dee2e6;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-zone:hover {
+    border-color: #0d6efd;
+    background: #e9ecef;
+}
+
+.keyword-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.status-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    color: white;
+    z-index: 9999;
+    animation: slideIn 0.5s ease-out;
+}
+
+.bg-success-custom { background-color: #28a745; }
+.bg-error-custom { background-color: #dc3545; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}

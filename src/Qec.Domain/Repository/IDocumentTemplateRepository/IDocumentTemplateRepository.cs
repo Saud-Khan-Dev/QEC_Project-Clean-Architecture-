@@ -6,6 +6,8 @@ namespace Qec.Domain.Repository.IDocumentTemplateRepository;
 public interface IDocumentTemplateRepository
 {
     Task CreateDocumentTemplate(DocumentTemplate documentTemplate);
-    Task<List<DocumentTemplate>> GetAllDocumentTemplates(int organizationId, Role role);
+    Task<DocumentTemplate?> GetDocumentTemplate(int organizationId, int dtId);
+    Task<List<DocumentTemplate>> GetAllDocumentTemplates(int organizationId);
+    Task<DocumentTemplate?> GetDocumentTemplatesForSubmission(int organizationId, Role role);
     Task SaveChangesInDocumentTable();
 }

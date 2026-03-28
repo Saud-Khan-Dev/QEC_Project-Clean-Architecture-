@@ -24,21 +24,15 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            var token = result.Value.Token;
-            Response.Cookies.Append("AuthToken", token, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddHours(2)
-            });
-            return Ok(new
-            {
-                result.Value.Id,
-                result.Value.Email,
-                result.Value.Role,
-                result.Value.OrganizationId
-            });
+            // var token = result.Value.Token;
+            // Response.Cookies.Append("AuthToken", token, new CookieOptions
+            // {
+            //     HttpOnly = true,
+            //     Secure = true,
+            //     SameSite = SameSiteMode.Lax,
+            //     Expires = DateTime.UtcNow.AddHours(2)
+            // });
+            return Ok(result);
         }
 
         [HttpPost("staff/create-faculty")]
@@ -51,21 +45,15 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            var token = result.Value.Token;
-            Response.Cookies.Append("AuthToken", token, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddHours(2)
-            });
-            return Ok(new
-            {
-                result.Value.Id,
-                result.Value.Email,
-                result.Value.Role,
-                result.Value.OrganizationId
-            });
+            // var token = result.Value.Token;
+            // Response.Cookies.Append("AuthToken", token, new CookieOptions
+            // {
+            //     HttpOnly = true,
+            //     Secure = true,
+            //     SameSite = SameSiteMode.Lax,
+            //     Expires = DateTime.UtcNow.AddHours(2)
+            // });
+            return Ok(result);
         }
 
         [HttpPost("staff/login")]
@@ -78,21 +66,15 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            var token = result.Value.Token;
-            Response.Cookies.Append("AuthToken", token, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddHours(2)
-            });
-            return Ok(new
-            {
-                result.Value.Id,
-                result.Value.Email,
-                result.Value.Role,
-                result.Value.OrganizationId
-            });
+            // var token = result.Value.Token;
+            // Response.Cookies.Append("AuthToken", token, new CookieOptions
+            // {
+            //     HttpOnly = true,
+            //     Secure = true,
+            //     SameSite = SameSiteMode.Lax,
+            //     Expires = DateTime.UtcNow.AddHours(2)
+            // });
+            return Ok(result);
         }
 
 
@@ -108,21 +90,15 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            var token = result.Value.Token;
-            Response.Cookies.Append("AuthToken", token, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddHours(2)
-            });
-            return Ok(new
-            {
-                result.Value.Id,
-                result.Value.Email,
-                result.Value.Role,
-                result.Value.OrganizationId
-            });
+            // var token = result.Value.Token;
+            // Response.Cookies.Append("AuthToken", token, new CookieOptions
+            // {
+            //     HttpOnly = true,
+            //     Secure = true,
+            //     SameSite = SameSiteMode.Lax,
+            //     Expires = DateTime.UtcNow.AddHours(2)
+            // });
+            return Ok(result);
         }
 
         [HttpPost("student/login")]
@@ -135,14 +111,15 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            var token = result.Value.Token!;
-            Response.Cookies.Append("AuthToken", token, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.None,
-                Expires = DateTime.UtcNow.AddHours(2)
-            });
+            // var token = result.Value.Token!;
+            // Response.Cookies.Append("AuthToken", token, new CookieOptions
+            // {
+            //     HttpOnly = true,
+            //     Secure = false,
+            //     SameSite = SameSiteMode.Lax,
+            //     Expires = DateTime.UtcNow.AddHours(2)
+            // });
+            // Console.WriteLine($"Token generated and cookie appended for: {request.Email}");
             return Ok(result);
         }
     }

@@ -38,6 +38,7 @@ public class DocumentTemplate
   public string Description { get; set; }
 
   public ICollection<DocumentTemplateKeyword> Keywords { get; set; } = new List<DocumentTemplateKeyword>();
+  public ICollection<DocumentSubmitted> Submissions { get; set; } = new List<DocumentSubmitted>();
 
   public DateTime StartingDateTime { get; set; }
   public DateTime EndingDateTime { get; set; }
@@ -55,6 +56,11 @@ public class DocumentTemplate
     {
       Keywords.Add(documentTemplateKeyword);
     }
+  }
+
+  public void AddSubmission(DocumentSubmitted submissions)
+  {
+    Submissions.Add(submissions);
   }
 
 

@@ -2,11 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Qec.Application.Common.Interface.Security;
+using Qec.Application.Common.Interface.Service.FileStorageService;
+using Qec.Application.Common.Interface.Service.OcrService;
 using Qec.Application.Common.Interface.Token;
 using Qec.Domain.Repository.IAddressRepository;
 using Qec.Domain.Repository.IAssessmentRepository;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.ICourseRepository;
+using Qec.Domain.Repository.IDocumentSubmittedRepository;
 using Qec.Domain.Repository.IDocumentTemplateRepository;
 using Qec.Domain.Repository.IFeedbackRepository;
 using Qec.Domain.Repository.IFeedbackSubmissionRepository;
@@ -23,6 +26,7 @@ using Qec.Infrastructure.Persistence.Repository.AddressRepository;
 using Qec.Infrastructure.Persistence.Repository.AssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.ClassRepository;
 using Qec.Infrastructure.Persistence.Repository.CourseRepository;
+using Qec.Infrastructure.Persistence.Repository.DocumentSubmittedRepository;
 using Qec.Infrastructure.Persistence.Repository.DocumentTemplateRepository;
 using Qec.Infrastructure.Persistence.Repository.FeedbackRepository;
 using Qec.Infrastructure.Persistence.Repository.FeedbackSubmissionRepository;
@@ -36,6 +40,8 @@ using Qec.Infrastructure.Persistence.Repository.TeachingAssignmentsRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
 using Qec.Infrastructure.Security.PasswordHasher;
 using Qec.Infrastructure.Security.Token;
+using Qec.Infrastructure.Services.FileStorage;
+using Qec.Infrastructure.Services.Ocr;
 
 namespace Qec.Infrastructure.DependencyInjection;
 
@@ -62,6 +68,10 @@ public static class DependencyInjection
   services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
   services.AddScoped<IDocumentTemplateRepository, DocumentTemplateRepository>();
   services.AddScoped<IAddressRepository, AddressRepository>();
+  services.AddScoped<IDocumentSubmittedRepository, DocumentSubmittedRepository>();
+  services.AddScoped<IFileStorageService, FileStorageService>();
+  services.AddScoped<IOcrService,OcrService>();
+
 
 
 
