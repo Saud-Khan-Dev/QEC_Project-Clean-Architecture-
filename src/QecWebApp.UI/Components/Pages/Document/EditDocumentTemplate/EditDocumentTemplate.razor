@@ -1,0 +1,258 @@
+@page "/org/{OrganizationId:int}/document-template/{DocumentTemplateId:int}/edit"
+@using System.Text.Json
+@inject IDocumentApi DocumentApi
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IMapper Mapper
+<div class="container py-5">
+    <div class="header-section mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/org/@OrganizationId/document-templates">Templates</a></li>
+                <li class="breadcrumb-item active">Edit Template</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold">Edit Document Template</h2>
+        <p class="text-muted">Update the details, schedule, and keywords for this template.</p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @_successMessage
+            <button type="button" class="btn-close" @onclick="() => _successMessage = null"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(_errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @_errorMessage
+            <button type="button" class="btn-close" @onclick="() => _errorMessage = null"></button>
+        </div>
+    }
+
+    @if (_isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <div class="mt-2 text-muted">Loading template details...</div>
+        </div>
+    }
+    else if (_model != null)
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+                <EditForm Model="_model" OnValidSubmit="HandleSubmit">
+                    <DataAnnotationsValidator />
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Document Title <span class="text-danger">*</span></label>
+                            <InputText @bind-Value="_model.DocumentTitle" class="form-control"
+                                       placeholder="e.g., Employee Contract" />
+                            <ValidationMessage For="@(() => _model.DocumentTitle)" class="text-danger small mt-1" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Target Role <span class="text-danger">*</span></label>
+                            <InputSelect @bind-Value="_model.Role" class="form-select">
+                                <option value="">-- Select Role --</option>
+                                @foreach (var role in Enum.GetValues<UserRoles>())
+                                {
+                                    <option value="@role">@role.ToString()</option>
+                                }
+                            </InputSelect>
+                            <ValidationMessage For="@(() => _model.Role)" class="text-danger small mt-1" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Description <span class="text-danger">*</span></label>
+                            <InputTextArea @bind-Value="_model.Description" class="form-control" rows="3"
+                                           placeholder="Describe the purpose of this document..." />
+                            <ValidationMessage For="@(() => _model.Description)" class="text-danger small mt-1" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Starting Date & Time <span
+                                class="text-danger">*</span></label>
+                                <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="_model.StartingDateTime"
+                                           class="form-control" />
+                                <ValidationMessage For="@(() => _model.StartingDateTime)" class="text-danger small mt-1" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ending Date & Time <span class="text-danger">*</span></label>
+                                <InputDate Type="InputDateType.DateTimeLocal" @bind-Value="_model.EndingDateTime"
+                                           class="form-control" />
+                                <ValidationMessage For="@(() => _model.EndingDateTime)" class="text-danger small mt-1" />
+                            </div>
+
+                            <div class="col-12 mt-4 pt-3 border-top">
+                                <label class="form-label fw-bold">Keywords</label>
+                            
+                                <div class="d-flex gap-2 mb-3">
+                                    <input type="text" class="form-control" @bind="_newKeyword" @bind:event="oninput"
+                                           @onkeyup="HandleKeywordKeyPress" placeholder="Type a keyword and press Enter..." />
+                                    <button type="button" class="btn btn-secondary px-4" @onclick="AddKeyword"
+                                            disabled="@string.IsNullOrWhiteSpace(_newKeyword)">Add</button>
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    @if (!_model.Keywords.Any())
+                                    {
+                                        <span class="text-muted small fst-italic">No keywords added yet.</span>
+                                    }
+                                    @foreach (var kw in _model.Keywords.ToList())
+                                    {
+                                        <div class="keyword-badge badge bg-light text-dark border d-flex align-items-center p-2">
+                                            <span class="me-2">@kw.Keyword</span>
+                                            <button type="button" class="btn-close btn-close-sm" aria-label="Remove"
+                                                    @onclick="() => RemoveKeyword(kw)"></button>
+                                        </div>
+                                    }
+                                </div>
+                                <ValidationMessage For="@(() => _model.Keywords)" class="text-danger small mt-1" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 mt-5">
+                            <a href="/org/@OrganizationId/document-templates"
+                               class="btn btn-outline-secondary px-4 py-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4 py-2" disabled="@_isSubmitting">
+                                @if (_isSubmitting)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    <span>Saving...</span>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-save me-2"></i> <span>Save Changes</span>
+                                }
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        }
+    </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int DocumentTemplateId { get; set; }
+
+    private bool _isLoading = true;
+    private bool _isSubmitting = false;
+    private UpdateDocumentTemplateModel? _model;
+    
+    private string? _successMessage;
+    private string? _errorMessage;
+    private string _newKeyword = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadTemplate();
+    }
+
+    private async Task LoadTemplate()
+    {
+        _isLoading = true;
+        _errorMessage = null;
+
+        var response = await DocumentApi.GetDocumentTemplate(OrganizationId, DocumentTemplateId);
+
+        if (response != null && response.IsSuccess && response.Value != null)
+        {
+            var data = response.Value;
+            
+            // Map the Response model to the Update model
+            _model = new UpdateDocumentTemplateModel
+            {
+                DocumentTemplateId = data.Id, // Ensure your Update model has this property!
+                OrganizationId = data.OrganizationId,
+                DocumentTitle = data.DocumentTitle,
+                Description = data.Description,
+                StartingDateTime = data.StartingDateTime,
+                EndingDateTime = data.EndingDateTime,
+                // Parse the string Role back into the Enum
+                Role = Enum.TryParse<UserRoles>(data.Role, true, out var parsedRole) ? parsedRole : default,
+                // Map existing keywords
+                Keywords = data.Keywords.Select(k => new KeywordModel
+                {
+                    Id = k.Id,
+                    Keyword = k.Keyword
+                }).ToList()
+            };
+        }
+        else
+        {
+            _errorMessage = response?.Message ?? "Failed to load the document template.";
+        }
+
+        _isLoading = false;
+    }
+
+    // --- Keyword Management ---
+    private void AddKeyword()
+    {
+        if (!string.IsNullOrWhiteSpace(_newKeyword) && _model != null)
+        {
+            // Prevent duplicates
+            if (!_model.Keywords.Any(k => k.Keyword.Equals(_newKeyword.Trim(), StringComparison.OrdinalIgnoreCase)))
+            {
+                _model.Keywords.Add(new KeywordModel
+                {
+                    Id = 0, // 0 implies it's a new keyword to the backend
+                    Keyword = _newKeyword.Trim()
+                });
+            }
+            _newKeyword = string.Empty; // Clear input
+        }
+    }
+
+    private void RemoveKeyword(KeywordModel keyword)
+    {
+        if (_model != null)
+        {
+            _model.Keywords.Remove(keyword);
+        }
+    }
+
+    private void HandleKeywordKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AddKeyword();
+        }
+    }
+
+    // --- Form Submission ---
+    private async Task HandleSubmit()
+    {
+        if (_model == null) return;
+
+        _isSubmitting = true;
+        _successMessage = null;
+        _errorMessage = null;
+
+        var request = Mapper.Map<UpdateDocumentTemplateRequest>(_model);
+        
+        Console.WriteLine(JsonSerializer.Serialize(request));
+
+        // Assuming your API expects the model or a request object mapped from it
+        var response = await DocumentApi.UpdateDocumentTemplate(request);
+
+        if (response != null && response.IsSuccess)
+        {
+            _successMessage = "Template updated successfully!";
+            await Task.Delay(1500);
+            Navigation.NavigateTo($"/org/{OrganizationId}/document-templates");
+        }
+        else
+        {
+            _errorMessage = response?.Message ?? "An error occurred while updating the template.";
+        }
+
+        _isSubmitting = false;
+    }
+}

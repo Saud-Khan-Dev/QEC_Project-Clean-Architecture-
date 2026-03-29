@@ -27,6 +27,11 @@ public class DocumentTemplateRepository(ApplicationDbContext db) : IDocumentTemp
         return await query.ToListAsync();
     }
 
+    public async Task<DocumentTemplate?> GetDocumentTemplateWithKeywords(int organizationId, int dTId)
+    {
+        return await db.DocumentTemplates.Include(d => d.Keywords).FirstOrDefaultAsync(d => d.Id == dTId && d.OrganizationId == organizationId);
+    }
+
     public async Task<DocumentTemplate?> GetDocumentTemplate(int organizationId, int dTId)
     {
         return await db.DocumentTemplates.Include(d => d.Submissions).FirstOrDefaultAsync(d => d.Id == dTId && d.OrganizationId == organizationId);

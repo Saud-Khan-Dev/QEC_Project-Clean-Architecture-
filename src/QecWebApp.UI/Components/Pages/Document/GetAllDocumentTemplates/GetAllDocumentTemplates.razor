@@ -88,6 +88,12 @@
                                 <i class="bi bi-file-earmark-text me-1"></i> View Submitted Docs
                             </button>
                         </div>
+
+                        <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0 d-flex gap-2 mt-2">
+                            <button class="btn btn-primary rounded-3 flex-grow-1 fw-medium shadow-sm py-2" @onclick="() => EditDocs(template.Id)">
+                                <i class="bi bi-file-earmark-text me-1"></i> Edit Document Template
+                            </button>
+                        </div>
                     </div>
                 </div>
             }
@@ -140,6 +146,11 @@
     private void ViewSubmittedDocs(int templateId)
     {
         Nav.NavigateTo($"/org/{OrganizationId}/{templateId}/submitted-docs");
+    }
+
+    private void EditDocs(int templateId)
+    {
+        Nav.NavigateTo($"/org/{OrganizationId}/document-template/{templateId}/edit");
     }
 
 }

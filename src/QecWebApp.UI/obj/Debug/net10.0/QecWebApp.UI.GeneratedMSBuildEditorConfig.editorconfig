@@ -134,6 +134,10 @@ build_metadata.AdditionalFiles.CssScope = b-2jj2t23yxj
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9DcmVhdGVEb2N1bWVudFRlbXBsYXRlL0NyZWF0ZURvY3VtZW50VGVtcGxhdGUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-mjy930zznc
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/EditDocumentTemplate/EditDocumentTemplate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9FZGl0RG9jdW1lbnRUZW1wbGF0ZS9FZGl0RG9jdW1lbnRUZW1wbGF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-oyjy1qohvf
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/GetAllDocumentTemplates/GetAllDocumentTemplates.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-1iqcv02rg3

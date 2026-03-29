@@ -7,14 +7,30 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {
       "Qec.Contract/1.0.0": {
+        "dependencies": {
+          "Qec.Domain": "1.0.0"
+        },
         "runtime": {
           "Qec.Contract.dll": {}
+        }
+      },
+      "Qec.Domain/1.0.0": {
+        "runtime": {
+          "Qec.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }
   },
   "libraries": {
     "Qec.Contract/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Qec.Domain/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

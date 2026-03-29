@@ -1,11 +1,30 @@
 {
   "version": 3,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "Qec.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Qec.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Qec.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "Qec.Domain/1.0.0": {
+      "type": "project",
+      "path": "../Qec.Domain/Qec.Domain.csproj",
+      "msbuildProject": "../Qec.Domain/Qec.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "Qec.Domain >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "/home/saud/.nuget/packages/": {}
@@ -31,7 +50,11 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Domain/Qec.Domain.csproj": {
+              "projectPath": "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Domain/Qec.Domain.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

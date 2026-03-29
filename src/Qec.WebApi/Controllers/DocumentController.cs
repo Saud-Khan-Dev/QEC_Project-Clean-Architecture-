@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Document.Command.CreateDocumentTemplate;
 using Qec.Application.Document.Command.SubmitDocument;
 using Qec.Application.Document.Command.SubmitReview;
+using Qec.Application.Document.Command.Update.UpdateDocumentTemplate;
 using Qec.Application.Document.DTOs;
 using Qec.Application.Document.Query.GetAllDocumentTemplate;
 using Qec.Application.Document.Query.GetDocumentTemplate;
+using Qec.Application.Document.Query.GetSingleDocumentTemplateById;
 using Qec.Application.Document.Query.GetSubmittedDocumentsForReview;
 using Qec.Contract.Document.DTOs;
 
@@ -30,6 +32,34 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [HttpPut("update-document-template")]
+
+        public async Task<IActionResult> UpdateDocumentTemplate([FromBody] UpdateDocumentTemplateRequest request)
+        {
+            var command = mapper.Map<UpdateDocumentTemplateCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [HttpGet("{organizationId}/{documentTemplateId}")]
+
+        public async Task<IActionResult> GetDocumentTemplate([FromRoute] int organizationId, [FromRoute] int documentTemplateId)
+        {
+
+            var result = await mediator.Send(new GetSingleDocumentTemplateByIdQuery(organizationId, documentTemplateId));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
         [HttpGet("{organizationId}/for-submission")]
 
         public async Task<IActionResult> GetDocumentTemplateForSubmission([FromRoute] int organizationId)
@@ -43,7 +73,6 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-
 
 
         [HttpGet("{organizationId}/all-document-templates")]
@@ -75,9 +104,6 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-
-
-        //For Admin Only
 
 
         [HttpGet("{organizationId}/{documentTemplateId}/submissions")]

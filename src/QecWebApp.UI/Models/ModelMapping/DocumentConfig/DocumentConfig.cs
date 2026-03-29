@@ -11,6 +11,8 @@ public class DocumentConfig : IRegister
     config.NewConfig<CreateDocumentTemplateModel, CreateDocumentTemplateRequest>();
     config.NewConfig<SubmitDocumentModel, SubmitDocumentRequest>();
     config.NewConfig<SubmitReviewModel, SubmitReviewRequest>();
+    config.NewConfig<UpdateDocumentTemplateModel, UpdateDocumentTemplateRequest>();
+
 
 
   }

@@ -14,5 +14,7 @@ public record CreateDocumentTemplateDto(
     );
 
 public record DocumentTemplateKeywordsDto(
+
     string Keyword
+
     );

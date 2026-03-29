@@ -63,5 +63,32 @@ public class DocumentTemplate
     Submissions.Add(submissions);
   }
 
+  public void UpdateDocumentTemplate(
+      string documentTitle,
+      string description,
+      DateTime startingDateTime,
+      DateTime endingDateTime,
+      Role role
+      )
+  {
+    if (string.IsNullOrWhiteSpace(documentTitle))
+      throw new ArgumentException("Document title is required");
+
+    if (endingDateTime <= startingDateTime)
+      throw new ArgumentException("Ending date must be greater than starting date");
+
+    DocumentTitle = documentTitle;
+    Description = description;
+    StartingDateTime = startingDateTime;
+    EndingDateTime = endingDateTime;
+    Role = role;
+  }
+
+  public void UpdateKeywords(IList<DocumentTemplateKeyword> updatedKeywords)
+  {
+    Keywords = new List<DocumentTemplateKeyword>();
+    AddKeywords(updatedKeywords);
+  }
+
 
 }

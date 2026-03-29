@@ -1,0 +1,30 @@
+PUT http://localhost:4999/api/document/update-document-template
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "documentTemplateId": 1,
+  "documentTitle": "Employee Contract",
+  "description": "Updated contract template for new employees",
+  "keywords": [
+    {
+      "id":1, 
+      "keyword": "Updated Poclicy"
+    },
+    {
+       "id":2,
+      "keyword": "HR"
+    },
+    {
+      "id":3,
+      "keyword": "Compliance"
+    },
+    {
+      "id":0,
+      "keyword": "xcbg"
+    }
+  ],
+  "startingDateTime": "2026-03-01T09:00:00",
+  "endingDateTime": "2026-12-31T17:00:00",
+  "role": "Faculty"
+}

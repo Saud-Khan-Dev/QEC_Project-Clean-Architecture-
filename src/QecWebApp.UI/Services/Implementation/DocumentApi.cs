@@ -57,6 +57,32 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
+  public async Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplate(int organizationId, int documentTemplateId)
+  {
+    try
+    {
+      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{organizationId}/{documentTemplateId}"
+      );
+
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<DocumentTemplateResponseModel>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<DocumentTemplateResponseModel>>() ?? ApiResult<DocumentTemplateResponseModel>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<DocumentTemplateResponseModel>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<DocumentTemplateResponseModel>.Error("An unexpected error occurred");
+
+    }
+  }
+
   public async Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplateForSubmission()
   {
     try
@@ -138,6 +164,30 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/submit-review", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<bool>.Error("An unexpected error occurred");
+
+    }
+  }
+
+  public async Task<ApiResult<bool>> UpdateDocumentTemplate(UpdateDocumentTemplateRequest request)
+  {
+    try
+    {
+      var response = await http.PutAsJsonAsync(api.GetBaseUrl + "/document/update-document-template", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
