@@ -24,14 +24,14 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            // var token = result.Value.Token;
-            // Response.Cookies.Append("AuthToken", token, new CookieOptions
-            // {
-            //     HttpOnly = true,
-            //     Secure = true,
-            //     SameSite = SameSiteMode.Lax,
-            //     Expires = DateTime.UtcNow.AddHours(2)
-            // });
+            var token = result.Value.Token;
+            Response.Cookies.Append("AuthToken", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddHours(2)
+            });
             return Ok(result);
         }
 
@@ -45,35 +45,35 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            // var token = result.Value.Token;
-            // Response.Cookies.Append("AuthToken", token, new CookieOptions
-            // {
-            //     HttpOnly = true,
-            //     Secure = true,
-            //     SameSite = SameSiteMode.Lax,
-            //     Expires = DateTime.UtcNow.AddHours(2)
-            // });
+            var token = result.Value.Token;
+            Response.Cookies.Append("AuthToken", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddHours(2)
+            });
             return Ok(result);
         }
 
         [HttpPost("staff/login")]
         public async Task<IActionResult> StaffLogin([FromBody] StaffLoginRequest request)
         {
-            var command = mapper.Map<StaffLoginQuery>(request);
-            var result = await mediator.Send(command);
+            var query = mapper.Map<StaffLoginQuery>(request);
+            var result = await mediator.Send(query);
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
             }
 
-            // var token = result.Value.Token;
-            // Response.Cookies.Append("AuthToken", token, new CookieOptions
-            // {
-            //     HttpOnly = true,
-            //     Secure = true,
-            //     SameSite = SameSiteMode.Lax,
-            //     Expires = DateTime.UtcNow.AddHours(2)
-            // });
+            var token = result.Value.Token;
+            Response.Cookies.Append("AuthToken", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddHours(2)
+            });
             return Ok(result);
         }
 
@@ -90,14 +90,14 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            // var token = result.Value.Token;
-            // Response.Cookies.Append("AuthToken", token, new CookieOptions
-            // {
-            //     HttpOnly = true,
-            //     Secure = true,
-            //     SameSite = SameSiteMode.Lax,
-            //     Expires = DateTime.UtcNow.AddHours(2)
-            // });
+            var token = result.Value.Token;
+            Response.Cookies.Append("AuthToken", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddHours(2)
+            });
             return Ok(result);
         }
 
@@ -111,15 +111,14 @@ namespace Qec.WebApi.Controllers
                 return BadRequest(result.Message);
             }
 
-            // var token = result.Value.Token!;
-            // Response.Cookies.Append("AuthToken", token, new CookieOptions
-            // {
-            //     HttpOnly = true,
-            //     Secure = false,
-            //     SameSite = SameSiteMode.Lax,
-            //     Expires = DateTime.UtcNow.AddHours(2)
-            // });
-            // Console.WriteLine($"Token generated and cookie appended for: {request.Email}");
+            var token = result.Value.Token!;
+            Response.Cookies.Append("AuthToken", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddHours(2)
+            });
             return Ok(result);
         }
     }

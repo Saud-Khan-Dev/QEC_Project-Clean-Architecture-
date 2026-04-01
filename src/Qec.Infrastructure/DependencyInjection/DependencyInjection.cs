@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Qec.Application.Common.Interface.Security;
+using Qec.Application.Common.Interface.Service.AiService;
+using Qec.Application.Common.Interface.Service.FileExtractionService;
 using Qec.Application.Common.Interface.Service.FileStorageService;
 using Qec.Application.Common.Interface.Service.OcrService;
 using Qec.Application.Common.Interface.Token;
@@ -21,6 +23,7 @@ using Qec.Domain.Repository.IStudentEnrollmentInClass;
 using Qec.Domain.Repository.IStudentRequestRepository;
 using Qec.Domain.Repository.ITeachingAssignmentsRepository;
 using Qec.Domain.Repository.IUserRepository;
+using Qec.Infrastructure.Configuration;
 using Qec.Infrastructure.Persistence.Data;
 using Qec.Infrastructure.Persistence.Repository.AddressRepository;
 using Qec.Infrastructure.Persistence.Repository.AssessmentRepository;
@@ -40,6 +43,8 @@ using Qec.Infrastructure.Persistence.Repository.TeachingAssignmentsRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
 using Qec.Infrastructure.Security.PasswordHasher;
 using Qec.Infrastructure.Security.Token;
+using Qec.Infrastructure.Services.Ai;
+using Qec.Infrastructure.Services.FileExtraction;
 using Qec.Infrastructure.Services.FileStorage;
 using Qec.Infrastructure.Services.Ocr;
 
@@ -53,6 +58,7 @@ public static class DependencyInjection
      {
       options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
      });
+  services.AddHttpClient();
   services.AddScoped<IUserRepository, UserRepository>();
   services.AddScoped<IOrganizationRepository, OrganizationRepository>();
   services.AddScoped<IClassRepository, ClassRepository>();
@@ -70,14 +76,19 @@ public static class DependencyInjection
   services.AddScoped<IAddressRepository, AddressRepository>();
   services.AddScoped<IDocumentSubmittedRepository, DocumentSubmittedRepository>();
   services.AddScoped<IFileStorageService, FileStorageService>();
-  services.AddScoped<IOcrService,OcrService>();
+  services.AddScoped<IOcrService, OcrService>();
+  services.AddScoped<IFileExtractionService, FileExtraction>();
+  services.AddScoped<IAiService, Ai>();
 
+
+
+  //Configuration
+  services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
+  services.Configure<AiSettings>(configuration.GetSection(AiSettings.SectionName));
 
 
 
   //JWT Section
-
-  services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
   services.AddSingleton<IJwtToken, JwtToken>();
   services.AddSingleton<IPasswordHasher, PasswordHasher>();
   return services;

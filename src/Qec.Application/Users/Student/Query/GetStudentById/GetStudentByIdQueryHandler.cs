@@ -21,7 +21,7 @@ public class GetStudentByIdQueryHandler(IOrganizationRepository organizationRepo
       return Result<StudentInformantionDto>.Error("No organization found");
     }
 
-    var user = await userRepository.GetStudentByIdAsync(organization.Id, request.StudentId);
+    var user = await userRepository.GetUserByIdAsync(organization.Id, request.StudentId);
     if (user == null || user.Student == null)
     {
       return Result<StudentInformantionDto>.Error("No user found");

@@ -8,7 +8,7 @@ namespace QecWebApp.UI.Services.Abstraction;
 
 public interface IStudentApi
 {
-    Task<ApiResult<StudentInformationModel>> GetStudentById(int organizationId, int studentId);
+    Task<ApiResult<StudentInformationModel>> GetStudentById();
     Task<ApiResult<RequestForClassModel>> MakeARequestForClass(RequestForClassRequest request);
     Task<ApiResult<List<EnrolledClassModel>>> StudentEnrolledIn(int organizationId, int studentId);
 

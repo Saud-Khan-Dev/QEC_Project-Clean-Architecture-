@@ -182,6 +182,7 @@
       },
       "Qec.Contract/1.0.0": {
         "dependencies": {
+          "Qec.Application": "1.0.0",
           "Qec.Domain": "1.0.0"
         },
         "runtime": {

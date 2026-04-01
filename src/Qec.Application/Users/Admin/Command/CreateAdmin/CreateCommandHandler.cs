@@ -34,13 +34,7 @@ public class CreateCommandHandler(IUserRepository repository, IJwtToken jwtToken
     UserBehaviors.AssignOrganizationId(newUser, request.Dto.OrganizationId);
     organization.AddUsersToOrganization(user);
     await repository.SaveChangesInUserTable();
-    var token = jwtToken.GenerateToken(
-  new GenerateTokenParamter(
-    user.Admin!.Id,
-    organization.Id,
-    user.Email,
-    user.Role
-  ));
+    var token = jwtToken.GenerateToken(user);
 
     var response = new UserResponseDto(
        newUser.Admin!.Id,

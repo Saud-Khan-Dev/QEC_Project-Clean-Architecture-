@@ -9,11 +9,11 @@ namespace QecWebApp.UI.Services.Implementation;
 
 public class StudentApi(HttpClient http, IBaseApi api) : IStudentApi
 {
-    public async Task<ApiResult<StudentInformationModel>> GetStudentById(int organizationId, int studentId)
+    public async Task<ApiResult<StudentInformationModel>> GetStudentById()
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/student/{organizationId}/{studentId}");
+            var response = await http.GetAsync(api.GetBaseUrl + "/student");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();

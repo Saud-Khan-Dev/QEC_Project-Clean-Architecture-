@@ -36,14 +36,8 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
       {
         return Result<UserResponseDto>.Error("Invalid credentials");
       }
-      var token = jwtToken.GenerateToken(
-      new GenerateTokenParamter(
-        user.Admin.Id,
-        organization.Id,
-        user.Email,
-        user.Role
-    )
-    );
+
+      var token = jwtToken.GenerateToken(user);
 
       return Result<UserResponseDto>.Ok(new UserResponseDto(
           user.Admin.Id,
@@ -62,14 +56,7 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
         return Result<UserResponseDto>.Error("Invalid credentials");
       }
 
-      var token = jwtToken.GenerateToken(
-        new GenerateTokenParamter(
-          user.Faculty.Id,
-          organization.Id,
-          user.Email,
-          user.Role
-        ));
-
+      var token = jwtToken.GenerateToken(user);
       return Result<UserResponseDto>.Ok(new UserResponseDto(
           user.Faculty.Id,
           user.OrganizationId,

@@ -699,62 +699,6 @@ main[b-v7p31fhgpr] {
     font-size: 0.9rem;
 }
 /* /Components/Pages/Admin/Dashboard/Home.razor.rz.scp.css */
-/* /Components/Pages/Assessment/CreateAssessment/CreateAssessment.razor.rz.scp.css */
-.dashboard-wrapper[b-z01apnqf83] {
-    background-color: #f8f9fc;
-    min-height: 100vh;
-}
-
-.sticky-sidebar[b-z01apnqf83] {
-    position: sticky;
-    top: 1.5rem;
-}
-
-.icon-circle[b-z01apnqf83] {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-}
-
-.dot[b-z01apnqf83] {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-}
-
-/* Form Styling */
-.form-label[b-z01apnqf83] {
-    color: #4a5568;
-    margin-bottom: 0.4rem;
-}
-
-.form-control:focus[b-z01apnqf83], .form-select:focus[b-z01apnqf83] {
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.05);
-}
-
-.extra-small[b-z01apnqf83] {
-    font-size: 0.75rem;
-}
-
-.letter-spacing-1[b-z01apnqf83] {
-    letter-spacing: 1px;
-}
-
-.hover-lift[b-z01apnqf83] {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hover-lift:hover:not(:disabled)[b-z01apnqf83] {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2) !important;
-}
-
-.bg-primary-subtle[b-z01apnqf83] { background-color: #e7f1ff !important; }
 /* /Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor.rz.scp.css */
 .max-w-1200[b-s7mp6x1ngz] {
     max-width: 1200px;
@@ -793,6 +737,32 @@ main[b-v7p31fhgpr] {
 .bg-success-subtle[b-s7mp6x1ngz] {
     background-color: #d1e7dd !important;
 }
+/* /Components/Pages/Assessment/GenerateMcqsWithAI/GenerateMcqsWithAI.razor.rz.scp.css */
+
+    /* Scoped styling for a premium look */
+    .ai-assessment-card[b-oh80qt3rke] {
+        max-width: 800px;
+        margin: 2rem auto;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    .card-header-custom[b-oh80qt3rke] {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #eaeaea;
+        border-radius: 12px 12px 0 0 !important;
+        padding: 1.5rem;
+    }
+    .file-upload-wrapper[b-oh80qt3rke] {
+        border: 2px dashed #dee2e6;
+        border-radius: 8px;
+        padding: 1.5rem;
+        background-color: #fcfcfc;
+        transition: border-color 0.2s;
+    }
+    .file-upload-wrapper:hover[b-oh80qt3rke] {
+        border-color: #0d6efd;
+    }
 /* /Components/Pages/Assessment/GetAllAssessmentByStudent/GetAllAssessmentByStudent.razor.rz.scp.css */
 /* Assessments.razor.css */
 
@@ -830,6 +800,62 @@ main[b-v7p31fhgpr] {
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }
+/* /Components/Pages/Assessment/MannualCreateAssessment/CreateAssessment.razor.rz.scp.css */
+.dashboard-wrapper[b-4bhxdo7vod] {
+    background-color: #f8f9fc;
+    min-height: 100vh;
+}
+
+.sticky-sidebar[b-4bhxdo7vod] {
+    position: sticky;
+    top: 1.5rem;
+}
+
+.icon-circle[b-4bhxdo7vod] {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.dot[b-4bhxdo7vod] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Form Styling */
+.form-label[b-4bhxdo7vod] {
+    color: #4a5568;
+    margin-bottom: 0.4rem;
+}
+
+.form-control:focus[b-4bhxdo7vod], .form-select:focus[b-4bhxdo7vod] {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.05);
+}
+
+.extra-small[b-4bhxdo7vod] {
+    font-size: 0.75rem;
+}
+
+.letter-spacing-1[b-4bhxdo7vod] {
+    letter-spacing: 1px;
+}
+
+.hover-lift[b-4bhxdo7vod] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover:not(:disabled)[b-4bhxdo7vod] {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.2) !important;
+}
+
+.bg-primary-subtle[b-4bhxdo7vod] { background-color: #e7f1ff !important; }
 /* /Components/Pages/Assessment/McqAssessment/McqAssessment.razor.rz.scp.css */
 /* Custom Option Cards */
 .option-card[b-hbldj3sodx] {

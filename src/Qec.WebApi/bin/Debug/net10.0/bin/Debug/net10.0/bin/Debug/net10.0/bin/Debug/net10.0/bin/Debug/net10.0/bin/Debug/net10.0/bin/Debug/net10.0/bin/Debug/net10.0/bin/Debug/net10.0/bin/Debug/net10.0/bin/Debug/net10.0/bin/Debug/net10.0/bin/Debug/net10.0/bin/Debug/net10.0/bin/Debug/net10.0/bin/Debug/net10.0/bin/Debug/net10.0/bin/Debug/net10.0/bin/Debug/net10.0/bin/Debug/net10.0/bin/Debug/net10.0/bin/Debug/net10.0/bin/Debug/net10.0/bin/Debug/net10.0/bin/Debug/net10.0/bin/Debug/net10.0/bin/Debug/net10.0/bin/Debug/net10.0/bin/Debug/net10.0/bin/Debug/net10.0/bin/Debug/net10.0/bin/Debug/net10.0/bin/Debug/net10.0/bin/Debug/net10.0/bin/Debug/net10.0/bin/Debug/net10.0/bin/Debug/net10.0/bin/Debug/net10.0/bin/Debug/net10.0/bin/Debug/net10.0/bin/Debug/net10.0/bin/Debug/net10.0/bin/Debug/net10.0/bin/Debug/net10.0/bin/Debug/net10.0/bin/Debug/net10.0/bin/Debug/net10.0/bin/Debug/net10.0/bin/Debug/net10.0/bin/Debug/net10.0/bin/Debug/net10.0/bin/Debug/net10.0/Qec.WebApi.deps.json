@@ -1350,6 +1350,9 @@
         }
       },
       "Qec.Contract/1.0.0": {
+        "dependencies": {
+          "Qec.Domain": "1.0.0"
+        },
         "runtime": {
           "Qec.Contract.dll": {
             "assemblyVersion": "1.0.0.0",

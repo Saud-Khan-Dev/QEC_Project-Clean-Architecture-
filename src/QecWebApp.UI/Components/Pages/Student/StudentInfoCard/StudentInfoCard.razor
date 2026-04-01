@@ -77,7 +77,7 @@
         // Resets state for new parameters
         errorMessage = null;
 
-        var response = await StudentApi.GetStudentById(OrganizationId, StudentId);
+        var response = await StudentApi.GetStudentById();
  
         if (response.IsSuccess)
         {

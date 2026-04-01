@@ -756,6 +756,10 @@
               "target": "Package",
               "version": "[4.1.0, )"
             },
+            "DocumentFormat.OpenXml": {
+              "target": "Package",
+              "version": "[3.5.1, )"
+            },
             "IronOcr": {
               "target": "Package",
               "version": "[2026.4.1, )"
@@ -785,6 +789,14 @@
             "Tesseract": {
               "target": "Package",
               "version": "[5.2.0, )"
+            },
+            "TikaOnDotnet": {
+              "target": "Package",
+              "version": "[1.17.1, )"
+            },
+            "TikaOnDotnet.TextExtractor": {
+              "target": "Package",
+              "version": "[1.17.1, )"
             }
           },
           "imports": [

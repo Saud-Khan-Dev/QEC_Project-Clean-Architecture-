@@ -14,3 +14,5 @@
 /home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Contract/bin/Debug/net10.0/Qec.Domain.pdb
 /home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Contract/obj/Debug/net10.0/Qec.Contract.csproj.AssemblyReference.cache
 /home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Contract/obj/Debug/net10.0/Qec.Cont.D419C7C0.Up2Date
+/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Contract/bin/Debug/net10.0/Qec.Application.dll
+/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Contract/bin/Debug/net10.0/Qec.Application.pdb

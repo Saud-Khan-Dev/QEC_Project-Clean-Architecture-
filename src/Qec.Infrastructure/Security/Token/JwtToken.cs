@@ -4,19 +4,21 @@ using System.Text;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Qec.Application.Common.Interface.Token;
+using Qec.Domain.Entities.cs;
+using Qec.Infrastructure.Configuration;
 
 namespace Qec.Infrastructure.Security.Token;
 
 public class JwtToken(IOptions<JwtSetting> options) : IJwtToken
 {
-  public string GenerateToken(GenerateTokenParamter paramter)
+  public string GenerateToken(User user)
   {
     var claims = new[]
     {
-      new Claim(JwtRegisteredClaimNames.Sub,paramter.Id.ToString()),
-      new Claim("OrganizationId",paramter.OrganizationId.ToString()),
-      new Claim(JwtRegisteredClaimNames.Email,paramter.Email),
-      new Claim(ClaimTypes.Role,paramter.Role.ToString()),
+      new Claim(JwtRegisteredClaimNames.Sub,user.Id.ToString()),
+      new Claim("OrganizationId",user.OrganizationId.ToString()),
+      new Claim(JwtRegisteredClaimNames.Email,user.Email),
+      new Claim(ClaimTypes.Role,user.Role.ToString()),
     };
 
     var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(options.Value.Secret));

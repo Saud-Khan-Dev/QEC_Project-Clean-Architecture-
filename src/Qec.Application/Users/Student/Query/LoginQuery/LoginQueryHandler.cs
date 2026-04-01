@@ -31,14 +31,7 @@ public class LoginQueryHandler(IOrganizationRepository organizationRepository, I
       return Result<UserResponseDto>.Error("Invalid credentials");
     }
 
-    var token = jwtToken.GenerateToken(
-       new GenerateTokenParamter(
-        user.Student.Id,
-        organization.Id,
-        user.Email,
-        user.Role
-        )
-        );
+    var token = jwtToken.GenerateToken(user);
 
     var result = new UserResponseDto(
       user.Student.Id,

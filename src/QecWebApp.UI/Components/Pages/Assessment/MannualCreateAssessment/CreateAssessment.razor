@@ -1,0 +1,222 @@
+@page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/assessment/create"
+@rendermode InteractiveServer
+@inject IMapper Mapper
+@inject IClassApi ClassApi
+@inject IAssessmentApi AssessmentApi
+@inject NavigationManager Nav
+
+
+<button @onclick="@(()=>Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))"
+                > Online Mcqs</button >
+
+
+        <div class=" dashboard-wrapper container-fluid py-4 px-lg-5">
+<div class="row g-4">
+
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
+                <div class="info-card p-4 rounded-4 shadow-sm bg-white border">
+                    <div class="icon-circle bg-primary-subtle text-primary mb-3">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">New Assessment</h5>
+                    <p class="text-muted small">Create quizzes, assignments, or exams for your assigned classes.
+                        Students will be notified once published.</p>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <label class="extra-small text-uppercase fw-bold text-muted mb-2">My Classes</label>
+                            @if (_classes == null)
+                            {
+                                <div class="placeholder-glow">
+                                    <span class="placeholder col-12 mb-1"></span>
+                                    <span class="placeholder col-8"></span>
+                                </div>
+                            }
+                            else
+                            {
+                                <ul class="list-unstyled">
+                                    @foreach (var cls in _classes)
+                                    {
+                                        <li class="d-flex align-items-center mb-2">
+                                            <div class="dot bg-success me-2"></div>
+                                            <span class="small text-dark">@cls.ClassName</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline-secondary w-100 mt-3 rounded-pill btn-sm"
+                            @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel & Go Back
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-xl-9">
+                <div class="content-area">
+
+                    @if (!string.IsNullOrEmpty(_statusMessage))
+                    {
+                        <div class="alert @_statusClass alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4"
+                             role="alert">
+                            <i class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
+                            @_statusMessage
+                            <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
+                        </div>
+                    }
+
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-header bg-white border-bottom py-3 px-4">
+                            <h6 class="fw-bold mb-0 text-muted small text-uppercase letter-spacing-1">Assessment Details
+                            </h6>
+                        </div>
+                        <div class="card-body p-4 p-lg-5">
+                            <EditForm Model="_assessment" OnValidSubmit="HandleCreateAssessment">
+                                <DataAnnotationsValidator />
+
+                                <div class="row g-4">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold small">Select Target Class</label>
+                                        <InputSelect @bind-Value="_assessment.ClassId"
+                                                     class="form-select rounded-3 py-2 shadow-none">
+                                            <option value="0">-- Select a Class --</option>
+                                            @if (_classes != null)
+                                            {
+                                                @foreach (var cls in _classes)
+                                                {
+                                                    <option value="@cls.Id">@cls.ClassName (ID: @cls.Id)</option>
+                                                }
+                                            }
+                                        </InputSelect>
+                                        <ValidationMessage For="@(() => _assessment.ClassId)"
+                                                           class="text-danger extra-small mt-1" />
+                                    </div>
+
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-bold small">Assessment Title</label>
+                                        <InputText @bind-Value="_assessment.AssessmentTitle"
+                                                   class="form-control rounded-3 py-2" placeholder="e.g., Midterm Project" />
+                                        <ValidationMessage For="@(() => _assessment.AssessmentTitle)"
+                                                           class="text-danger extra-small mt-1" />
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small">Category</label>
+                                        <InputSelect @bind-Value="_assessment.Category" class="form-select rounded-3 py-2">
+                                            @foreach (var category in Enum.GetValues<AssessmentCategory>())
+                                            {
+                                                <option value="@category">@category</option>
+                                            }
+                                        </InputSelect>
+                                        <ValidationMessage For="@(() => _assessment.Category)"
+                                                           class="text-danger extra-small mt-1" />
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold small">Total Marks (Weightage)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0"><i
+                                                class="bi bi-award"></i></span>
+                                                <InputNumber @bind-Value="_assessment.BaseMarks"
+                                                             class="form-control rounded-end-3 border-start-0 py-2" placeholder="0" />
+                                            </div>
+                                            <ValidationMessage For="@(() => _assessment.BaseMarks)"
+                                                               class="text-danger extra-small mt-1" />
+                                        </div>
+
+                                        <div class="col-12 mt-5">
+                                            <button type="submit"
+                                                    class="btn btn-primary px-5 py-2 rounded-pill shadow-sm hover-lift"
+                                                    disabled="@_isSubmitting">
+                                                @if (_isSubmitting)
+                                                {
+                                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                                    <span>Creating...</span>
+                                                }
+                                                else
+                                                {
+                                                    <i class="bi bi-cloud-arrow-up me-2"></i>
+
+                                                    <span>Publish Assessment</span>
+                                                }
+                                            </button>
+                                        </div>
+                                    </div>
+                                </EditForm>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+@code {
+    [Parameter] public int OrganizationId { get; set; }
+    [Parameter] public int FacultyId { get; set; }
+
+    private List<ClassResponseModel>? _classes;
+    private CreateAssessmentModel _assessment = new();
+    private bool _isSubmitting;
+    private string? _statusMessage;
+    private string _statusClass = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Setup initial values
+        _assessment.OrganizationId = OrganizationId;
+        _assessment.FacultyId = FacultyId;
+
+        var result = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+        if (result.IsSuccess)
+        {
+            _classes = result.Value;
+        }
+    }
+
+    private async Task HandleCreateAssessment()
+    {
+        if (_assessment.ClassId == 0)
+        {
+            ShowMessage("Please select a valid class first.", false);
+            return;
+        }
+
+
+
+        _isSubmitting = true;
+
+        // Map UI model to API model (Assuming CreateAssessmentRequest exists)
+        var request = Mapper.Map<CreateAssessmentRequest>(_assessment);
+
+
+        var response = await AssessmentApi.CreateAssessment(request);
+
+        if (response.IsSuccess)
+        {
+            ShowMessage("Assessment has been created successfully!", true);
+            _assessment = new CreateAssessmentModel { OrganizationId = OrganizationId, FacultyId = FacultyId }; // Reset form
+            GoToHomePage();
+
+        }
+        else
+        {
+            ShowMessage(response.Message, false);
+        }
+
+        _isSubmitting = false;
+    }
+
+    private void ShowMessage(string message, bool isSuccess)
+    {
+        _statusMessage = message;
+        _statusClass = isSuccess ? "alert-success text-success" : "alert-danger text-danger";
+        StateHasChanged();
+    }
+
+    private void GoToHomePage()
+    {
+        Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/home");
+    }
+}

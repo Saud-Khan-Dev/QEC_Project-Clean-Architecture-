@@ -5,13 +5,14 @@ using Qec.Application.Address.Command.AddAddress;
 using Qec.Application.Address.Command.Update;
 using Qec.Application.Address.DTO;
 using Qec.Application.Address.Query.GetAddressById;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Contract.Address.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AddressController(IMediator mediator, IMapper mapper) : ControllerBase
+    public class AddressController(IMediator mediator, ICurrentUser currentUser, IMapper mapper) : ControllerBase
     {
         [HttpPost("add-address")]
         public async Task<IActionResult> AddAddress([FromBody] AddressRequest request)
@@ -25,9 +26,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{organizationId}")]
-        public async Task<IActionResult> GetAddress([FromRoute] int organizationId)
+        [HttpGet]
+        public async Task<IActionResult> GetAddress()
         {
+            var organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAddressByIdQuery(organizationId));
             if (!result.IsSuccess)
             {

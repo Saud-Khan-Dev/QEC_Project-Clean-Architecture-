@@ -14,11 +14,13 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class StudentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
-        [HttpGet("{organizationId}/{studentId}")]
-        public async Task<IActionResult> GetStudentById([FromRoute] int organizationId, [FromRoute] int studentId)
+        [HttpGet]
+        public async Task<IActionResult> GetStudentById()
         {
             // Console.WriteLine($"Current User Email {currentUser.CurrentUserRole} \nId == {currentUser.CurrentUserId}");
-            var result = await mediator.Send(new GetStudentByIdQuery(organizationId, studentId));
+            var userId = currentUser.CurrentUserId;
+            var organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetStudentByIdQuery(organizationId, userId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -27,9 +29,11 @@ namespace Qec.WebApi.Controllers
         }
 
         [HttpGet("enrolled-in-classes/{organizationId}/{studentId}")]
-        public async Task<IActionResult> GetEnrolledClasses([FromRoute] int organizationId, [FromRoute] int studentId)
+        public async Task<IActionResult> GetEnrolledClasses()
         {
-            var result = await mediator.Send(new GetEnrolledInClassQuery(organizationId, studentId));
+            var userId = currentUser.CurrentUserId;
+            var organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetEnrolledInClassQuery(organizationId, userId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

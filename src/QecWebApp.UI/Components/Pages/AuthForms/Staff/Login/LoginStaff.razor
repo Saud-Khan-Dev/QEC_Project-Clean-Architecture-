@@ -1,9 +1,8 @@
 @page "/organization/{OrganizationId:int}/staff/login"
-@using QecWebApp.UI.Models.Shared.RoleEnums
 @inject IAuthApi AuthApi
 @inject IMapper Mapper
 @inject NavigationManager Nav
-
+@inject IHttpContextAccessor HttpContextAccessor
 <div class="login-container">
    <div class="card shadow-sm login-card">
       <div class="card-body p-4 p-md-5">
@@ -70,7 +69,22 @@
 
       if (result.IsSuccess)
       {
-         staffId = result.Value.Id;
+         var httpContext = HttpContextAccessor.HttpContext;
+         if (httpContext != null)
+         {
+            var cookieOptions = new CookieOptions
+            {
+               HttpOnly = true,
+               Secure = true,
+               SameSite = SameSiteMode.Strict,
+               Expires = DateTimeOffset.UtcNow.AddHours(2)
+            };
+
+            // Set the token received from the API into a browser cookie
+            httpContext.Response.Cookies.Append("AuthToken", result.Value.Token, cookieOptions);
+         }
+ 
+         var staffId = result.Value.Id;
          var role = result.Value.Role;
 
          switch (role)
@@ -92,3 +106,5 @@
       }
    }
 }
+
+

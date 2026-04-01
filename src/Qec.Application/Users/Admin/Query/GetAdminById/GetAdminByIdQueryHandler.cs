@@ -10,15 +10,12 @@ public class GetAdminByIdQueryHandler(IUserRepository userRepository, IMapper ma
 {
   public async Task<Result<AcademicPersonResponse>> Handle(GetAdminByIdQuery request, CancellationToken cancellationToken)
   {
-    var user = await userRepository.GetAdminByIdAsync(request.OrganizationId, request.UserId);
+    var user = await userRepository.GetUserByIdAsync(request.OrganizationId, request.UserId);
 
     if (user == null || user.Admin == null)
     {
       return Result<AcademicPersonResponse>.Error("Admin Not Found");
     }
-
-    // var admin = await userRepository.GetAdminByIdAsync(request.OrganizationId, user.Admin.Id);
-
     var result = mapper.Map<AcademicPersonResponse>(user);
     return Result<AcademicPersonResponse>.Ok(result);
   }

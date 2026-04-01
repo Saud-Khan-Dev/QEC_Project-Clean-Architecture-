@@ -104,7 +104,7 @@
     {
         _errorMessage = null;
 
-        var student = await StudentApi.GetStudentById(OrganizationId, StudentId);
+        var student = await StudentApi.GetStudentById();
         if (!student.IsSuccess)
         {
             _errorMessage = student.Message;

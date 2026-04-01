@@ -6,11 +6,11 @@ namespace QecWebApp.UI.Services.Implementation;
 
 public class AdminApi(HttpClient http, IBaseApi api) : IAdminApi
 {
-  public async Task<ApiResult<AcademicPersonResponseModel>> GetAdminById(int organizationId, int adminId)
+  public async Task<ApiResult<AcademicPersonResponseModel>> GetAdminById()
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/admin/get-admin/{organizationId}/{adminId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/admin/get-admin");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

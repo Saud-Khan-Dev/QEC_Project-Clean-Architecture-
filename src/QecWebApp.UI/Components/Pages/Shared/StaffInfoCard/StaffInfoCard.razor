@@ -71,7 +71,7 @@ else if (_staff != null)
     var result = Role switch
     {
       Roles.Admin =>
-         await AdminApi.GetAdminById(OrganizationId, StaffId),
+         await AdminApi.GetAdminById(),
 
       Roles.Faculty =>
           await FacultyApi.GetFacultyById(OrganizationId, StaffId),

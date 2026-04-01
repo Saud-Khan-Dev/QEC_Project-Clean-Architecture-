@@ -74,17 +74,21 @@ build_metadata.AdditionalFiles.CssScope = b-wi8vtu7iah
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s9xno7wyry
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/CreateAssessment/CreateAssessment.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0NyZWF0ZUFzc2Vzc21lbnQvQ3JlYXRlQXNzZXNzbWVudC5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = b-z01apnqf83
-
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0NyZWF0ZU9ubGluZU1jcUFzc2Vzc21lbnQvQ3JlYXRlT25saW5lTWNxQXNzZXNzbWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s7mp6x1ngz
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/GenerateMcqsWithAI/GenerateMcqsWithAI.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0dlbmVyYXRlTWNxc1dpdGhBSS9HZW5lcmF0ZU1jcXNXaXRoQUkucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-oh80qt3rke
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/GetAllAssessmentByStudent/GetAllAssessmentByStudent.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0dldEFsbEFzc2Vzc21lbnRCeVN0dWRlbnQvR2V0QWxsQXNzZXNzbWVudEJ5U3R1ZGVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-ulfijst2q0
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/MannualCreateAssessment/CreateAssessment.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L01hbm51YWxDcmVhdGVBc3Nlc3NtZW50L0NyZWF0ZUFzc2Vzc21lbnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-4bhxdo7vod
 
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/McqAssessment/McqAssessment.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L01jcUFzc2Vzc21lbnQvTWNxQXNzZXNzbWVudC5yYXpvcg==

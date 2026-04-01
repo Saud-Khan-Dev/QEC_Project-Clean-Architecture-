@@ -1,8 +1,8 @@
 @page "/organization/{OrganizationId:int}/student/login"
-@using System.Text.Json
 @inject NavigationManager Nav
 @inject IAuthApi AuthApi
 @inject IMapper Mapper
+@inject IHttpContextAccessor HttpContextAccessor
 
 <div class="login-wrapper">
     <div class="container">
@@ -88,9 +88,22 @@
         error = null;
         var request = Mapper.Map<StudentLoginRequest>(Model);
         var result = await AuthApi.LoginAccountStudent(request);
-        Console.WriteLine(JsonSerializer.Serialize(result));
         if (result.IsSuccess)
         {
+            var httpContext = HttpContextAccessor.HttpContext;
+            if (httpContext != null)
+            {
+                var cookieOptions = new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTimeOffset.UtcNow.AddHours(2)
+                };
+
+                // Set the token received from the API into a browser cookie
+                httpContext.Response.Cookies.Append("AuthToken", result.Value.Token, cookieOptions);
+            }
             studentId = result.Value.Id;
 
             Nav.NavigateTo($"/organization/{OrganizationId}/student/{studentId}/dashboard");

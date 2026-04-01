@@ -11,7 +11,7 @@ public class SubmitDocumentModel
     // File name for display / validation
     [Required(ErrorMessage = "Please select a file to upload.")]
     [MaxLength(255, ErrorMessage = "File name is too long.")]
-    [FileExtension(AllowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".pdf" },
+    [FileExtension(AllowedExtensions = new[] { ".jpg", ".jpeg", ".png" },
         ErrorMessage = "Only .jpg, .jpeg, .png, .pdf files are allowed.")]
     public string FileName { get; set; } = string.Empty;
 

@@ -391,6 +391,9 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
+              "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Application/Qec.Application.csproj": {
+                "projectPath": "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Application/Qec.Application.csproj"
+              },
               "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Domain/Qec.Domain.csproj": {
                 "projectPath": "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Domain/Qec.Domain.csproj"
               }

@@ -34,14 +34,7 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
         UserBehaviors.AssignOrganizationId(newUser, request.Dto.OrganizationId);
         organization.AddUsersToOrganization(user);
         await userRepository.SaveChangesInUserTable();
-        var token = jwtToken.GenerateToken(
-        new GenerateTokenParamter(
-            newUser.Student!.Id,
-            organization.Id,
-            user.Email,
-            user.Role
-    )
-    );
+        var token = jwtToken.GenerateToken(user);
         var result = new UserResponseDto(
             newUser.Student!.Id,
             newUser.OrganizationId,

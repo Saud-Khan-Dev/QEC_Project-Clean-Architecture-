@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Assessment.Command.CreateAssessment;
 using Qec.Application.Assessment.Command.CreateOnlineAssessment;
+using Qec.Application.Assessment.Command.GenerateMcqsWithAi;
 using Qec.Application.Assessment.Command.McqSubmission;
 using Qec.Application.Assessment.Command.UploadMarks;
 using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
@@ -96,6 +97,22 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+
+        // Generating Mcqs using AI from Content That are Uploaded 
+
+        [HttpPost("create-mcqs-ai")]
+
+        public async Task<IActionResult> CreateMcqsWithAi([FromBody] CreateMcqsWithAiRequest request)
+        {
+            var command = mapper.Map<GenerateMcqsWithAiCommand>(request);
+
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
 
     }
 

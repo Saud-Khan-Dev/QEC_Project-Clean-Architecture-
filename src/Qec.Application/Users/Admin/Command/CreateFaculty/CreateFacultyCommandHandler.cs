@@ -32,13 +32,7 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken j
     UserBehaviors.AttachFaculty(newUser, faculty);
     UserBehaviors.AssignOrganizationId(newUser, organization.Id);
     await repository.SaveChangesInUserTable();
-    var token = jwtToken.GenerateToken(
-        new GenerateTokenParamter(
-        user.Admin!.Id,
-        organization.Id,
-        user.Email,
-        user.Role
-));
+    var token = jwtToken.GenerateToken(user);
     var response = new UserResponseDto(
       newUser.Faculty!.Id,
       newUser.OrganizationId,
