@@ -24,4 +24,6 @@ public class Class
   public ICollection<StudentEnrollment> Enrollments { get; private set; } = new List<StudentEnrollment>();
   public ICollection<TeachingAssignment> TeachingAssignments { get; private set; } = new List<TeachingAssignment>();
   public ICollection<Assessment> Assessments { get; private set; } = new List<Assessment>();
+  public ICollection<StudyMaterial> StudyMaterials { get; private set; } = new List<StudyMaterial>();
+
 }

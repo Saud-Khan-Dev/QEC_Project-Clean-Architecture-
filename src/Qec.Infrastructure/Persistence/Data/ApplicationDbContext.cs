@@ -31,6 +31,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<DocumentTemplateKeyword> DocumentTemplateKeywords { get; set; } = null!;
   public DbSet<Address> Addresses { get; set; } = null!;
   public DbSet<DocumentSubmitted> DocumentSubmitteds { get; set; } = null!;
+  public DbSet<StudyMaterial> StudyMaterials { get; set; } = null!;
+
 
 
 
@@ -58,6 +60,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new DocumentTemplateKeywordConfiguration());
     modelBuilder.ApplyConfiguration(new AddressConfiguration());
     modelBuilder.ApplyConfiguration(new DocumentSubmittedConfiguration());
+    modelBuilder.ApplyConfiguration(new StudyMaterialConfiguration());
+
 
   }
 }

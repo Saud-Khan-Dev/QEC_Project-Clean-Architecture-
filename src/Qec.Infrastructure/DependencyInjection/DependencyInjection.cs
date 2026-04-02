@@ -21,6 +21,7 @@ using Qec.Domain.Repository.IOrganizationRepository;
 using Qec.Domain.Repository.IStudentAssessmentRepository;
 using Qec.Domain.Repository.IStudentEnrollmentInClass;
 using Qec.Domain.Repository.IStudentRequestRepository;
+using Qec.Domain.Repository.IStudyMaterialRepository;
 using Qec.Domain.Repository.ITeachingAssignmentsRepository;
 using Qec.Domain.Repository.IUserRepository;
 using Qec.Infrastructure.Configuration;
@@ -39,6 +40,7 @@ using Qec.Infrastructure.Persistence.Repository.OrganizationRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentAssessmentRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentEnrollmentInClassRepository;
 using Qec.Infrastructure.Persistence.Repository.StudentRequestRepository;
+using Qec.Infrastructure.Persistence.Repository.StudyMaterialRepository;
 using Qec.Infrastructure.Persistence.Repository.TeachingAssignmentsRepository;
 using Qec.Infrastructure.Persistence.Repository.UserRepository;
 using Qec.Infrastructure.Security.PasswordHasher;
@@ -79,6 +81,8 @@ public static class DependencyInjection
   services.AddScoped<IOcrService, OcrService>();
   services.AddScoped<IFileExtractionService, FileExtraction>();
   services.AddScoped<IAiService, Ai>();
+  services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
+
 
 
 

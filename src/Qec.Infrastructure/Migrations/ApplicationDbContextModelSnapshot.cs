@@ -668,6 +668,36 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("StudentRequestsForClassEnrollment");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudyMaterial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MaterialLink")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TopicName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassId");
+
+                    b.ToTable("StudyMaterials");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.TeachingAssignment", b =>
                 {
                     b.Property<int>("Id")
@@ -927,6 +957,17 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Qec.Domain.Entities.cs.StudyMaterial", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
+                        .WithMany("StudyMaterials")
+                        .HasForeignKey("ClassId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Class");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.TeachingAssignment", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
@@ -977,6 +1018,8 @@ namespace Qec.Infrastructure.Migrations
                     b.Navigation("Assessments");
 
                     b.Navigation("Enrollments");
+
+                    b.Navigation("StudyMaterials");
 
                     b.Navigation("TeachingAssignments");
                 });
