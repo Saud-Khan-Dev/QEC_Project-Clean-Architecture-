@@ -74,7 +74,7 @@ else if (_staff != null)
          await AdminApi.GetAdminById(),
 
       Roles.Faculty =>
-          await FacultyApi.GetFacultyById(OrganizationId, StaffId),
+          await FacultyApi.GetFacultyById( StaffId),
 
       _ => null
     };

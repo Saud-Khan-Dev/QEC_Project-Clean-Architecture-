@@ -6,12 +6,10 @@
 @inject NavigationManager Nav
 
 
-<button @onclick="@(()=>Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))"
-                > Online Mcqs</button >
-
 
         <div class=" dashboard-wrapper container-fluid py-4 px-lg-5">
 <div class="row g-4">
+    
 
         <div class="col-lg-4 col-xl-3">
             <div class="sticky-sidebar">
@@ -51,6 +49,12 @@
                             @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">
                         <i class="bi bi-arrow-left me-1"></i> Cancel & Go Back
                     </button>
+                        <button
+                            class="btn btn-indigo w-100 rounded-pill py-2 shadow-sm mb-3 d-flex align-items-center justify-content-center"
+                            @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))">
+                            <i class="bi bi-list-check fs-5 me-2"></i>
+                            <span>Switch to Online MCQs</span>
+                        </button>
                 </div>
             </div>
 
@@ -168,7 +172,7 @@
         _assessment.OrganizationId = OrganizationId;
         _assessment.FacultyId = FacultyId;
 
-        var result = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+        var result = await ClassApi.GetAllClassByFacultyId(FacultyId);
         if (result.IsSuccess)
         {
             _classes = result.Value;

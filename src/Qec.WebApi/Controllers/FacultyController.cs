@@ -1,6 +1,7 @@
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Users.Faculty.Command.AcceptStudentRequest;
 using Qec.Application.Users.Faculty.Command.AssignCourseToClass;
 using Qec.Application.Users.Faculty.Command.RejectStudentRequest;
@@ -17,11 +18,12 @@ namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class FacultyController(IMediator mediator, IMapper mapper) : ControllerBase
+    public class FacultyController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
-        [HttpGet("{organizationId}/all-faculties")]
-        public async Task<IActionResult> GetAllFaculties([FromRoute] int organizationId)
+        [HttpGet("all-faculties")]
+        public async Task<IActionResult> GetAllFaculties()
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllFacultiesByOrgIdQuery(organizationId));
             if (!result.IsSuccess)
             {
@@ -30,9 +32,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
-        [HttpGet("{organizationId}/{facultyId}")]
-        public async Task<IActionResult> GetFacultyById([FromRoute] int organizationId, [FromRoute] int facultyId)
+        [HttpGet("{facultyId}")]
+        public async Task<IActionResult> GetFacultyById([FromRoute] int facultyId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetFacultyByIdQuery(organizationId, facultyId));
             if (!result.IsSuccess)
             {
@@ -42,9 +45,10 @@ namespace Qec.WebApi.Controllers
 
         }
 
-        [HttpGet("{organizationId}/get-all-request/{reqId}")]
-        public async Task<IActionResult> AllRequests([FromRoute] int organizationId, [FromRoute] int reqId)
+        [HttpGet("get-all-request/{reqId}")]
+        public async Task<IActionResult> AllRequests([FromRoute] int reqId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllRequestForClassQuery(organizationId, reqId));
             if (!result.IsSuccess)
             {
@@ -66,9 +70,10 @@ namespace Qec.WebApi.Controllers
 
         }
 
-        [HttpDelete("{organizationId}/reject-request/{reqId}")]
-        public async Task<IActionResult> RejectRequest([FromRoute] int organizationId, [FromRoute] int reqId)
+        [HttpDelete("reject-request/{reqId}")]
+        public async Task<IActionResult> RejectRequest([FromRoute] int reqId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new RejectStudentRequestCommand(organizationId, reqId));
             if (!result.IsSuccess)
             {
@@ -88,9 +93,10 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-        [HttpGet("{organizationId}/{facultyId}/assigned-courses-to-class")]
-        public async Task<IActionResult> AssignedCourseToClass([FromRoute] int organizationId, [FromRoute] int facultyId)
+        [HttpGet("{facultyId}/assigned-courses-to-class")]
+        public async Task<IActionResult> AssignedCourseToClass([FromRoute] int facultyId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAssignedCoursesToClassQuery(organizationId, facultyId));
             if (!result.IsSuccess)
             {
@@ -99,10 +105,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{organizationId}/{assignmentId}/remove-assigned-course-to-class")]
-        public async Task<IActionResult> RemoveAssignedCourseToClass([FromRoute] int organizationId, [FromRoute] int assignmentId)
+        [HttpDelete("{assignmentId}/remove-assigned-course-to-class")]
+        public async Task<IActionResult> RemoveAssignedCourseToClass([FromRoute] int assignmentId)
         {
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new RemoveTheAssignedCourseToClassCommand(organizationId, assignmentId));
             if (!result.IsSuccess)
             {
@@ -111,9 +117,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{organizationId}/{classId}/enrolled-students")]
-        public async Task<IActionResult> GetEnrolledStudentsInClass([FromRoute] int organizationId, [FromRoute] int classId)
+        [HttpGet("{classId}/enrolled-students")]
+        public async Task<IActionResult> GetEnrolledStudentsInClass([FromRoute] int classId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetEnrolledStudentInClassQuery(organizationId, classId));
             if (!result.IsSuccess)
             {

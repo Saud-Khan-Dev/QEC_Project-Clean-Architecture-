@@ -3,75 +3,80 @@
 @inject IAddressApi AddressApi
 @rendermode  InteractiveServer
 
-<div class="edit-address-container">
-    <div class="form-card">
-        <div class="card-header">
-            <div class="icon-circle">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        
+        <!-- Header -->
+        <div class="card-header bg-primary text-white d-flex align-items-center">
+            <div class="me-3">
+                <i class="bi bi-pencil-square fs-4"></i>
             </div>
-            <h2>Update Address</h2>
-            <p>Modify the location details for Organization #@OrganizationId</p>
+            <div>
+                <h4 class="mb-0">Update Address</h4>
+                <small>Organization #@OrganizationId</small>
+            </div>
         </div>
 
-        <div class="card-body">
+        <!-- Body -->
+        <div class="card-body position-relative">
+
             @if (IsLoading)
             {
-                <div class="loading-overlay">
-                    <div class="spinner"></div>
-                    <p>Fetching address details...</p>
+                <div class="loading-overlay text-center">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-2">Fetching address details...</p>
                 </div>
             }
             else
             {
                 @if (!string.IsNullOrEmpty(SuccessMessage))
                 {
-                    <div class="alert alert-success">
-                        <span>✔ @SuccessMessage</span>
-                    </div>
+                    <div class="alert alert-success">@SuccessMessage</div>
                 }
 
                 @if (!string.IsNullOrEmpty(ErrorMessage))
                 {
-                    <div class="alert alert-danger">
-                        <span>✖ @ErrorMessage</span>
-                    </div>
+                    <div class="alert alert-danger">@ErrorMessage</div>
                 }
 
-                <EditForm F Model="@updateAddressModel" OnValidSubmit="HandleUpdate">
+                <!-- ✅ FIXED FORM -->
+                <EditForm Model="@updateAddressModel" OnValidSubmit="HandleUpdate">
                     <DataAnnotationsValidator />
 
-                    <div class="input-grid">
-                        <div class="form-field full-width">
-                            <label>Street Number / Name</label>
-                            <InputText @bind-Value="updateAddressModel.StreetNo" class="form-input"
-                                       placeholder="Enter street details..." />
-                            <ValidationMessage For="@(() => updateAddressModel.StreetNo)" class="error-text" />
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label class="form-label">Street</label>
+                            <InputText @bind-Value="updateAddressModel.StreetNo"
+                                       class="form-control"
+                                       placeholder="Enter street..." />
+                            <ValidationMessage For="@(() => updateAddressModel.StreetNo)" class="text-danger" />
                         </div>
 
-                        <div class="form-field">
-                            <label>City</label>
-                            <InputText @bind-Value="updateAddressModel.City" class="form-input" placeholder="City name" />
-                            <ValidationMessage For="@(() => updateAddressModel.City)" class="error-text" />
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <InputText @bind-Value="updateAddressModel.City"
+                                       class="form-control"
+                                       placeholder="City" />
+                            <ValidationMessage For="@(() => updateAddressModel.City)" class="text-danger" />
                         </div>
 
-                        <div class="form-field">
-                            <label>Country</label>
-                            <InputText @bind-Value="updateAddressModel.Country" class="form-input"
-                                       placeholder="Country name" />
-                            <ValidationMessage For="@(() => updateAddressModel.Country)" class="error-text" />
+                        <div class="col-md-6">
+                            <label class="form-label">Country</label>
+                            <InputText @bind-Value="updateAddressModel.Country"
+                                       class="form-control"
+                                       placeholder="Country" />
+                            <ValidationMessage For="@(() => updateAddressModel.Country)" class="text-danger" />
                         </div>
+
                     </div>
 
-                    <div class="form-footer">
-                        <button type="submit" class="btn-submit" disabled="@IsSubmitting">
+                    <div class="mt-4 text-end">
+                        <button class="btn btn-primary px-4" type="submit" disabled="@IsSubmitting">
                             @if (IsSubmitting)
                             {
-                                <span class="btn-spinner"></span>
-                                <span>Updating...</span>
+                                <span class="spinner-border spinner-border-sm me-2">Updating...</span>
+                                
                             }
                             else
                             {
@@ -81,6 +86,7 @@
                     </div>
                 </EditForm>
             }
+
         </div>
     </div>
 </div>
@@ -99,7 +105,7 @@
     {
         try
         {
-            var response = await AddressApi.GetAddress(OrganizationId);
+            var response = await AddressApi.GetAddress();
 
             if (response != null && response.IsSuccess && response.Value != null)
             {

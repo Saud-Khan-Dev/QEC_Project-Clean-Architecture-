@@ -2,28 +2,67 @@
 @inject NavigationManager Nav
 @rendermode InteractiveServer
 
-<h1>@OrganizationId</h1>
+<div class="portal-container">
+  <div class="portal-content animate-in">
+    <header class="portal-header text-center mb-5">
+      <div class="org-badge">Org ID: @OrganizationId</div>
+      <h1 class="portal-title">Welcome to the Portal</h1>
+      <p class="portal-subtitle">Please select your gateway to continue to your dashboard.</p>
+    </header>
 
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="gateway-card student-card">
+          <div class="card-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div class="card-body">
+            <h3>Student Gateway</h3>
+            <p>Access your courses, grades, and academic resources.</p>
+                        
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-primary btn-lg rounded-pill shadow-sm"
+                      @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/student/login"))">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Student Login
+              </button>
+              <button class="btn btn-outline-primary btn-sm rounded-pill"
+                      @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/student/create-account"))">
+                New Student? Create Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="col-md-6 col-lg-5">
+        <div class="gateway-card staff-card">
+          <div class="card-icon">
+            <i class="bi bi-person-badge-fill"></i>
+          </div>
+          <div class="card-body">
+            <h3>Staff & Faculty</h3>
+            <p>Manage classes, curriculum, and administrative tasks.</p>
+                        
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-dark btn-lg rounded-pill shadow-sm"
+                      @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/staff/login"))">
+                <i class="bi bi-shield-lock me-2"></i>Staff Login
+              </button>
+              <div class="staff-hint text-center mt-2">
+                <small class="text-muted">Faculty & Admin access only</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-@* "/organization/{OrganizationId:int}/student/create-account" *@
+    <footer class="portal-footer mt-5 text-center text-muted">
+      <p class="small">&copy; 2026 Academic Management System. All Rights Reserved.</p>
+    </footer>
+  </div>
+</div>
 
-
-<button onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/student/create-account"))"> Create Account As
-Student</button>
-
-  <button onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/staff/login"))"> Login as Staff</button>
-
-  <button onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/student/login"))"> Login as Student</button>
-
-
-
-
-
-
-
-@code
-{
+@code {
   [Parameter] public int OrganizationId { get; set; }
-
 }

@@ -113,8 +113,8 @@
 
         StudentName = student.Value.Name;
 
-        var classResult = await ClassApi.GetAllClassByOrgId(OrganizationId);
-        var enrollmentResult = await StudentApi.StudentEnrolledIn(OrganizationId, StudentId);
+        var classResult = await ClassApi.GetAllClassByOrgId();
+        var enrollmentResult = await StudentApi.StudentEnrolledIn();
 
         if (!classResult.IsSuccess)
         {

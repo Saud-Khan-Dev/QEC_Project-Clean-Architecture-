@@ -26,7 +26,7 @@ public class GetSubmittedFeedbackQueryHandler(IOrganizationRepository organizati
 
     if (!feedbacks.Any())
     {
-      return Result<List<SubmittedFeedbackResponse>>.Error("Feedback Submitted");
+      return Result<List<SubmittedFeedbackResponse>>.Error("No Feedback Submitted");
     }
     return Result<List<SubmittedFeedbackResponse>>.Ok(mapper.Map<List<SubmittedFeedbackResponse>>(feedbacks));
   }

@@ -66,12 +66,12 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<bool>> DeleteAssignedCourse(int organizationId, int assignmentId)
+    public async Task<ApiResult<bool>> DeleteAssignedCourse(int assignmentId)
     {
         try
         {
 
-            var response = await http.DeleteAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{assignmentId}/remove-assigned-course-to-class");
+            var response = await http.DeleteAsync(api.GetBaseUrl + $"/faculty/{assignmentId}/remove-assigned-course-to-class");
 
 
             if (!response.IsSuccessStatusCode)
@@ -93,11 +93,11 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
     }
 
 
-    public async Task<ApiResult<List<AcademicPersonResponseModel>>> GetAllFacultiesByOrgId(int organizationId, int facultyId)
+    public async Task<ApiResult<List<AcademicPersonResponseModel>>> GetAllFacultiesByOrgId()
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/all-faculties");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/all-faculties");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -116,12 +116,12 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<List<AllRequestsForClassResponseModel>>> GetAllRequestForClass(int organizationId, int classId)
+    public async Task<ApiResult<List<AllRequestsForClassResponseModel>>> GetAllRequestForClass(int classId)
     {
         try
         {
 
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/get-all-request/{classId}");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/get-all-request/{classId}");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -140,12 +140,12 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<List<AssignedCourseToClassModel>>> GetAssignedCoursesToClass(int organizationId, int facultyId)
+    public async Task<ApiResult<List<AssignedCourseToClassModel>>> GetAssignedCoursesToClass(int facultyId)
     {
 
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{facultyId}/assigned-courses-to-class");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{facultyId}/assigned-courses-to-class");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -164,11 +164,11 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<List<EnrolledStudentModel>>> GetEnrolledStudentInClass(int organizationId, int classId)
+    public async Task<ApiResult<List<EnrolledStudentModel>>> GetEnrolledStudentInClass(int classId)
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{classId}/enrolled-students");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{classId}/enrolled-students");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -187,11 +187,11 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int organizationId, int facultyId)
+    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int facultyId)
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{organizationId}/{facultyId}");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{facultyId}");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -210,12 +210,12 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<bool>> RejectRequestForClass(int organizationId, int reqId)
+    public async Task<ApiResult<bool>> RejectRequestForClass(int reqId)
     {
         try
         {
 
-            var response = await http.DeleteAsync(api.GetBaseUrl + $"/faculty/{organizationId}/reject-request/{reqId}");
+            var response = await http.DeleteAsync(api.GetBaseUrl + $"/faculty/reject-request/{reqId}");
 
             if (!response.IsSuccessStatusCode)
             {

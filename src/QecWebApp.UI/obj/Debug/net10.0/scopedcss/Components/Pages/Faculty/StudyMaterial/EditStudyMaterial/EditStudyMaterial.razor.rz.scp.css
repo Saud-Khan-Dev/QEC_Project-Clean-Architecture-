@@ -1,0 +1,49 @@
+/* Card */
+.edit-card[b-f83uwwcg6m] {
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.edit-card:hover[b-f83uwwcg6m] {
+    transform: translateY(-3px);
+}
+
+/* Form Controls */
+.form-control[b-f83uwwcg6m] {
+    border-radius: 10px;
+    padding: 10px 12px;
+    transition: 0.2s;
+}
+
+.form-control:focus[b-f83uwwcg6m] {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Buttons */
+.btn[b-f83uwwcg6m] {
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert[b-f83uwwcg6m] {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+/* Loading */
+.spinner-border[b-f83uwwcg6m] {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .edit-card[b-f83uwwcg6m] {
+        padding: 10px;
+    }
+}

@@ -3,6 +3,20 @@
 @inject NavigationManager Nav
 @rendermode InteractiveServer
 
+
+<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift"
+        @onclick="() => NavigateToUploadStudyMaterial()">
+  <i class="bi bi-file-earmark-plus me-1"></i> Upload Study Materials
+</button>
+
+
+<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift"
+        @onclick="() => NavigateToGetAllStudyMaterial()">
+  <i class="bi bi-file-earmark-plus me-1"></i> Get Uploaded Study Materials
+</button>
+<button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift" @onclick="() => NavigateToUploadMarks()">
+  <i class="bi bi-file-earmark-plus me-1"></i> Upload Marks
+</button>
 <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
   <div class="row g-4">
 
@@ -98,12 +112,6 @@
                         <td class="text-center">
                           <span class="badge bg-light text-dark border">#@student.StudentId</span>
                         </td>
-                        <td class="text-end pe-4">
-                          <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm hover-lift"
-                                  @onclick="() => NavigateToUploadMarks()">
-                            <i class="bi bi-file-earmark-plus me-1"></i> Upload Marks
-                          </button>
-                        </td>
                       </tr>
                     }
                   </tbody>
@@ -126,7 +134,7 @@
 
   protected override async Task OnInitializedAsync()
   {
-    var result = await FacultyApi.GetEnrolledStudentInClass(OrganizationId, ClassId);
+    var result = await FacultyApi.GetEnrolledStudentInClass(ClassId);
 
     if (result.IsSuccess)
     {
@@ -140,7 +148,17 @@
 
   private void NavigateToUploadMarks()
   {
-    // Navigate to your marks upload page
     Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/class/{ClassId}/upload-marks");
   }
+  private void NavigateToUploadStudyMaterial()
+  {
+    Nav.NavigateTo($"/org/{ClassId}/study-material/upload");
+  }
+  private void NavigateToGetAllStudyMaterial()
+  {
+    Nav.NavigateTo($"/org/{ClassId}/study-material/all");
+  }
 }
+
+
+NavigateToGetAllStudyMaterial

@@ -159,7 +159,7 @@
         _isLoading = true;
         _errorMessage = null;
 
-        var response = await DocumentApi.GetDocumentTemplate(OrganizationId, DocumentTemplateId);
+        var response = await DocumentApi.GetDocumentTemplate( DocumentTemplateId);
 
         if (response != null && response.IsSuccess && response.Value != null)
         {

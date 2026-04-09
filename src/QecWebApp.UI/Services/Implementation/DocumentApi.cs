@@ -31,11 +31,11 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<List<DocumentTemplateResponseModel>>> GetAllTheDocumentTemplates(int organizationId)
+  public async Task<ApiResult<List<DocumentTemplateResponseModel>>> GetAllTheDocumentTemplates()
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{organizationId}/all-document-templates"
+      var response = await http.GetAsync(api.GetBaseUrl + $"/document/all-document-templates"
       );
 
       if (!response.IsSuccessStatusCode)
@@ -57,11 +57,11 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplate(int organizationId, int documentTemplateId)
+  public async Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplate(int documentTemplateId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{organizationId}/{documentTemplateId}"
+      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{documentTemplateId}"
       );
 
       if (!response.IsSuccessStatusCode)
@@ -87,7 +87,7 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + "/document/1/for-submission"
+      var response = await http.GetAsync(api.GetBaseUrl + "/document/for-submission"
       );
 
       if (!response.IsSuccessStatusCode)
@@ -109,11 +109,11 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<SubmittedDocsForReviewModel>> GetSubmittedDocumentsForReview(int organizationId, int documentTemplateId)
+  public async Task<ApiResult<SubmittedDocsForReviewModel>> GetSubmittedDocumentsForReview(int documentTemplateId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{organizationId}/{documentTemplateId}/submissions"
+      var response = await http.GetAsync(api.GetBaseUrl + $"/document/{documentTemplateId}/submissions"
       );
 
       if (!response.IsSuccessStatusCode)
@@ -135,11 +135,11 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<bool>> SubmitDocument(int organizationId, int userId, SubmitDocumentRequest request)
+  public async Task<ApiResult<bool>> SubmitDocument(SubmitDocumentRequest request)
   {
     try
     {
-      var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/{organizationId}/{userId}/submit", request);
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/submit", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

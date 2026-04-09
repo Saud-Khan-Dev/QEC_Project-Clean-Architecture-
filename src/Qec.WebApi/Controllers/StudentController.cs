@@ -17,7 +17,7 @@ namespace Qec.WebApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetStudentById()
         {
-            // Console.WriteLine($"Current User Email {currentUser.CurrentUserRole} \nId == {currentUser.CurrentUserId}");
+
             var userId = currentUser.CurrentUserId;
             var organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetStudentByIdQuery(organizationId, userId));
@@ -28,7 +28,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("enrolled-in-classes/{organizationId}/{studentId}")]
+        [HttpGet("enrolled-in-classes")]
         public async Task<IActionResult> GetEnrolledClasses()
         {
             var userId = currentUser.CurrentUserId;

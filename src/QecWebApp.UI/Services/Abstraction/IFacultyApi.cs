@@ -10,14 +10,14 @@ namespace QecWebApp.UI.Services.Abstraction;
 
 public interface IFacultyApi
 {
-    Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int organizationId, int facultyId);
-    Task<ApiResult<List<AcademicPersonResponseModel>>> GetAllFacultiesByOrgId(int organizationId, int facultyId);
-    Task<ApiResult<List<AllRequestsForClassResponseModel>>> GetAllRequestForClass(int organizationId, int classId);
+    Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById( int facultyId);
+    Task<ApiResult<List<AcademicPersonResponseModel>>> GetAllFacultiesByOrgId();
+    Task<ApiResult<List<AllRequestsForClassResponseModel>>> GetAllRequestForClass( int classId);
     Task<ApiResult<bool>> AcceptRequestForClass(AcceptClassRequest request);
-    Task<ApiResult<bool>> RejectRequestForClass(int organizationId, int reqId);
+    Task<ApiResult<bool>> RejectRequestForClass( int reqId);
     Task<ApiResult<bool>> AssignCourseToClass(AssignCourseToClassRequest request);
-    Task<ApiResult<List<AssignedCourseToClassModel>>> GetAssignedCoursesToClass(int organizationId, int facultyId);
-    Task<ApiResult<bool>> DeleteAssignedCourse(int organizationId, int assignmentId);
-    Task<ApiResult<List<EnrolledStudentModel>>> GetEnrolledStudentInClass(int organizationId, int classId);
+    Task<ApiResult<List<AssignedCourseToClassModel>>> GetAssignedCoursesToClass(int facultyId);
+    Task<ApiResult<bool>> DeleteAssignedCourse(int assignmentId);
+    Task<ApiResult<List<EnrolledStudentModel>>> GetEnrolledStudentInClass( int classId);
 
 }

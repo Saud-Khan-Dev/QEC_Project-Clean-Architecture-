@@ -1,23 +1,63 @@
 @page "/org/{OrganizationId:int}/details"
+@using System.Text.Json
 @inject IOrganizationApi OrganizationApi
 @inject NavigationManager Nav
 @rendermode InteractiveServer
 
+<div class="details-page-wrapper container py-5">
+   @if (_org == null)
+   {
+      <div class="loading-shimmer">
+         <div class="shimmer-header"></div>
+         <div class="shimmer-body"></div>
+      </div>
+   }
+   else
+   {
+      <div class="profile-header mb-5 animate-in">
+         <div class="header-main p-4 p-lg-5 text-white rounded-5 shadow-lg">
+            <div class="row align-items-center">
+               <div class="col-auto">
+                  <div class="org-logo-container">
+                     <span class="org-initial">@_org.Name[0]</span>
+                  </div>
+               </div>
+               <div class="col">
+                  <div class="badge bg-glass mb-2">Institutional ID: @_org.Code</div>
+                  <h1 class="display-5 fw-bold">@_org.Name</h1>
+                  <p class="lead opacity-75 mb-0">@_org.Description</p>
+               </div>
+            </div>
+         </div>
+      </div>
 
-<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/address/manage"))">Add Address </button>
+      <div class="row justify-content-center animate-up">
+         <div class="col-lg-8">
+            <div class="section-divider mb-4">
+               <span><i class="bi bi-geo-alt-fill me-2"></i>Location & Headquarters</span>
+            </div>
+                
+            @* Your existing GetAddress component *@
+            <div class="address-card-wrapper">
+               <GetAddress OrganizationId="OrganizationId"></GetAddress>
+            </div>
+         </div>
+      </div>
+   }
+</div>
 
-<GetAddress OrganizationId="OrganizationId"></GetAddress>
-
-
-
-
-@code
-{
+@code {
    [Parameter] public int OrganizationId { get; set; }
+   private ResponseOrganizationModel? _org;
+
    protected override async Task OnInitializedAsync()
    {
-      var response = await OrganizationApi.GetOrganizationById(OrganizationId);
-
-   
+      var response = await OrganizationApi.GetOrganizationById();
+      if (response.IsSuccess)
+      {
+         _org = response.Value;
+      }
    }
+
+
 }

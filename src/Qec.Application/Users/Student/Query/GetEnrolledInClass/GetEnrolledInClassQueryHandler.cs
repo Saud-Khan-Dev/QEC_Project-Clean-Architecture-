@@ -11,7 +11,7 @@ public class GetEnrolledInClassQueryHandler(IUserRepository userRepository, IOrg
 {
   public async Task<Result<List<EnrollmentDto>>> Handle(GetEnrolledInClassQuery request, CancellationToken cancellationToken)
   {
-    if (request.OrganizationId <= 0 || request.StudentId <= 0)
+    if (request.OrganizationId <= 0 || request.UserId <= 0)
     {
       return Result<List<EnrollmentDto>>.Error("Provide the valid parameters");
     }
@@ -21,7 +21,7 @@ public class GetEnrolledInClassQueryHandler(IUserRepository userRepository, IOrg
       return Result<List<EnrollmentDto>>.Error("No organization found");
     }
 
-    var user = await userRepository.GetStudentByIdAsync(organization.Id, request.StudentId);
+    var user = await userRepository.GetUserByIdAsync(organization.Id, request.UserId);
     if (user == null || user.Student == null)
     {
       return Result<List<EnrollmentDto>>.Error("No user found");

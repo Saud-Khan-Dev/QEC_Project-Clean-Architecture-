@@ -33,11 +33,11 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
-  public async Task<ApiResult<bool>> DeleteCourseById(int organizatioId, int courseId)
+  public async Task<ApiResult<bool>> DeleteCourseById(int courseId)
   {
     try
     {
-      var response = await http.DeleteAsync(api.GetBaseUrl + $"/course/delete-courses/{organizatioId}/{courseId}");
+      var response = await http.DeleteAsync(api.GetBaseUrl + $"/course/delete-courses/{courseId}");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -57,11 +57,11 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
-  public async Task<ApiResult<List<CourseResponseModel>>> GetAllCourseByCreatedById(int organizatioId, int createdById)
+  public async Task<ApiResult<List<CourseResponseModel>>> GetAllCourseByCreatedById(int createdById)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-all-courses/{organizatioId}/{createdById}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-all-courses/{createdById}");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -81,11 +81,11 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
-  public async Task<ApiResult<CourseResponseModel>> GetCourseByClassId(int organizatioId, int classId)
+  public async Task<ApiResult<CourseResponseModel>> GetCourseByClassId(int classId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-all-class-course/{organizatioId}/{classId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-all-class-course/{classId}");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -105,11 +105,11 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
-  public async Task<ApiResult<CourseResponseModel>> GetCourseById(int organizatioId, int courseId)
+  public async Task<ApiResult<CourseResponseModel>> GetCourseById(int courseId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-course/{organizatioId}/{courseId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/course/get-course/{courseId}");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -129,11 +129,11 @@ public class CourseApi(HttpClient http, IBaseApi api) : ICourseApi
     }
   }
 
-  public async Task<ApiResult<CourseResponseModel>> UpdateCourseById(int organizatioId, int courseId, UpdateCourseRequest request)
+  public async Task<ApiResult<CourseResponseModel>> UpdateCourseById(int courseId, UpdateCourseRequest request)
   {
     try
     {
-      var response = await http.PutAsJsonAsync(api.GetBaseUrl + $"/course/edit-courses/{organizatioId}/{courseId}", request);
+      var response = await http.PutAsJsonAsync(api.GetBaseUrl + $"/course/edit-courses/{courseId}", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

@@ -8,7 +8,7 @@ public interface IOrganizationApi
 {
   Task<ApiResult<ResponseOrganizationModel>> CreateOrganization(CreateOrganizationRequest request);
   Task<ApiResult<List<ResponseOrganizationModel>>> GetAllOrganizations();
-  Task<ApiResult<ResponseOrganizationModel>> GetOrganizationById(int organizationId);
+  Task<ApiResult<ResponseOrganizationModel>> GetOrganizationById();
 
 
 }

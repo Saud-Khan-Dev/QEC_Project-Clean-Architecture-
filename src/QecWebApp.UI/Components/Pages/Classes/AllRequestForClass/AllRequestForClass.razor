@@ -114,7 +114,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await FacultyApi.GetAllRequestForClass(OrganizationId, ClassId);
+        var response = await FacultyApi.GetAllRequestForClass( ClassId);
 
         if (response.IsSuccess)
         {
@@ -159,7 +159,7 @@
         successMessage = null;
         errorMessage = null;
 
-        var response = await FacultyApi.RejectRequestForClass(OrganizationId, requestId);
+        var response = await FacultyApi.RejectRequestForClass( requestId);
 
         if (response.IsSuccess)
         {

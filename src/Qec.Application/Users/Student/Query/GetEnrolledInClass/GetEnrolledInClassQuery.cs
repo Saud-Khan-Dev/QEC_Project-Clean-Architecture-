@@ -4,4 +4,4 @@ using Qec.Application.Users.Student.DTOs;
 
 namespace Qec.Application.Users.Student.Query.GetEnrolledInClass;
 
-public record GetEnrolledInClassQuery(int OrganizationId, int StudentId) : IRequest<Result<List<EnrollmentDto>>>;
+public record GetEnrolledInClassQuery(int OrganizationId, int UserId) : IRequest<Result<List<EnrollmentDto>>>;

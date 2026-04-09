@@ -102,8 +102,8 @@
         assignmentModel.OrganizationId = OrganizationId;
         assignmentModel.FacultyId = FacultyId;
 
-        var coursesResponse = await CourseApi.GetAllCourseByCreatedById(OrganizationId, FacultyId);
-        var classesResponse = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+        var coursesResponse = await CourseApi.GetAllCourseByCreatedById( FacultyId);
+        var classesResponse = await ClassApi.GetAllClassByFacultyId( FacultyId);
 
         if (coursesResponse.IsSuccess && classesResponse.IsSuccess)
         {

@@ -1,37 +1,156 @@
 @page "/org/{OrganizationId:int}/admin/{AdminId:int}/home"
-
+@using System.Text.Json
 @rendermode InteractiveServer
-@inject NavigationManager Nav;
+@inject NavigationManager Nav
+@inject IOrganizationApi OrganizationApi
 
-<div>
-  <StaffInfoCard Role="@Role" StaffId="AdminId" OrganizationId="OrganizationId" />
 
+<div class="admin-dashboard-container container-fluid py-4 px-lg-5">
+  <div class="row g-4">
+    <div class="col-lg-4 col-xl-3">
+      <div class="sticky-sidebar">
+        <div class="info-card-wrapper mb-4">
+          <StaffInfoCard Role="@Role" StaffId="AdminId" OrganizationId="OrganizationId" />
+        </div>
+
+        @if (_org != null)
+        {
+          <div class="org-quick-card p-4 rounded-4 shadow-sm bg-white border animate-in">
+            <div class="d-flex align-items-center mb-3">
+              <div class="org-icon-badge me-3">
+                <i class="bi bi-building-fill"></i>
+              </div>
+              <div>
+                <h6 class="fw-bold mb-0">@_org.Code</h6>
+                <small class="text-muted">Admin ID: @AdminId</small>
+              </div>
+            </div>
+            <p class="small text-secondary mb-0">@_org.Description</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="col-lg-8 col-xl-9">
+      @if (_org != null)
+      {
+        <div class="org-hero-banner rounded-4 p-4 p-lg-5 mb-4 text-white shadow">
+          <div class="hero-content">
+            <span class="badge bg-white text-primary mb-2 px-3 rounded-pill">Official Portal</span>
+            <h1 class="display-5 fw-bold">@_org.Name</h1>
+            <p class="lead opacity-75">Welcome to the central administrative command center.</p>
+          </div>
+        </div>
+      }
+
+      <div class="action-sections">
+                
+        <div class="row mb-4">
+          <div class="col-12">
+            <h5 class="section-title"><i class="bi bi-shield-lock-fill me-2 text-primary"></i>Management</h5>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/admin/create-faculty"))">
+              <div class="icon-wrapper bg-primary-subtle text-primary">
+                <i class="bi bi-person-plus-fill"></i>
+              </div>
+              <div>
+                <h6>Create Faculty</h6>
+                <p>Register new staff members and assign roles.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100" @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/details"))">
+              <div class="icon-wrapper bg-info-subtle text-info">
+                <i class="bi bi-info-circle-fill"></i>
+              </div>
+              <div>
+                <h6>Organization Details</h6>
+                <p>Manage institution profile and settings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <h5 class="section-title"><i class="bi bi-chat-square-quote-fill me-2 text-success"></i>Feedback System</h5>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">
+              <div class="icon-wrapper bg-success-subtle text-success">
+                <i class="bi bi-plus-lg"></i>
+              </div>
+              <div>
+                <h6>Create Feedback</h6>
+                <p>Design new survey forms for students/faculty.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/submitted-feedbacks"))">
+              <div class="icon-wrapper bg-warning-subtle text-warning">
+                <i class="bi bi-eye-fill"></i>
+              </div>
+              <div>
+                <h6>View Submitted Feedbacks</h6>
+                <p>Analyze results and response data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <h5 class="section-title"><i class="bi bi-file-earmark-richtext-fill me-2 text-indigo"></i>Documents</h5>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/document/create-template"))">
+              <div class="icon-wrapper bg-indigo-subtle text-indigo">
+                <i class="bi bi-file-earmark-plus-fill"></i>
+              </div>
+              <div>
+                <h6>Create Document Template</h6>
+                <p>Standardize certificates and letters.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="action-card h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/document-templates"))">
+              <div class="icon-wrapper bg-secondary-subtle text-secondary">
+                <i class="bi bi-files"></i>
+              </div>
+              <div>
+                <h6>All Document Templates</h6>
+                <p>Manage your existing library of templates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 </div>
-<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/admin/create-faculty"))">Create Faculty</button>
-<h1>@AdminId</h1>
-
-
-<button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">Create
-  Feedback</button>
-
-
-  <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/submitted-feedbacks"))">View Submitted
-    Feedbacks</button>
-
-    <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/document/create-template"))">Create
-Document Template</button>
-
-      <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/details"))">Organization Details</button>
-      <button @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/document-templates"))">All Document Templates</button>
-
 
 @code {
-
-  [Parameter]
-  public int OrganizationId { get; set; }
-  [Parameter]
-  public int AdminId { get; set; }
+  [Parameter] public int OrganizationId { get; set; }
+  [Parameter] public int AdminId { get; set; }
   private string Role { get; } = Roles.Admin;
+  private ResponseOrganizationModel _org;
 
+  protected override async Task OnInitializedAsync()
+  {
+    var response = await OrganizationApi.GetOrganizationById();
+    if (response.IsSuccess)
+    {
+      _org = response.Value;
+    }
+  }
 }
-p

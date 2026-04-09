@@ -195,7 +195,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var result = await CourseApi.GetCourseByClassId(OrganizationId, ClassId);
+        var result = await CourseApi.GetCourseByClassId(ClassId);
 
         if (result.IsSuccess)
             course = result.Value;

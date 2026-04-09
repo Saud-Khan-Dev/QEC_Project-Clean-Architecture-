@@ -18,7 +18,7 @@ public class StudyMaterial
     public string Description { get; private set; }
     public int ClassId { get; set; }
     public Class Class { get; set; } = null!;
-    public DateTime UpdatedAt = DateTime.Now;
+
 
 
     public void Update(string topicName, string materialLink, string description)

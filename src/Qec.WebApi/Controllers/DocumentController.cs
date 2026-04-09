@@ -1,6 +1,7 @@
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Document.Command.CreateDocumentTemplate;
 using Qec.Application.Document.Command.SubmitDocument;
 using Qec.Application.Document.Command.SubmitReview;
@@ -17,7 +18,7 @@ namespace Qec.WebApi.Controllers
     // [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    public class DocumentController(IMediator mediator, IMapper mapper) : ControllerBase
+    public class DocumentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
         [HttpPost("create-document-template")]
 
@@ -45,11 +46,11 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{organizationId}/{documentTemplateId}")]
+        [HttpGet("{documentTemplateId}")]
 
-        public async Task<IActionResult> GetDocumentTemplate([FromRoute] int organizationId, [FromRoute] int documentTemplateId)
+        public async Task<IActionResult> GetDocumentTemplate([FromRoute] int documentTemplateId)
         {
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetSingleDocumentTemplateByIdQuery(organizationId, documentTemplateId));
 
             if (!result.IsSuccess)
@@ -60,11 +61,11 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpGet("{organizationId}/for-submission")]
+        [HttpGet("for-submission")]
 
-        public async Task<IActionResult> GetDocumentTemplateForSubmission([FromRoute] int organizationId)
+        public async Task<IActionResult> GetDocumentTemplateForSubmission()
         {
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetDocumentTemplateQuery(organizationId));
 
             if (!result.IsSuccess)
@@ -75,11 +76,11 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpGet("{organizationId}/all-document-templates")]
+        [HttpGet("all-document-templates")]
 
-        public async Task<IActionResult> GetAllDocumentTemplate([FromRoute] int organizationId)
+        public async Task<IActionResult> GetAllDocumentTemplate()
         {
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllDocumentTemplateQuery(organizationId));
 
             if (!result.IsSuccess)
@@ -90,12 +91,13 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpPost("{organizationId}/{userId}/submit")]
+        [HttpPost("submit")]
 
-        public async Task<IActionResult> SubmitDocument([FromRoute] int organizationId, [FromRoute] int userId, [FromBody] SubmitDocumentRequest request)
+        public async Task<IActionResult> SubmitDocument([FromBody] SubmitDocumentRequest request)
         {
+            int userId = currentUser.CurrentUserId;
+            int organizationId = currentUser.OrganizationId;
             var data = mapper.Map<SubmitDocumentDto>(request);
-
             var result = await mediator.Send(new SubmitDocumentCommand(organizationId, userId, data));
 
             if (!result.IsSuccess)
@@ -106,10 +108,11 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpGet("{organizationId}/{documentTemplateId}/submissions")]
+        [HttpGet("{documentTemplateId}/submissions")]
 
-        public async Task<IActionResult> GetSubmittedDocumentsForReview([FromRoute] int organizationId, [FromRoute] int documentTemplateId)
+        public async Task<IActionResult> GetSubmittedDocumentsForReview([FromRoute] int documentTemplateId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetSubmittedDocumentsForReviewQuery(organizationId, documentTemplateId));
 
             if (!result.IsSuccess)

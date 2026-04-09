@@ -88,7 +88,7 @@
         if (IsEditMode)
         {
             // We are EDITING an existing class
-            var response = await ClassApi.GetClass(OrganizationId, ClassId);
+            var response = await ClassApi.GetClass(ClassId);
 
             if (response.IsSuccess && response.Value != null)
             {
@@ -117,7 +117,7 @@
 
 
         var result = IsEditMode
-            ? await ClassApi.UpdateClass(OrganizationId, ClassId, request)
+            ? await ClassApi.UpdateClass(ClassId, request)
             : await ClassApi.CreateClass(request);
 
         if (result.IsSuccess)

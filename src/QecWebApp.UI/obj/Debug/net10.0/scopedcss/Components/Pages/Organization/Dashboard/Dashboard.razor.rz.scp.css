@@ -1,0 +1,101 @@
+.portal-container[b-dkydyw2yqz] {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.portal-content[b-dkydyw2yqz] {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Header Styling */
+.org-badge[b-dkydyw2yqz] {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.portal-title[b-dkydyw2yqz] {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -1px;
+}
+
+.portal-subtitle[b-dkydyw2yqz] {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+/* Gateway Cards */
+.gateway-card[b-dkydyw2yqz] {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+}
+
+.gateway-card:hover[b-dkydyw2yqz] {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+}
+
+.card-icon[b-dkydyw2yqz] {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.5rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.student-card .card-icon[b-dkydyw2yqz] { background: #eff6ff; color: #3b82f6; }
+.staff-card .card-icon[b-dkydyw2yqz] { background: #f8fafc; color: #1e293b; }
+
+.gateway-card h3[b-dkydyw2yqz] {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.gateway-card p[b-dkydyw2yqz] {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Button Refinement */
+.btn-lg[b-dkydyw2yqz] {
+    font-weight: 700;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+}
+
+/* Animations */
+.animate-in[b-dkydyw2yqz] {
+    animation: fadeInUp-b-dkydyw2yqz 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp-b-dkydyw2yqz {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .portal-title[b-dkydyw2yqz] { font-size: 1.8rem; }
+    .gateway-card[b-dkydyw2yqz] { padding: 1.5rem; }
+}

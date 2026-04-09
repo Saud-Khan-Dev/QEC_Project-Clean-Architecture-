@@ -35,8 +35,10 @@ public static class DependencyInjection
     services.AddScoped<IFeedbackApi, FeedbackApi>();
     services.AddScoped<IDocumentApi, DocumentApi>();
     services.AddScoped<IAddressApi, AddressApi>();
+    services.AddScoped<IStudyMaterialApi, StudyMaterialApi>();
+
 
     services.AddModelMappings();
     return services;
   }
-}  
+}

@@ -2,6 +2,7 @@ using Mapster;
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Course.Command.CreateCourse;
 using Qec.Application.Course.Command.DeleteCourse;
 using Qec.Application.Course.Command.UpdateCourse;
@@ -15,7 +16,7 @@ namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CourseController(IMediator mediator, IMapper mapper) : ControllerBase
+    public class CourseController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
         [HttpPost("create-new-course")]
         public async Task<IActionResult> CreateCourse([FromBody] CreateCourseRequest request)
@@ -28,10 +29,11 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("get-course/{organizatioId}/{courseId}")]
-        public async Task<IActionResult> GetCourseById([FromRoute] int organizatioId, [FromRoute] int courseId)
+        [HttpGet("get-course/{courseId}")]
+        public async Task<IActionResult> GetCourseById([FromRoute] int courseId)
         {
-            var result = await mediator.Send(new GetCourseByIdQuery(organizatioId, courseId));
+            int organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetCourseByIdQuery(organizationId, courseId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -40,10 +42,11 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpGet("get-all-courses/{organizatioId}/{createdById}")]
-        public async Task<IActionResult> GetAllCourseByCreatedById([FromRoute] int organizatioId, [FromRoute] int createdById)
+        [HttpGet("get-all-courses/{createdById}")]
+        public async Task<IActionResult> GetAllCourseByCreatedById([FromRoute] int createdById)
         {
-            var result = await mediator.Send(new GetAllCoursesByCreatorIdQuery(organizatioId, createdById));
+            int organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetAllCoursesByCreatorIdQuery(organizationId, createdById));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -51,10 +54,11 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("get-all-class-course/{organizatioId}/{classId}")]
-        public async Task<IActionResult> GetAllCourseByClassById([FromRoute] int organizatioId, [FromRoute] int classId)
+        [HttpGet("get-all-class-course/{classId}")]
+        public async Task<IActionResult> GetAllCourseByClassById([FromRoute] int classId)
         {
-            var result = await mediator.Send(new GetCourseByClassIdQuery(organizatioId, classId));
+            int organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetCourseByClassIdQuery(organizationId, classId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
@@ -63,12 +67,13 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [HttpPut("edit-courses/{organizatioId}/{courseId}")]
-        public async Task<IActionResult> UpdateCourseById([FromRoute] int organizatioId, [FromRoute] int courseId, [FromBody] UpdateCourseRequest request)
+        [HttpPut("edit-courses/{courseId}")]
+        public async Task<IActionResult> UpdateCourseById([FromRoute] int courseId, [FromBody] UpdateCourseRequest request)
         {
+            int organizationId = currentUser.OrganizationId;
             var dto = request.Adapt<UpdateCourseDto>();
             var command = new UpdateCourseCommand(
-                organizatioId,
+                organizationId,
                 courseId,
                 dto
                 );
@@ -80,10 +85,11 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("delete-courses/{organizatioId}/{courseId}")]
-        public async Task<IActionResult> DeleteCourseById([FromRoute] int organizatioId, [FromRoute] int courseId)
+        [HttpDelete("delete-courses/{courseId}")]
+        public async Task<IActionResult> DeleteCourseById([FromRoute] int courseId)
         {
-            var result = await mediator.Send(new DeleteCourseCommand(organizatioId, courseId));
+            int organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new DeleteCourseCommand(organizationId, courseId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

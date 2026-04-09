@@ -1,6 +1,7 @@
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Organization.Command.Create;
 using Qec.Application.Organization.Query.GetAllOrganizations;
 using Qec.Application.Organization.Query.GetOrganizationById;
@@ -10,7 +11,7 @@ namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OrganizationController(IMapper mapper, IMediator mediator) : ControllerBase
+    public class OrganizationController(IMapper mapper, IMediator mediator, ICurrentUser currentUser) : ControllerBase
     {
         [HttpPost("create-new-organization")]
         public async Task<IActionResult> CreateOrganization([FromBody] CreateOrganizationRequest request)
@@ -23,9 +24,10 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-        [HttpGet("get-organization/{organizationId}")]
-        public async Task<IActionResult> GetOrganization([FromRoute] int organizationId)
+        [HttpGet("get-organization")]
+        public async Task<IActionResult> GetOrganization()
         {
+            var organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetOrganizationByIdQuery(organizationId));
             if (!result.IsSuccess)
             {

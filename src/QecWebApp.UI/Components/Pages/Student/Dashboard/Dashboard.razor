@@ -91,7 +91,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await StudentApi.StudentEnrolledIn(OrganizationId, StudentId);
+        var response = await StudentApi.StudentEnrolledIn();
         _enrolledClasses = response.IsSuccess ? response.Value : new List<EnrolledClassModel>();
     }
 

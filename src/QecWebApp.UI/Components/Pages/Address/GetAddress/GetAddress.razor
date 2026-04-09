@@ -1,24 +1,35 @@
+@page "/org/{OrganizationId:int}/address"
 @using System.Text.Json
+@rendermode InteractiveServer
 @inject IAddressApi AddressApi
 @inject NavigationManager Nav
 
-<LoadingOverlay IsLoading="_isLoading" LoadingMessage="Fetching organization address...">
-    <div class="address-container">
-        <div class="glass-card">
+<div class="address-container">
+    @if (_isLoading)
+    {
+        @* Replace with your LoadingOverlay component or a simple spinner *@
+        <div class="loading-state text-center p-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2">Fetching organization address...</p>
+        </div>
+    }
+    else
+    {
+        <div class="glass-card animate-in">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="m-0"><i class="bi bi-geo-alt me-2"></i>Organization Address</h5>
-                <button class="btn-edit" @onclick="NavigateToEdit">
-                    <i class="bi bi-pencil"></i>
+                <h5 class="m-0"><i class="bi bi-geo-alt-fill me-2 text-primary"></i>Organization Address</h5>
+                <button class="btn-edit" @onclick="NavigateToEdit" title="Edit Address">
+                    <i class="bi bi-pencil-square"></i>
                 </button>
             </div>
 
             <div class="card-body">
-                @if (_address != null)
+                @if (_address != null && !string.IsNullOrEmpty(_address.City))
                 {
                     <div class="address-grid">
                         <div class="address-item">
                             <label>Street / Area</label>
-                            <p>@_address.StreetNo</p>
+                            <p>@(_address.StreetNo ?? "N/A")</p>
                         </div>
                         <div class="address-item">
                             <label>City</label>
@@ -30,26 +41,32 @@
                         </div>
                     </div>
                 }
-                else if (!_isLoading)
+                else
                 {
-                    <div class="empty-state">
-                        <p>No address found for this organization.</p>
-                        <button class="btn btn-primary btn-sm" @onclick="NavigateToEdit">Add Address</button>
+                    <div class="empty-state text-center py-4">
+                        <div class="icon-box mb-3">
+                            <i class="bi bi-map text-muted fs-1"></i>
+                        </div>
+                        <p class="text-muted">No address found for this organization.</p>
+                        <button class="btn btn-primary btn-sm rounded-pill px-4" @onclick="NavigateToEdit">
+                            <i class="bi bi-plus-lg me-1"></i> Add Address
+                        </button>
                     </div>
                 }
             </div>
         </div>
-    </div>
-</LoadingOverlay>
+    }
+</div>
 
 @code {
     [Parameter] public int OrganizationId { get; set; }
-    
+
     private AddressResponseModel? _address;
     private bool _isLoading = true;
 
     protected override async Task OnInitializedAsync()
     {
+        // Avoid running logic twice if using InteractiveServer with Prerendering
         await LoadAddressData();
     }
 
@@ -58,26 +75,28 @@
         _isLoading = true;
         try
         {
-            var response = await AddressApi.GetAddress(OrganizationId);
+            var response = await AddressApi.GetAddress();
             
-            if (response.IsSuccess)
+            if (response != null && response.IsSuccess)
             {
                 _address = response.Value;
-
             }
         }
         catch (Exception ex)
         {
+            // Log to console for debugging, but you might want a toast notification here
             Console.WriteLine($"Error fetching address: {ex.Message}");
         }
         finally
         {
             _isLoading = false;
+            StateHasChanged(); // Force UI update after async data fetch
         }
     }
 
     private void NavigateToEdit()
     {
+        // Note: Ensure your route for adding/editing is consistent
         Nav.NavigateTo($"/org/{OrganizationId}/address/edit");
     }
 }

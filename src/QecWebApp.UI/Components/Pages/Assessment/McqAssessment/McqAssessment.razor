@@ -141,7 +141,7 @@
     {
         try
         {
-            var response = await AssessmentApi.GetAssessmentMcqs(OrganizationId, AssessmentId);
+            var response = await AssessmentApi.GetAssessmentMcqs(AssessmentId);
 
             if (response != null && response.Value != null)
             {

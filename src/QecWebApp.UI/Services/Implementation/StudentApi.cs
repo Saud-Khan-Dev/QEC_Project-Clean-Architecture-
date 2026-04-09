@@ -55,11 +55,11 @@ public class StudentApi(HttpClient http, IBaseApi api) : IStudentApi
         }
     }
 
-    public async Task<ApiResult<List<EnrolledClassModel>>> StudentEnrolledIn(int organizationId, int studentId)
+    public async Task<ApiResult<List<EnrolledClassModel>>> StudentEnrolledIn()
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/student/enrolled-in-classes/{organizationId}/{studentId}");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/student/enrolled-in-classes");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();

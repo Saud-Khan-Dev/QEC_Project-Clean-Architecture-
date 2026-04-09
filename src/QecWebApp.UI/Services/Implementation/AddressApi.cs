@@ -32,11 +32,11 @@ public class AddressApi(HttpClient http, IBaseApi api) : IAddressApi
     }
   }
 
-  public async Task<ApiResult<AddressResponseModel>> GetAddress(int organizationId)
+  public async Task<ApiResult<AddressResponseModel>> GetAddress()
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/address/{organizationId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/address");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

@@ -78,7 +78,7 @@
   protected override async Task OnInitializedAsync()
   {
     _isLoading = true;
-    var response = await AssessmentApi.GetAllAssessmentsByClassId(OrganizationId, ClassId);
+    var response = await AssessmentApi.GetAllAssessmentsByClassId(ClassId);
 
     if (response != null && response.IsSuccess)
     {

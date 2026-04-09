@@ -55,11 +55,11 @@ public class OrganizationApi(HttpClient http, IBaseApi api) : IOrganizationApi
     }
   }
 
-  public async Task<ApiResult<ResponseOrganizationModel>> GetOrganizationById(int organizationId)
+  public async Task<ApiResult<ResponseOrganizationModel>> GetOrganizationById()
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/organization/get-organization/{organizationId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/organization/get-organization");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

@@ -9,13 +9,14 @@ using Qec.Application.Assessment.Command.UploadMarks;
 using Qec.Application.Assessment.Query.GetAllAssessmentsByClassId;
 using Qec.Application.Assessment.Query.GetMcqAssessmentsForSubmission;
 using Qec.Application.Assessment.Query.GetStudentMarks;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Contract.Assessment.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AssessmentController(IMediator mediator, IMapper mapper) : ControllerBase
+    public class AssessmentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
         [HttpPost("create-assessment")]
         public async Task<IActionResult> CreateAssessment([FromBody] CreateAssessmentRequest request)
@@ -28,9 +29,10 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-        [HttpGet("{organizationId}/{classId}/all-assessments")]
-        public async Task<IActionResult> GetAllAssessmentsByClassId([FromRoute] int organizationId, [FromRoute] int classId)
+        [HttpGet("{classId}/all-assessments")]
+        public async Task<IActionResult> GetAllAssessmentsByClassId([FromRoute] int classId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllAssessmentsByClassIdQuery(organizationId, classId));
             if (!result.IsSuccess)
             {
@@ -50,9 +52,11 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{organizationId}/class/{classId}/get-marks/{studentId}")]
-        public async Task<IActionResult> GetStudentMarks([FromRoute] int organizationId, [FromRoute] int classId, [FromRoute] int studentId)
+        [HttpGet("class/{classId}/get-marks/{studentId}")]
+        public async Task<IActionResult> GetStudentMarks([FromRoute] int classId, [FromRoute] int studentId)
         {
+            int organizationId = currentUser.OrganizationId;
+
             var result = await mediator.Send(new GetStudentMarksQuery(organizationId, studentId, classId));
             if (!result.IsSuccess)
             {
@@ -71,10 +75,10 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-        [HttpGet("{organizationId}/{assessmentId}/mcqs")]
-        public async Task<IActionResult> GetMcqsAssessment([FromRoute] int organizationId, [FromRoute] int assessmentId)
+        [HttpGet("{assessmentId}/mcqs")]
+        public async Task<IActionResult> GetMcqsAssessment([FromRoute] int assessmentId)
         {
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetMcqAssessmentsForSubmissionQuery(organizationId, assessmentId));
             if (!result.IsSuccess)
             {

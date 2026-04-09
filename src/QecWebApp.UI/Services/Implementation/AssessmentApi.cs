@@ -83,12 +83,11 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssessmentsByClassId(int organizationId, int classId)
+  public async Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssessmentsByClassId(int classId)
   {
     try
     {
-      // GET http://localhost:4999/api/assessment/1/1/all-assessments
-      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/{classId}/all-assessments");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{classId}/all-assessments");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -108,12 +107,12 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<McqAssessmentResponseModel>> GetAssessmentMcqs(int organizationId, int assessmentId)
+  public async Task<ApiResult<McqAssessmentResponseModel>> GetAssessmentMcqs(int assessmentId)
   {
     try
     {
 
-      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/{assessmentId}/mcqs");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{assessmentId}/mcqs");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -133,12 +132,11 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<List<GetStudentMarksModel>>> GetStudentMarks(int organizationId, int studentId, int classId)
+  public async Task<ApiResult<List<GetStudentMarksModel>>> GetStudentMarks( int studentId, int classId)
   {
     try
     {
-      //  http://localhost:4999/api/assessment/1/class/1/get-marks/1
-      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/{organizationId}/class/{classId}/get-marks/{studentId}");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/class/{classId}/get-marks/{studentId}");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

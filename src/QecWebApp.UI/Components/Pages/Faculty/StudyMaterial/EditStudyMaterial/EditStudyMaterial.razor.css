@@ -1,0 +1,49 @@
+/* Card */
+.edit-card {
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.edit-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Form Controls */
+.form-control {
+    border-radius: 10px;
+    padding: 10px 12px;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+/* Loading */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .edit-card {
+        padding: 10px;
+    }
+}

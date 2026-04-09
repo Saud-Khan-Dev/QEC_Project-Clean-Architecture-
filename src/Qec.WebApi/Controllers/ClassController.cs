@@ -9,6 +9,7 @@ using Qec.Application.Class.DTOs;
 using Qec.Application.Class.Query.GetAllClassByFacultyId;
 using Qec.Application.Class.Query.GetAllClassesByOrgId;
 using Qec.Application.Class.Query.GetClassById;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Contract.Class.DTOs;
 
 //This Controller Only for Users whos Role is Faculty
@@ -16,7 +17,7 @@ namespace Qec.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClassController(IMapper mapper, IMediator mediator) : ControllerBase
+    public class ClassController(IMapper mapper, IMediator mediator, ICurrentUser currentUser) : ControllerBase
     {
         [HttpPost("create-new-class")]
         public async Task<IActionResult> CreateClass([FromBody] ClassRequest request)
@@ -30,22 +31,21 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{organizationId}/{facultyId}/all-classes")]
-        public async Task<IActionResult> GetAllClassesbyFacultyId([FromRoute] int facultyId, [FromRoute] int organizationId)
+        [HttpGet("{facultyId}/all-classes")]
+        public async Task<IActionResult> GetAllClassesbyFacultyId([FromRoute] int facultyId)
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllClassByFacultyIdQuery(facultyId, organizationId));
-
-
-
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);
             }
             return Ok(result);
         }
-        [HttpGet("{organizationId}/all-classes")]
-        public async Task<IActionResult> GetAllClassesbyOrgId([FromRoute] int facultyId, [FromRoute] int organizationId)
+        [HttpGet("all-classes")]
+        public async Task<IActionResult> GetAllClassesbyOrgId()
         {
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllClassesByOrgIdQuery(organizationId));
 
             if (!result.IsSuccess)
@@ -54,9 +54,10 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-        [HttpGet("{organizationId}/{classId}/get-class")]
-        public async Task<IActionResult> GetClassById([FromRoute] int organizationId, [FromRoute] int classId)
+        [HttpGet("{classId}/get-class")]
+        public async Task<IActionResult> GetClassById([FromRoute] int classId)
         {
+            int organizationId = currentUser.OrganizationId;
 
             var result = await mediator.Send(new GetClassByIdQuery(classId, organizationId));
             if (!result.IsSuccess)
@@ -66,9 +67,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpPut("{organizationId}/{classId}update-class")]
-        public async Task<IActionResult> UpdateClass([FromRoute] int organizationId, [FromRoute] int classId, [FromBody] ClassRequest request)
+        [HttpPut("{classId}update-class")]
+        public async Task<IActionResult> UpdateClass([FromRoute] int classId, [FromBody] ClassRequest request)
         {
+            int organizationId = currentUser.OrganizationId;
             var req = mapper.Map<ClassDto>(request);
             var result = await mediator.Send(new UpdateClassCommand(organizationId, classId, req));
             if (!result.IsSuccess)
@@ -78,11 +80,10 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{organizationId}/{classId}/delete-class")]
-        public async Task<IActionResult> DeleteClass([FromRoute] int organizationId, [FromRoute] int classId)
+        [HttpDelete("{classId}/delete-class")]
+        public async Task<IActionResult> DeleteClass([FromRoute] int classId)
         {
-            Console.WriteLine(JsonSerializer.Serialize(new { organizationId, classId }));
-
+            int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new DeleteCommand(organizationId, classId));
             if (!result.IsSuccess)
             {

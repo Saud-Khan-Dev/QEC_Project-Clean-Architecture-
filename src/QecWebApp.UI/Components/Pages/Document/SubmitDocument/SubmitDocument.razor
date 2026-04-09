@@ -70,7 +70,7 @@
     private SubmitDocumentModel _submitDocumentModel = new();
     private Dictionary<int, string> _keywordValues = new();
     private DocumentTemplateResponseModel _documentTemplateResponseModel = new();
-    
+
     private string _alertMessage = "";
     private bool _isError = false;
     private bool _isProcessing = false;
@@ -78,13 +78,19 @@
     protected override async Task OnInitializedAsync()
     {
         var response = await DocumentApi.GetDocumentTemplateForSubmission();
-        _documentTemplateResponseModel = response.Value;
 
-        foreach (var kw in _documentTemplateResponseModel.Keywords)
-        {
-            _keywordValues[kw.Id] = string.Empty;
+
+        if(!response.IsSuccess){
+            _isError = true;
+            _alertMessage = response.Message;
+        }else{
+            _documentTemplateResponseModel = response.Value;
+            foreach (var kw in _documentTemplateResponseModel.Keywords)
+            {
+                _keywordValues[kw.Id] = string.Empty;
+            }
+            _submitDocumentModel.DocumentTemplateId = _documentTemplateResponseModel.Id;
         }
-        _submitDocumentModel.DocumentTemplateId = _documentTemplateResponseModel.Id;
     }
 
     protected async Task HandleFileChange(InputFileChangeEventArgs e)
@@ -107,7 +113,7 @@
         {
             _submitDocumentModel.UserKeywords = _keywordValues;
             var request = Mapper.Map<SubmitDocumentRequest>(_submitDocumentModel);
-            var result = await DocumentApi.SubmitDocument(OrganizationId, UserId, request);
+            var result = await DocumentApi.SubmitDocument(request);
 
             if (result.IsSuccess)
             {

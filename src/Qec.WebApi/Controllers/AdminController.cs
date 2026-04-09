@@ -17,10 +17,6 @@ namespace Qec.WebApi.Controllers
         {
             var userId = currentUser.CurrentUserId;
             var organizationId = currentUser.OrganizationId;
-
-
-            Console.WriteLine($"The Admin Id === {userId}\nOrganization Id === {organizationId}");
-
             var query = new GetAdminByIdQuery(organizationId, userId);
             var result = await mediator.Send(query);
             if (!result.IsSuccess)

@@ -166,7 +166,7 @@
     private async Task LoadClasses()
     {
         _isLoading = true;
-        var response = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+        var response = await ClassApi.GetAllClassByFacultyId(FacultyId);
         if (response.IsSuccess)
         {
             _models = response.Value ?? new();
@@ -184,7 +184,7 @@
     {
         _isDeleting = true;
 
-        var response = await ClassApi.DeleteClass(orgId, classId);
+        var response = await ClassApi.DeleteClass(classId);
 
         if (response.IsSuccess)
         {

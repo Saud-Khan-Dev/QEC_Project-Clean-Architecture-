@@ -1,0 +1,126 @@
+@page "/org/{ClassId:int}/study-material/upload"
+@rendermode InteractiveServer
+
+@inject IStudyMaterialApi StudyMaterialApi
+@inject IMapper Mapper
+@inject NavigationManager Nav
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4 upload-card">
+
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Upload Study Material</h2>
+                <p class="text-muted">Class ID: @ClassId</p>
+            </div>
+
+            @if (isSuccessfullyUploaded)
+            {
+                <div class="text-center success-box">
+                    <div class="success-icon mb-3">✓</div>
+                    <h4 class="fw-bold text-success">Uploaded Successfully!</h4>
+                    <p class="text-muted">Your material is now available.</p>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary" @onclick="ResetForm">Upload Another</button>
+                        <button class="btn btn-outline-secondary" @onclick="GoBack">Back to List</button>
+                    </div>
+                </div>
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @errorMessage
+                    </div>
+                }
+
+                <EditForm Model="@model" FormName="upload-study-material" OnValidSubmit="HandleValidSubmit">
+                    <DataAnnotationsValidator />
+
+                    <!-- Topic -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Topic Name</label>
+                        <InputText class="form-control" @bind-Value="model.TopicName"
+                                   placeholder="Introduction to Algebra" />
+                        <ValidationMessage For="@(() => model.TopicName)" class="text-danger small" />
+                    </div>
+
+                    <!-- Link -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Material Link</label>
+                        <InputText class="form-control" @bind-Value="model.MaterialLink"
+                                   placeholder="https://drive.google.com/..." />
+                        <ValidationMessage For="@(() => model.MaterialLink)" class="text-danger small" />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <InputTextArea class="form-control" rows="4" @bind-Value="model.Description"
+                                       placeholder="Brief description..." />
+                        <ValidationMessage For="@(() => model.Description)" class="text-danger small" />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="button" class="btn btn-outline-secondary w-50" @onclick="GoBack">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-primary w-50" disabled="@isSubmitting">
+                            @(isSubmitting ? "Uploading..." : "Upload Material")
+                        </button>
+                    </div>
+                </EditForm>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int ClassId { get; set; }
+
+    [SupplyParameterFromForm(FormName = "upload-study-material")]
+    private CreateStudyMaterialModel model { get; set; } = new();
+
+    private string errorMessage = "";
+    private bool isSubmitting = false;
+    private bool isSuccessfullyUploaded = false;
+
+    protected override void OnInitialized()
+    {
+        model.ClassId = ClassId;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        isSubmitting = true;
+        errorMessage = "";
+
+        var request = Mapper.Map<CreateStudyMaterialRequest>(model);
+        var response = await StudyMaterialApi.UploadStudyMaterial(request);
+
+        if (response.IsSuccess)
+            isSuccessfullyUploaded = true;
+        else
+            errorMessage = response.Message ?? "Something went wrong.";
+
+        isSubmitting = false;
+    }
+
+    private void ResetForm()
+    {
+        model = new CreateStudyMaterialModel { ClassId = ClassId };
+        isSuccessfullyUploaded = false;
+        errorMessage = "";
+    }
+
+    private void GoBack()
+    {
+        Nav.NavigateTo($"/org/{ClassId}/study-material/all");
+    }
+}

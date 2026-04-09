@@ -1,0 +1,93 @@
+@page "/org/{ClassId:int}/study-material/all"
+@inject IStudyMaterialApi StudyMaterialApi
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<div class="study-material-container">
+    <header class="page-header">
+        <h3 class="page-title">Study Materials</h3>
+    </header>
+
+    @if (isLoading)
+    {
+        <div class="status-state loading">
+            <div class="spinner"></div>
+            <p>Loading materials...</p>
+        </div>
+    }
+    else if (!materials.Any())
+    {
+        <div class="status-state empty">
+            <p>No study material found for this class.</p>
+        </div>
+    }
+    else
+    {
+        <div class="material-grid">
+            @foreach (var item in materials)
+            {
+                <div class="material-card">
+                    <div class="card-content">
+                        <h5 class="topic-title">@item.TopicName</h5>
+                        <p class="topic-desc">@item.Description</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="@item.MaterialLink" target="_blank" class="btn-action btn-link">
+                            <span class="icon">🔗</span> Open Link
+                        </a>
+
+                        <div class="card-actions">
+                            <button class="btn-action btn-edit" @onclick="() => EditMaterial(item.Id)">
+                                Edit
+                            </button>
+
+                            <button class="btn-action btn-delete" @onclick="() => DeleteMaterial(item.Id)">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int ClassId { get; set; }
+
+    private List<StudyMaterialModel> materials = new();
+    private bool isLoading = true; // Added a loading state flag
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        var response = await StudyMaterialApi.GetAllStudyMaterial(ClassId);
+
+        if (response.IsSuccess)
+        {
+            materials = response.Value ?? new List<StudyMaterialModel>();
+        }
+        isLoading = false;
+    }
+
+    private void EditMaterial(int id)
+    {
+        Nav.NavigateTo($"/org/{ClassId}/study-material/{id}/upload");
+    }
+
+    private async Task DeleteMaterial(int id)
+    {
+        var res = await StudyMaterialApi.RemoveStudyMaterial(ClassId, id);
+        if (res.IsSuccess)
+        {
+            // BUG FIX: You cannot use RemoveAt(id) because 'id' is the database ID, not the array index.
+            // Find the actual item and remove it.
+            var itemToRemove = materials.FirstOrDefault(m => m.Id == id);
+            if (itemToRemove != null)
+            {
+                materials.Remove(itemToRemove);
+            }
+        }
+    }
+}

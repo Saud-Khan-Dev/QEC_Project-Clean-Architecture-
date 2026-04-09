@@ -98,7 +98,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var results = await FacultyApi.GetAssignedCoursesToClass(OrganizationId, FacultyId);
+        var results = await FacultyApi.GetAssignedCoursesToClass(FacultyId);
 
         if (results.IsSuccess)
         {
@@ -117,7 +117,7 @@
 
 
 
-        var result = await FacultyApi.DeleteAssignedCourse(OrganizationId, assignmentId);
+        var result = await FacultyApi.DeleteAssignedCourse(assignmentId);
 
 
 

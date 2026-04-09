@@ -5,5 +5,4 @@ public record CreateStudyMaterialRequest(
   string TopicName,
   string MaterialLink,
   string Description
-  
     );

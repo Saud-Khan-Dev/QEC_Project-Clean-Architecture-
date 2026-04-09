@@ -253,7 +253,7 @@
     protected override async Task OnInitializedAsync()
     {
 
-        var classResponse = await ClassApi.GetAllClassByFacultyId(OrganizationId, FacultyId);
+        var classResponse = await ClassApi.GetAllClassByFacultyId(FacultyId);
         if (classResponse?.Value != null)
             Classes = classResponse.Value;
 

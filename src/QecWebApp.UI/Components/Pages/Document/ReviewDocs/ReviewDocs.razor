@@ -116,7 +116,7 @@
         _isLoading = true;
         _errorMessage = null; // Clear old errors when reloading
         
-        var response = await DocumentApi.GetSubmittedDocumentsForReview(OrganizationId, DocumentTemplateId);
+        var response = await DocumentApi.GetSubmittedDocumentsForReview( DocumentTemplateId);
         
         if (response != null && response.IsSuccess)
         {

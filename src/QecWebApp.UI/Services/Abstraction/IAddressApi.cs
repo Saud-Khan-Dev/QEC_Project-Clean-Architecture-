@@ -8,6 +8,6 @@ public interface IAddressApi
 {
     Task<ApiResult<bool>> AddAddress(AddressRequest request);
     Task<ApiResult<bool>> UpdateAddress(UpdateAddressRequest request);
-    Task<ApiResult<AddressResponseModel>> GetAddress(int organizationId);
+    Task<ApiResult<AddressResponseModel>> GetAddress();
 
 }

@@ -32,13 +32,13 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
   }
 
 
-  public async Task<ApiResult<bool>> DeleteClass(int organizationId, int classId)
+  public async Task<ApiResult<bool>> DeleteClass(int classId)
   {
     try
     {
 
       // DELETE http://localhost:4999/api/class/2002/3/delete-class
-      var response = await http.DeleteAsync(api.GetBaseUrl + $"/class/{organizationId}/{classId}/delete-class");
+      var response = await http.DeleteAsync(api.GetBaseUrl + $"/class/{classId}/delete-class");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -58,12 +58,12 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
     }
   }
 
-  public async Task<ApiResult<List<ClassResponseModel>>> GetAllClassByFacultyId(int organizationId, int facultyId)
+  public async Task<ApiResult<List<ClassResponseModel>>> GetAllClassByFacultyId(int facultyId)
   {
     try
     {
       // api/class/2002/1002/all-classes
-      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/{facultyId}/all-classes");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{facultyId}/all-classes");
 
       if (!response.IsSuccessStatusCode)
       {
@@ -84,12 +84,12 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
     }
   }
 
-  public async Task<ApiResult<List<ClassResponseModel>>> GetAllClassByOrgId(int organizationId)
+  public async Task<ApiResult<List<ClassResponseModel>>> GetAllClassByOrgId()
   {
     try
     {
 
-      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/all-classes");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/class/all-classes");
 
       
       if (!response.IsSuccessStatusCode)
@@ -111,11 +111,11 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
     }
   }
 
-  public async Task<ApiResult<ClassResponseModel>> GetClass(int organizationId, int classId)
+  public async Task<ApiResult<ClassResponseModel>> GetClass(int classId)
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{organizationId}/{classId}/get-class");
+      var response = await http.GetAsync(api.GetBaseUrl + $"/class/{classId}/get-class");
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -136,11 +136,11 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
 
   }
 
-  public async Task<ApiResult<ClassResponseModel>> UpdateClass(int organizationId, int classId, ClassRequest request)
+  public async Task<ApiResult<ClassResponseModel>> UpdateClass(int classId, ClassRequest request)
   {
     try
     {
-      var response = await http.PutAsJsonAsync(api.GetBaseUrl + $"/class/{organizationId}/{classId}update-class", request);
+      var response = await http.PutAsJsonAsync(api.GetBaseUrl + $"/class/{classId}update-class", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

@@ -111,7 +111,7 @@
 
     private async Task LoadCourses()
     {
-        var response = await CourseApi.GetAllCourseByCreatedById(OrganizationId, CreatedById);
+        var response = await CourseApi.GetAllCourseByCreatedById( CreatedById);
         if (response.IsSuccess) courses = response.Value;
     }
 
@@ -120,7 +120,7 @@
         bool confirmed = await JS.InvokeAsync<bool>("confirm", $"Are you sure you want to delete '{title}'?");
         if (confirmed)
         {
-            var result = await CourseApi.DeleteCourseById(OrganizationId, courseId);
+            var result = await CourseApi.DeleteCourseById(courseId);
             if (result.IsSuccess)
             {
                 await LoadCourses(); // Refresh list

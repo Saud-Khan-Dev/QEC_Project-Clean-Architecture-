@@ -127,7 +127,7 @@
         if (CourseId > 0)
         {
             // EDIT MODE: Fetch existing data
-            var result = await CourseApi.GetCourseById(OrganizationId, CourseId);
+            var result = await CourseApi.GetCourseById(CourseId);
             if (result.IsSuccess && result.Value != null)
             {
                 // Map Response DTO to the Form Model
@@ -158,7 +158,7 @@
         {
             // Logic for UPDATE
             var updateRequest = Mapper.Map<UpdateCourseRequest>(courseModel);
-            var result = await CourseApi.UpdateCourseById(OrganizationId, CourseId, updateRequest);
+            var result = await CourseApi.UpdateCourseById(CourseId, updateRequest);
             CreatedById = result.Value.CreatedBy;
             if (result.IsSuccess) NavigateBack();
         }

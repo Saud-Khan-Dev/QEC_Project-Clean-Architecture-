@@ -149,8 +149,8 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var studentResult = await FacultyApi.GetEnrolledStudentInClass(OrganizationId, ClassId);
-        var assessmentsResult = await AssessmentApi.GetAllAssessmentsByClassId(OrganizationId, ClassId);
+        var studentResult = await FacultyApi.GetEnrolledStudentInClass( ClassId);
+        var assessmentsResult = await AssessmentApi.GetAllAssessmentsByClassId( ClassId);
 
         if (studentResult.IsSuccess) _students = studentResult.Value;
         if (assessmentsResult.IsSuccess) _assessments = assessmentsResult.Value;

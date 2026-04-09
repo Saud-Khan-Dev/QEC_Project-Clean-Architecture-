@@ -1,0 +1,55 @@
+/* Card Styling */
+.upload-card {
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.upload-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Success State */
+.success-box {
+    padding: 20px;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 10px;
+    padding: 10px 12px;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .upload-card {
+        padding: 10px;
+    }
+}

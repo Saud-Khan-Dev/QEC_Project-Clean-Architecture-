@@ -166,6 +166,18 @@ build_metadata.AdditionalFiles.CssScope = b-yrnn70y85m
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0Rhc2hib2FyZC9Ib21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-cy474fjqsc
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/StudyMaterial/EditStudyMaterial/EditStudyMaterial.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1N0dWR5TWF0ZXJpYWwvRWRpdFN0dWR5TWF0ZXJpYWwvRWRpdFN0dWR5TWF0ZXJpYWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-f83uwwcg6m
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/StudyMaterial/GetAllStudyMaterial/GetAllStudyMaterial.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1N0dWR5TWF0ZXJpYWwvR2V0QWxsU3R1ZHlNYXRlcmlhbC9HZXRBbGxTdHVkeU1hdGVyaWFsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-zhojlibn47
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/StudyMaterial/UplaodStudyMaterial/UplaodStudyMaterial.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1N0dWR5TWF0ZXJpYWwvVXBsYW9kU3R1ZHlNYXRlcmlhbC9VcGxhb2RTdHVkeU1hdGVyaWFsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-bcbagjcqt6
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/UploadMarks/UploadMarks.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1VwbG9hZE1hcmtzL1VwbG9hZE1hcmtzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-i804iczj8i
