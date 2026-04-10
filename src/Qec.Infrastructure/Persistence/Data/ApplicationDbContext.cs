@@ -8,7 +8,6 @@ namespace Qec.Infrastructure.Persistence.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-
   public DbSet<User> Users { get; set; } = null!;
   public DbSet<Admin> Admins { get; set; } = null!;
   public DbSet<Faculty> Faculties { get; set; } = null!;
@@ -22,6 +21,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<Assessment> Assessments { get; set; } = null!;
   public DbSet<StudentAssessment> StudentAssessments { get; set; } = null!;
   public DbSet<Feedback> Feedbacks { get; set; } = null!;
+  public DbSet<FeedbackQuestions> FeedbackQuestions { get; set; } = null!;
+  public DbSet<FeedbackQuestionAnswers> SubmittedFeedbackAnswers { get; set; } = null!;
+
   public DbSet<FeedbackSubmission> FeedbackSubmissions { get; set; } = null!;
   public DbSet<McqAssessmentOnline> McqAssessmentOnlines { get; set; } = null!;
   public DbSet<McqQuestion> McqQuestions { get; set; } = null!;
@@ -61,7 +63,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new AddressConfiguration());
     modelBuilder.ApplyConfiguration(new DocumentSubmittedConfiguration());
     modelBuilder.ApplyConfiguration(new StudyMaterialConfiguration());
-
+    modelBuilder.ApplyConfiguration(new FeedbackQuestionsConfiguration());
+    modelBuilder.ApplyConfiguration(new FeedbackAnswersConfiguration());
 
   }
 }

@@ -26,7 +26,8 @@ public class FeedbackRepository(ApplicationDbContext db) : IFeedbackRepository
         .Where(f => f.OrganizationId == organizationId
                     && f.Target == target
                     && f.StartTime <= now
-                    && f.EndTime >= now)
+                    && f.EndTime >= now
+                    ).Include(q=>q.FeedbackQuestions)
         .ToListAsync();
   }
 

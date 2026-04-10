@@ -39,7 +39,7 @@ public class FeedbackApi(HttpClient http, IBaseApi api) : IFeedbackApi
   {
     try
     {
-      var response = await http.GetAsync(api.GetBaseUrl + "/feedback/1/1/faculties/get-feedback-for-submission");
+      var response = await http.GetAsync(api.GetBaseUrl + "/feedback/get-feedback-for-submission");
 
       if (!response.IsSuccessStatusCode)
       {

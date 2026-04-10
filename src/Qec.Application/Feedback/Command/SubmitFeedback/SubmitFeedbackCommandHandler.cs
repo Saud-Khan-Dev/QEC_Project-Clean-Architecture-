@@ -47,7 +47,12 @@ public class SubmitFeedbackCommandHandler(IUserRepository userRepository, IOrgan
       request.Dto.Rating,
       request.Dto.Comment
       );
+
+    var questionAnswers = request.Dto.FeedbackAnswer.Select(a => new FeedbackQuestionAnswers(
+      a.Answer
+    )).ToList();
     await feedbackSubmissionRepository.SubmitFeedback(submitFeedback);
+    submitFeedback.AddAnswers(questionAnswers);
     feedback.FeedbackSubmissions.Add(submitFeedback);
     await feedbackSubmissionRepository.SaveChangesInFeebacksubmissionTable();
     return Result<bool>.Ok(true);

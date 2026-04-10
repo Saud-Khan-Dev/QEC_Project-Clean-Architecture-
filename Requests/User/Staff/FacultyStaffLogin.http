@@ -5,5 +5,5 @@ Content-Type: application/json
   "organizationId": 1,
   "employeeId": "EMP999",
   "email": "asad@gmail.com",
-  "password": "Saud@1234"
+  "password": "Asad@gmail.com1"
 }

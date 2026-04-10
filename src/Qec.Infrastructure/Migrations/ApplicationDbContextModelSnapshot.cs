@@ -22,6 +22,55 @@ namespace Qec.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("FeedbackQuestionAnswers", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Answer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("FeedbackQuestionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FeedbackSubmissionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeedbackQuestionId");
+
+                    b.HasIndex("FeedbackSubmissionId");
+
+                    b.ToTable("SubmittedFeedbackAnswers");
+                });
+
+            modelBuilder.Entity("FeedbackQuestions", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FeedbackId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Question")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeedbackId");
+
+                    b.ToTable("FeedbackQuestions");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Address", b =>
                 {
                     b.Property<int>("Id")
@@ -779,6 +828,34 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("FeedbackQuestionAnswers", b =>
+                {
+                    b.HasOne("FeedbackQuestions", null)
+                        .WithMany()
+                        .HasForeignKey("FeedbackQuestionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Qec.Domain.Entities.cs.FeedbackSubmission", "FeedbackSubmission")
+                        .WithMany("FeedbackQuestionAnswers")
+                        .HasForeignKey("FeedbackSubmissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FeedbackSubmission");
+                });
+
+            modelBuilder.Entity("FeedbackQuestions", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Feedback", "Feedback")
+                        .WithMany("FeedbackQuestions")
+                        .HasForeignKey("FeedbackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feedback");
+                });
+
             modelBuilder.Entity("Qec.Domain.Entities.cs.Address", b =>
                 {
                     b.HasOne("Qec.Domain.Entities.cs.Organization", "Organization")
@@ -1045,7 +1122,14 @@ namespace Qec.Infrastructure.Migrations
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Feedback", b =>
                 {
+                    b.Navigation("FeedbackQuestions");
+
                     b.Navigation("FeedbackSubmissions");
+                });
+
+            modelBuilder.Entity("Qec.Domain.Entities.cs.FeedbackSubmission", b =>
+                {
+                    b.Navigation("FeedbackQuestionAnswers");
                 });
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.McqAssessmentOnline", b =>

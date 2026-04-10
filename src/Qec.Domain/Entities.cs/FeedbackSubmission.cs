@@ -26,4 +26,15 @@ public class FeedbackSubmission
     public int Rating { get; private set; }
     public string Comment { get; private set; }
     public DateTime SubmittedAt { get; private set; }
+
+    public ICollection<FeedbackQuestionAnswers> FeedbackQuestionAnswers { get; set; } = new List<FeedbackQuestionAnswers>();
+
+    public void AddAnswers(IList<FeedbackQuestionAnswers> submittedFeedbackAnswers)
+    {
+        foreach (var a in submittedFeedbackAnswers)
+        {
+            FeedbackQuestionAnswers.Add(a);
+        }
+    }
+
 }

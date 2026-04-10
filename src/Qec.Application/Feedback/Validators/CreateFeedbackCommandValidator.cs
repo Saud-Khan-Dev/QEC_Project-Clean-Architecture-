@@ -24,10 +24,11 @@ public class CreateFeedbackCommandValidator : AbstractValidator<CreateFeedbackTe
         RuleFor(x => x.Dto.CreatedBy)
             .GreaterThan(0).WithMessage("CreatedBy must be a valid user ID.");
 
-        RuleFor(x => x.Dto.StartTime)
-              .Must(start => start > DateTime.UtcNow)
-              .WithMessage("StartTime must be in the future.");
+        RuleFor(x => x.Dto.FeedbackQuestions)
+            .ForEach(x => x.SetValidator(new FeedbackQuestionValidator()));
 
+        RuleFor(x => x.Dto.StartTime)
+              .NotEmpty().WithMessage("StartTime  is required.");
 
         RuleFor(x => x.Dto.EndTime)
             .Must((dto, end) => end > dto.Dto.StartTime)

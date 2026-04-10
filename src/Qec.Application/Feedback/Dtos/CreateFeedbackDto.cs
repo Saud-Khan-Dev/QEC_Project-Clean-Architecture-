@@ -11,5 +11,6 @@ public record CreateFeedbackDto(
         int CreatedBy,
         DateTime StartTime,
         DateTime EndTime,
-        int OrganizationId
+        int OrganizationId,
+        IList<FeedbackQuestionDto> FeedbackQuestions
 );

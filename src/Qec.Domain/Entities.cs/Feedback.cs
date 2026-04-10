@@ -37,6 +37,16 @@ public class Feedback
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
     public int OrganizationId { get; private set; }
-    public ICollection<FeedbackSubmission> FeedbackSubmissions = new List<FeedbackSubmission>();
+    public ICollection<FeedbackSubmission> FeedbackSubmissions { get; set; } = new List<FeedbackSubmission>();
+    public ICollection<FeedbackQuestions> FeedbackQuestions { get; private set; } = new List<FeedbackQuestions>();
+
+
+    public void AddQuestions(IList<FeedbackQuestions> questions)
+    {
+        foreach (var q in questions)
+        {
+            FeedbackQuestions.Add(q);
+        }
+    }
 
 }

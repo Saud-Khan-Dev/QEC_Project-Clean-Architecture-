@@ -5,7 +5,6 @@ using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Feedback.Command.CreateFeedbackTemplate;
 using Qec.Application.Feedback.Command.SubmitFeedback;
 using Qec.Application.Feedback.Query.GetFeedbackTemplateForFaculties;
-using Qec.Application.Feedback.Query.GetFeedbackTemplateForStudents;
 using Qec.Application.Feedback.Query.GetSubmittedFeedback;
 using Qec.Contract.Feedback.DTOs;
 
@@ -42,24 +41,13 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{userId}/students/get-feedback-for-submission")]
-        public async Task<IActionResult> GetFeedbackForStudentSubmission([FromRoute] int userId)
+        [HttpGet("get-feedback-for-submission")]
+        public async Task<IActionResult> GetFeedbackForFacultySubmission()
         {
             int organizationId = currentUser.OrganizationId;
-            var query = new GetFeedbackTemplateForStudentsQuery(organizationId, userId);
-            var result = await mediator.Send(query);
-            if (!result.IsSuccess)
-            {
-                return BadRequest(result.Message);
-            }
-
-            return Ok(result);
-        }
-        [HttpGet("{userId}/faculties/get-feedback-for-submission")]
-        public async Task<IActionResult> GetFeedbackForFacultySubmission([FromRoute] int userId)
-        {
-            int organizationId = currentUser.OrganizationId;
-            var query = new GetFeedbackTemplateForFacultiesQuery(organizationId, userId);
+            int userId = currentUser.CurrentUserId;
+            string role = currentUser.CurrentUserRole;
+            var query = new GetFeedbackTemplateQuery(organizationId, userId, role);
             var result = await mediator.Send(query);
             if (!result.IsSuccess)
             {

@@ -3,11 +3,16 @@ Content-Type: application/json
 
 {
   "title": "Course Instrument",
-  "message": "Are the provided facilities to the course enough.",
+  "message": "Are the provided facilities to the course enough?",
   "target": "Faculty",
   "subject": "Course",
   "createdBy": 1,
   "organizationId": 1,
-  "startTime": "2026-03-16T16:00:00",
-  "endTime": "2026-03-18T16:00:00"
+"startTime": "2026-04-10T16:00:00",
+  "endTime": "2026-04-17T16:00:00",
+  "feedbackQuestions": [
+    { "question": "Are the classrooms well-equipped?" },
+    { "question": "Is the lab equipment sufficient?" },
+    { "question": "Are the online resources accessible?" }
+  ]
 }

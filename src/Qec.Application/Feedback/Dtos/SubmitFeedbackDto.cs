@@ -5,5 +5,9 @@ public record SubmitFeedbackDto(
         int FeedbackId,
         int SubmittedBy,
         int Rating,
-        string Comment
+        string Comment,
+        IList<FeedbackAnswerDto> FeedbackAnswer
     );
+
+
+

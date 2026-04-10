@@ -7,8 +7,12 @@ public record CreateFeedbackRequest(
     string Subject,
     int CreatedBy,
     int OrganizationId,
+    IList<FeedbackQuestionRequest> FeedbackQuestions,
     DateTime StartTime,
     DateTime EndTime
 );
 
+public record FeedbackQuestionRequest(
+string Question
+);
 

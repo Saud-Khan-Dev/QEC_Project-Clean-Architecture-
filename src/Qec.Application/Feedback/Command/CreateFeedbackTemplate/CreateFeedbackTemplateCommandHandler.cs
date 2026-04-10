@@ -23,6 +23,8 @@ public class CreateFeedbackTemplateCommandHandler(IOrganizationRepository organi
       request.Dto.StartTime,
       request.Dto.EndTime
       );
+    var questions = request.Dto.FeedbackQuestions.Select(q => new FeedbackQuestions(q.Question)).ToList();
+    feedback.AddQuestions(questions);
     await feedbackRepository.CreateFeedback(feedback);
     await feedbackRepository.SaveChangesInFeedbackTable();
     return Result<bool>.Ok(true);

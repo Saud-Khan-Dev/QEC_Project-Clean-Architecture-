@@ -5,5 +5,11 @@ public record SubmitFeedbackRequest(
     int FeedbackId,
     int SubmittedBy,
     int Rating,
-    string Comment
+    string Comment,
+    IList<FeedbackAnswerRequest> FeedbackAnswer
+);
+
+public record FeedbackAnswerRequest(
+int Id,
+string Answer
 );

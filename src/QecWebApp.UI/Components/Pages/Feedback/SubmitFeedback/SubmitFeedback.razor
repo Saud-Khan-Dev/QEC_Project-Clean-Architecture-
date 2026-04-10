@@ -1,4 +1,5 @@
 @page "/org/{OrganizationId:int}/{UserId:int}/{FeedbackFor}/feedback/submit"
+@using System.Text.Json
 @inject IFeedbackApi FeedbackApi
 @inject IMapper Mapper
 @rendermode InteractiveServer
@@ -139,6 +140,8 @@
         {
             var response = await FeedbackApi.GetFeedbackTemplateForFaculty(OrganizationId, UserId);
             if (response.IsSuccess) _availableFeedbacks = response.Value ?? new();
+
+            Console.WriteLine(JsonSerializer.Serialize(_availableFeedbacks));
         }
         else if (FeedbackFor.Equals("student", StringComparison.OrdinalIgnoreCase))
         {

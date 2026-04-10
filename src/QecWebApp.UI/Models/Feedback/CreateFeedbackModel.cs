@@ -24,6 +24,9 @@ public class CreateFeedbackModel
     [Range(1, int.MaxValue, ErrorMessage = "OrganizationId must be a valid organization ID.")]
     public int OrganizationId { get; set; }
 
+    [MinLength(1, ErrorMessage = "At least one question is required")]
+    public IList<FeedbackQuestion> FeedbackQuestions { get; set; } = new List<FeedbackQuestion>();
+
     [Required(ErrorMessage = "StartTime is required.")]
     [DataType(DataType.DateTime)]
     public DateTime StartTime { get; set; }
@@ -44,3 +47,9 @@ public class CreateFeedbackModel
         return ValidationResult.Success;
     }
 }
+
+
+public record FeedbackQuestion(
+string Question
+);
+
