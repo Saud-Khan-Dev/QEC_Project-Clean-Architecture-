@@ -4,4 +4,4 @@ using Qec.Application.Feedback.Dtos;
 
 namespace Qec.Application.Feedback.Command.SubmitFeedback;
 
-public record SubmitFeedbackCommand(SubmitFeedbackDto Dto) : IRequest<Result<bool>>;
+public record SubmitFeedbackCommand(int OrganizationId, int UserId, SubmitFeedbackDto Dto) : IRequest<Result<bool>>;

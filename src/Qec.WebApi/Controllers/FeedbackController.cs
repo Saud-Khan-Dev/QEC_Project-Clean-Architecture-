@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Feedback.Command.CreateFeedbackTemplate;
 using Qec.Application.Feedback.Command.SubmitFeedback;
+using Qec.Application.Feedback.Dtos;
 using Qec.Application.Feedback.Query.GetFeedbackTemplateForFaculties;
 using Qec.Application.Feedback.Query.GetSubmittedFeedback;
 using Qec.Contract.Feedback.DTOs;
@@ -31,8 +32,10 @@ namespace Qec.WebApi.Controllers
         [HttpPost("submit-feedback")]
         public async Task<IActionResult> SubmitFeedback([FromBody] SubmitFeedbackRequest request)
         {
-            var command = mapper.Map<SubmitFeedbackCommand>(request);
-            var result = await mediator.Send(command);
+            var userId = currentUser.CurrentUserId;
+            var organizationId = currentUser.OrganizationId;
+            var data = mapper.Map<SubmitFeedbackDto>(request);
+            var result = await mediator.Send(new SubmitFeedbackCommand(organizationId, userId, data));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

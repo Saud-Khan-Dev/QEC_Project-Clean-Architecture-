@@ -1,4 +1,4 @@
-@page "/org/{OrganizationId:int}/{UserId:int}/{FeedbackFor}/feedback/submit"
+@page "/org/feedback/submit"
 @using System.Text.Json
 @inject IFeedbackApi FeedbackApi
 @inject IMapper Mapper
@@ -26,7 +26,7 @@
                     <div class="d-flex align-items-center mb-2">
                         <span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 rounded-pill fw-bold"
                               style="letter-spacing: 1px;">
-                            @FeedbackFor.ToUpper() FEEDBACK
+                            @(string.IsNullOrEmpty(FeedbackFor) ? "GENERAL" : FeedbackFor.ToUpper()) FEEDBACK
                         </span>
                     </div>
                     <h2 class="fw-bold mb-1 text-dark">Submit Your Feedback</h2>
@@ -56,39 +56,62 @@
 
                             <div class="mb-4">
                                 <label class="form-label fw-bold text-dark">Select Feedback Topic</label>
-                                <InputSelect @bind-Value="_model.FeedbackId"
+                                <InputSelect Value="_model.FeedbackId" ValueExpression="@(() => _model.FeedbackId)"
+                                             ValueChanged="@((int id) => OnFeedbackTopicSelected(id))"
                                              class="form-select form-select-lg rounded-3 shadow-sm">
                                     <option value="0" disabled>-- Choose a topic --</option>
                                     @foreach (var template in _availableFeedbacks)
                                     {
-                                        <option value="@template.Id">@template.Title</option>
+                                        <option value="@template.Id">@template.Title - @template.Subject</option>
                                     }
                                 </InputSelect>
                                 <ValidationMessage For="@(() => _model.FeedbackId)" class="text-danger small mt-1" />
                             </div>
 
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-dark d-block">Your Rating</label>
-                                <div class="rating-group d-flex gap-2">
-                                    @for (int i = 1; i <= 5; i++)
+                            @if (_model.FeedbackId != 0 && _model.FeedbackAnswer.Any())
+                            {
+                                <div class="mb-4 p-4 bg-light rounded-4">
+                                    <h5 class="fw-bold text-dark mb-4">Questionnaire</h5>
+                                    @for (int i = 0; i < _model.FeedbackAnswer.Count; i++)
                                     {
-                                        var ratingValue = i;
-                                        <button type="button" class="rating-btn @(_model.Rating == ratingValue ? "active" : "")"
-                                                @onclick="() => SetRating(ratingValue)">
-                                            @ratingValue
-                                        </button>
-                                    }
-                                </div>
-                                <div class="d-flex justify-content-between text-muted small mt-2 px-1">
-                                    <span>Needs Improvement</span>
-                                    <span>Excellent</span>
-                                </div>
-                                <ValidationMessage For="@(() => _model.Rating)" class="text-danger small mt-1" />
-                            </div>
+                                        var currentIndex = i; // Local variable for binding inside a loop
+                                        var questionText = GetQuestionText(_model.FeedbackAnswer[currentIndex].FeedbackQuestionId);
 
-                            <div class="mb-5">
-                                <label class="form-label fw-bold text-dark">Additional Comments <span
-                                    class="text-muted fw-normal">(Optional)</span></label>
+                                        <div class="mb-4">
+                                            <label class="form-label fw-semibold text-dark">@((currentIndex + 1)).
+                                                @questionText</label>
+                                                <InputText @bind-Value="_model.FeedbackAnswer[currentIndex].Answer"
+                                                           class="form-control rounded-3 shadow-sm" placeholder="Type your answer here..." />
+                                                <ValidationMessage For="@(() => _model.FeedbackAnswer[currentIndex].Answer)"
+                                                                   class="text-danger small mt-1" />
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold text-dark d-block">Overall Rating</label>
+                                    <div class="rating-group d-flex gap-2">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            var ratingValue = i;
+                                            <button type="button" class="rating-btn @(_model.Rating == ratingValue ? "active" : "")"
+                                                    @onclick="() => SetRating(ratingValue)">
+                                                @ratingValue
+                                            </button>
+                                        }
+                                    </div>
+                                    <div class="d-flex justify-content-between text-muted small mt-2 px-1">
+                                        <span>Needs Improvement</span>
+                                        <span>Excellent</span>
+                                    </div>
+                                    <ValidationMessage For="@(() => _model.Rating)" class="text-danger small mt-1" />
+                                </div>
+
+                                <div class="mb-5">
+                                    <label class="form-label fw-bold text-dark">
+                                        Additional Comments <span class="text-muted fw-normal">(Optional)</span>
+                                    </label>
                                     <InputTextArea @bind-Value="_model.Comment" class="form-control rounded-3 shadow-sm"
                                                    rows="4" placeholder="Share your thoughts, suggestions, or concerns here..." />
                                     <ValidationMessage For="@(() => _model.Comment)" class="text-danger small mt-1" />
@@ -113,11 +136,13 @@
             </div>
         </div>
     </div>
+
 @code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int UserId { get; set; }
     [Parameter] public string FeedbackFor { get; set; } = string.Empty;
 
+    // Assumes FeedbackResponseModel has an Id, Title, Subject, and a list of FeedbackQuestions
     private List<FeedbackResponseModel> _availableFeedbacks = new();
     private SubmitFeedbackModel _model = new();
 
@@ -129,27 +154,44 @@
     protected override async Task OnInitializedAsync()
     {
         _isLoading = true;
-
-        // Initialize Model with Route Parameters
-        _model.OrganizationId = OrganizationId;
-        _model.SubmittedBy = UserId;
         _model.Rating = 0; // Forces user to click a rating
 
-        // Fetch appropriate templates based on role
-        if (FeedbackFor.Equals("faculty", StringComparison.OrdinalIgnoreCase))
+        // Fetch appropriate templates
+        var response = await FeedbackApi.GetFeedbackTemplateForFaculty();
+        if (response.IsSuccess)
         {
-            var response = await FeedbackApi.GetFeedbackTemplateForFaculty(OrganizationId, UserId);
-            if (response.IsSuccess) _availableFeedbacks = response.Value ?? new();
-
-            Console.WriteLine(JsonSerializer.Serialize(_availableFeedbacks));
-        }
-        else if (FeedbackFor.Equals("student", StringComparison.OrdinalIgnoreCase))
-        {
-            var response = await FeedbackApi.GetFeedbackTemplateForStudents(OrganizationId, UserId);
-            if (response.IsSuccess) _availableFeedbacks = response.Value ?? new();
+            _availableFeedbacks = response.Value ?? new();
         }
 
         _isLoading = false;
+    }
+
+    private void OnFeedbackTopicSelected(int selectedId)
+    {
+        _model.FeedbackId = selectedId;
+        _model.FeedbackAnswer.Clear(); // Reset answers
+
+        var selectedTemplate = _availableFeedbacks.FirstOrDefault(x => x.Id == selectedId);
+        
+        if (selectedTemplate?.FeedbackQuestions != null)
+        {
+            // Populate the required answer models based on the selected template's questions
+            foreach (var question in selectedTemplate.FeedbackQuestions)
+            {
+                _model.FeedbackAnswer.Add(new FeedbackAnswerModel
+                {
+                    FeedbackQuestionId = question.Id,
+                    Answer = string.Empty
+                });
+            }
+        }
+    }
+
+    private string GetQuestionText(int questionId)
+    {
+        var template = _availableFeedbacks.FirstOrDefault(x => x.Id == _model.FeedbackId);
+        var question = template?.FeedbackQuestions?.FirstOrDefault(q => q.Id == questionId);
+        return question?.Question ?? "Unknown Question";
     }
 
     private void SetRating(int rating)
@@ -165,6 +207,7 @@
         try
         {
             var request = Mapper.Map<SubmitFeedbackRequest>(_model);
+
             var response = await FeedbackApi.SubmitFeedback(request);
 
             if (response.IsSuccess)
@@ -172,13 +215,8 @@
                 _isSuccess = true;
                 _statusMessage = "Feedback has been successfully recorded.";
 
-                // Clear the form after a successful submission
-                _model = new SubmitFeedbackModel
-                {
-                    OrganizationId = OrganizationId,
-                    SubmittedBy = UserId,
-                    Rating = 0
-                };
+                // Clear the form
+                _model = new SubmitFeedbackModel { Rating = 0 };
             }
             else
             {
@@ -186,10 +224,11 @@
                 _statusMessage = response.Message;
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             _isSuccess = false;
             _statusMessage = "An unexpected error occurred while processing your request.";
+            Console.WriteLine($"Submission Error: {ex.Message}");
         }
         finally
         {

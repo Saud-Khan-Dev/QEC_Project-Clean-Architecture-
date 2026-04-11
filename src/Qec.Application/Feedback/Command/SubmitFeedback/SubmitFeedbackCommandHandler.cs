@@ -12,19 +12,13 @@ public class SubmitFeedbackCommandHandler(IUserRepository userRepository, IOrgan
 {
   public async Task<Result<bool>> Handle(SubmitFeedbackCommand request, CancellationToken cancellationToken)
   {
-    var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
+    var organization = await organizationRepository.GetOrganizationById(request.OrganizationId);
     if (organization == null)
     {
       return Result<bool>.Error("No Organization found");
     }
-    var faculty = await userRepository.GetFacultyByIdAsync(request.Dto.OrganizationId, request.Dto.SubmittedBy);
-    if (faculty == null || faculty.Faculty == null)
-    {
-      return Result<bool>.Error("No User found");
-    }
-
-    var student = await userRepository.GetStudentByIdAsync(request.Dto.OrganizationId, request.Dto.SubmittedBy);
-    if (student == null || student.Student == null)
+    var user = await userRepository.GetUserByIdAsync(request.OrganizationId, request.UserId);
+    if (user == null)
     {
       return Result<bool>.Error("No User found");
     }
@@ -40,17 +34,21 @@ public class SubmitFeedbackCommandHandler(IUserRepository userRepository, IOrgan
     {
       return Result<bool>.Error("Already Submitted");
     }
+    var questionAnswers = request.Dto.FeedbackAnswer.Select(a => new FeedbackQuestionAnswers(
+   a.Answer
+ )
+    {
+      FeedbackQuestionId = a.FeedbackQuestionId
+    }).ToList();
 
     var submitFeedback = new FeedbackSubmission(
       feedback.Id,
-      request.Dto.SubmittedBy,
+      request.UserId,
       request.Dto.Rating,
       request.Dto.Comment
       );
 
-    var questionAnswers = request.Dto.FeedbackAnswer.Select(a => new FeedbackQuestionAnswers(
-      a.Answer
-    )).ToList();
+
     await feedbackSubmissionRepository.SubmitFeedback(submitFeedback);
     submitFeedback.AddAnswers(questionAnswers);
     feedback.FeedbackSubmissions.Add(submitFeedback);

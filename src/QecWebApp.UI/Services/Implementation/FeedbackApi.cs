@@ -35,7 +35,7 @@ public class FeedbackApi(HttpClient http, IBaseApi api) : IFeedbackApi
     }
   }
 
-  public async Task<ApiResult<List<FeedbackResponseModel>>> GetFeedbackTemplateForFaculty(int organizationId, int userId)
+  public async Task<ApiResult<List<FeedbackResponseModel>>> GetFeedbackTemplateForFaculty()
   {
     try
     {

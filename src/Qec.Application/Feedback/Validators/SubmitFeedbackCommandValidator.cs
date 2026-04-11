@@ -7,7 +7,7 @@ public class SubmitFeedbackCommandValidator : AbstractValidator<SubmitFeedbackCo
 {
     public SubmitFeedbackCommandValidator()
     {
-        RuleFor(x => x.Dto.OrganizationId)
+        RuleFor(x => x.OrganizationId)
             .GreaterThan(0)
             .WithMessage("OrganizationId must be a valid ID.");
 
@@ -15,8 +15,10 @@ public class SubmitFeedbackCommandValidator : AbstractValidator<SubmitFeedbackCo
             .GreaterThan(0)
             .WithMessage("FeedbackId must be a valid ID.");
 
+        RuleFor(x => x.Dto.FeedbackAnswer)
+                    .ForEach(x => x.SetValidator(new FeedbackAnswerValidator()));
 
-        RuleFor(x => x.Dto.SubmittedBy)
+        RuleFor(x => x.UserId)
             .GreaterThan(0)
             .WithMessage("SubmittedBy must be a valid user ID.");
 

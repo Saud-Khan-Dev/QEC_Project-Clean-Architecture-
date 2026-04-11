@@ -1,4 +1,4 @@
 public record FeedbackAnswerDto(
-int Id,
+int FeedbackQuestionId,
 string Answer
 );

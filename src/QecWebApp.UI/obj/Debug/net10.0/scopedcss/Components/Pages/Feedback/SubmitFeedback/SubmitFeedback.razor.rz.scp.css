@@ -1,64 +1,49 @@
-.submit-feedback-container[b-b2jpmu8vmo] {
-    background-color: #f8f9fa;
-    min-height: 100vh;
-}
+/* SubmitFeedback.razor.css */
 
-.card[b-b2jpmu8vmo] {
-    transition: all 0.3s ease;
-}
-
-.card-header h2[b-b2jpmu8vmo] {
-    letter-spacing: -0.5px;
-}
-
-/* Custom Rating Buttons - 1 to 5 */
 .rating-group[b-b2jpmu8vmo] {
     display: flex;
-    justify-content: space-between;
+    gap: 0.5rem;
 }
 
 .rating-btn[b-b2jpmu8vmo] {
-    width: 60px;
-    height: 60px;
+    width: 3rem;
+    height: 3rem;
     border-radius: 50%;
-    border: 2px solid #e2e8f0;
-    background-color: #ffffff;
-    color: #64748b;
-    font-size: 1.25rem;
-    font-weight: 700;
+    border: 2px solid #dee2e6;
+    background-color: #fff;
+    color: #495057;
+    font-weight: bold;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
+    transition: all 0.2s ease-in-out;
 }
 
 .rating-btn:hover[b-b2jpmu8vmo] {
-    border-color: #94a3b8;
-    background-color: #f8fafc;
-    transform: translateY(-2px);
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    transform: scale(1.05);
 }
 
 .rating-btn.active[b-b2jpmu8vmo] {
-    background-color: #4f46e5;
-    border-color: #4f46e5;
-    color: #ffffff;
-    box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+    background-color: #0d6efd; /* Bootstrap Primary */
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
     transform: scale(1.1);
 }
 
-/* Form Polish */
-.form-select[b-b2jpmu8vmo], .form-control[b-b2jpmu8vmo] {
-    border: 1px solid #e2e8f0;
-    transition: all 0.2s;
+.rating-btn:focus[b-b2jpmu8vmo] {
+    outline: none;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
-.form-select:focus[b-b2jpmu8vmo], .form-control:focus[b-b2jpmu8vmo] {
-    border-color: #818cf8;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-}
-
-textarea[b-b2jpmu8vmo] {
-    resize: vertical;
-    min-height: 100px;
+/* Subtle input focus transitions */
+input.form-control:focus[b-b2jpmu8vmo], 
+textarea.form-control:focus[b-b2jpmu8vmo], 
+select.form-select:focus[b-b2jpmu8vmo] {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
