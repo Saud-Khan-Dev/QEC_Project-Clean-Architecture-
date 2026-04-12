@@ -1527,6 +1527,49 @@ html[b-hbldj3sodx] {
     box-shadow: none;
     border-color: #dee2e6;
 }
+/* /Components/Pages/Classes/GetStudyMaterial/GetStudyMaterial.razor.rz.scp.css */
+/* Creates a modern, subtle gradient for the header */
+.class-header[b-9vyex8ji02] {
+    background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Adds a smooth lift and shadow effect when hovering over a card */
+.material-card[b-9vyex8ji02] {
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+    border-radius: 16px;
+}
+
+.material-card:hover[b-9vyex8ji02] {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Styles the icon container to be a perfect circle */
+.icon-circle[b-9vyex8ji02] {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Clamps the description text to exactly 3 lines so all cards remain equal heights */
+.card-text[b-9vyex8ji02] {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Makes the view button a bit softer */
+.btn-outline-primary[b-9vyex8ji02] {
+    border-width: 2px;
+    font-weight: 600;
+}
 /* /Components/Pages/Course/AllCoursesByCreatorId/AllCoursesByCreatorId.razor.rz.scp.css */
 /* Color Palette & Background */
 

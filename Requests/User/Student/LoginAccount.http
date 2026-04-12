@@ -3,6 +3,6 @@ Content-Type: application/json
 
 {
   "organizationId": 1,
-  "email": "asad.khan@example.com",
-  "password": "StrongPassword@123"
+  "email": "said@gmail.com",
+  "password": "Said@gmail.com1"
 }

@@ -1,3 +1,4 @@
-GET  http://localhost:4999/api/class/2002/1002/get-class
+GET  http://localhost:4999/api/class/1/get-class
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiT3JnYW5pemF0aW9uSWQiOiIxIiwiZW1haWwiOiJzYWlkQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlN0dWRlbnQiLCJleHAiOjE3ODExNjY3OTgsImlzcyI6IlByb3BlcnR5LkFwaSIsImF1ZCI6IlByb3BlcnR5LkNsaWVudCJ9.fxtGlN8fqXPwyImq4wBorCTT0ecdTGgMOOPFYDOpvMA
 

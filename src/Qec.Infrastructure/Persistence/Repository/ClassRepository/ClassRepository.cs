@@ -40,7 +40,7 @@ public class ClassRepository(ApplicationDbContext db) : IClassRepository
 
   public async Task<Class?> GetClassById(int organizationId, int classId)
   {
-    var isClassExist = await db.Classes.FirstOrDefaultAsync(c => c.Id == classId && c.OrganizationId == organizationId);
+    var isClassExist = await db.Classes.Include(c=>c.StudyMaterials).FirstOrDefaultAsync(c => c.Id == classId && c.OrganizationId == organizationId);
     if (isClassExist == null)
     {
       return null;

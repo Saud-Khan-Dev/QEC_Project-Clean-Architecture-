@@ -9,6 +9,5 @@ public class ClassConfig : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<ClassModel,ClassRequest>();
-  
   }
 }

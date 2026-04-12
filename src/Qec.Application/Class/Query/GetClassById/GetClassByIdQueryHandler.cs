@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MapsterMapper;
 using MediatR;
 using Qec.Application.Class.DTOs;
@@ -15,6 +16,7 @@ public class GetClassByIdQueryHandler(IClassRepository classRepository, IMapper 
     {
       return Result<ClassResponseDto>.Error("No class found");
     }
+
     return Result<ClassResponseDto>.Ok(mapper.Map<ClassResponseDto>(isClassExist));
   }
 }

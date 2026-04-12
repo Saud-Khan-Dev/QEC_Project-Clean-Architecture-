@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qec.Contract.Class.DTOs;
 using QecWebApp.UI.Models.Class;
 using QecWebApp.UI.Services.Abstraction;
@@ -115,7 +116,10 @@ public class ClassApi(HttpClient http, IBaseApi api) : IClassApi
   {
     try
     {
+      // GET  http://localhost:4999/api/class/1/get-class
       var response = await http.GetAsync(api.GetBaseUrl + $"/class/{classId}/get-class");
+      // var jsonString = await response.Content.ReadAsStringAsync();
+      // Console.WriteLine("API Response Body: " + jsonString);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
