@@ -1,5 +1,5 @@
+/* Core Layout */
 .dashboard-wrapper {
-
     min-height: 100vh;
 }
 
@@ -8,7 +8,45 @@
     top: 1.5rem;
 }
 
-/* Course Card Icon */
+/* --- THE MISSING STYLES START HERE --- */
+.action-card.small-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 16px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.action-card.small-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    border-color: #0d6efd;
+}
+
+.icon-box-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.action-card h6 {
+    margin: 0;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+/* --- THE MISSING STYLES END HERE --- */
+
+/* Course Card Logic */
 .course-icon-bg {
     width: 50px;
     height: 50px;
@@ -21,38 +59,26 @@
     border: 1px solid #f0f0f0;
 }
 
-/* Resource Item Styling */
-.file-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-}
-
-.hover-bg {
-    transition: background-color 0.2s ease;
-}
-
-.hover-bg:hover {
-    background-color: #fafbfc;
-}
-
-.btn-light:hover {
-    background-color: #fff;
-    color: #0d6efd;
-}
-
-/* Alert Styling */
-.alert-soft-danger {
-    background-color: #fff5f5;
-    color: #c92a2a;
-}
-
+/* Section Header Styles */
 .section-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
 }
+
+.section-header h5 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4a5568;
+}
+
+/* Color Variants */
+.bg-warning.bg-opacity-10 { background-color: rgba(255, 193, 7, 0.1) !important; }
+.text-warning { color: #ffc107 !important; }
+.bg-info.bg-opacity-10 { background-color: rgba(13, 202, 240, 0.1) !important; }
+.text-info { color: #0dcaf0 !important; }
+
+.bg-primary-subtle { background-color: #e7f1ff; }
+.text-primary { color: #0d6efd !important; }

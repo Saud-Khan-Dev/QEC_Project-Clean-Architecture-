@@ -1,5 +1,6 @@
 using System.Text.Json;
 using FluentValidation;
+using javax.ws.rs;
 
 namespace Qec.WebApi.Middleware;
 
@@ -13,7 +14,11 @@ public class GloabalException(RequestDelegate next)
     }
     catch (ValidationException e)
     {
-      await HandleException(context, e);
+      await HandleValidation(context, e);
+    }
+    catch (ForbiddenException e)
+    {
+      await HandleForbiddenException(context, e);
     }
     catch (Exception e)
     {
@@ -21,7 +26,7 @@ public class GloabalException(RequestDelegate next)
     }
   }
 
-  private Task HandleException(HttpContext context, ValidationException exception)
+  private Task HandleValidation(HttpContext context, ValidationException exception)
   {
     context.Response.StatusCode = StatusCodes.Status400BadRequest;
     context.Response.ContentType = "application/json";
@@ -43,7 +48,19 @@ public class GloabalException(RequestDelegate next)
     context.Response.ContentType = "application/json";
     var response = new
     {
-      message =e.Message?? "Something went wrong"
+      message = e.Message ?? "Something went wrong"
+    };
+    return context.Response.WriteAsync(
+      JsonSerializer.Serialize(response)
+  );
+  }
+  private Task HandleForbiddenException(HttpContext context, Exception e)
+  {
+    context.Response.StatusCode = StatusCodes.Status403Forbidden;
+    context.Response.ContentType = "application/json";
+    var response = new
+    {
+      message = e.Message ?? "Attempted to perform an unauthorized operation."
     };
     return context.Response.WriteAsync(
       JsonSerializer.Serialize(response)

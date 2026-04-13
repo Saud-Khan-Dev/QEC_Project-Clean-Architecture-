@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Feedback.Command.CreateFeedbackTemplate;

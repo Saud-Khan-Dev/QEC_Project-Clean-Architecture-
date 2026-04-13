@@ -1,19 +1,20 @@
+/* StudentDashboard.razor.css */
+
+/* Layout & Structure */
+.bg-light[b-3ytcq3wt23] { 
+    background-color: #f8f9fa !important; 
+}
+
 .dashboard-wrapper[b-3ytcq3wt23] {
     min-height: 100vh;
 }
 
-/* Sidebar Logic */
 .sticky-sidebar[b-3ytcq3wt23] {
     position: sticky;
     top: 1.5rem;
 }
 
-.stats-box[b-3ytcq3wt23] {
-    background: white;
-    border-left: 4px solid #0d6efd;
-}
-
-/* Section Styling */
+/* Section Headers */
 .section-dot[b-3ytcq3wt23] {
     width: 8px;
     height: 8px;
@@ -28,41 +29,41 @@
     color: #4a5568;
 }
 
-/* Action Card Design */
+/* Quick Action Cards */
 .action-card.small-card[b-3ytcq3wt23] {
     background: white;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.08);
     border-radius: 16px;
-    padding: 15px;
+    padding: 12px 15px;
     display: flex;
     align-items: center;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease-in-out;
 }
 
 .action-card.small-card:hover[b-3ytcq3wt23] {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-    border-color: #0d6efd;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    border-color: #0d6efd; /* Bootstrap Primary Blue */
 }
 
-/* Icon Box Design */
+.action-card h6[b-3ytcq3wt23] {
+    margin: 0 0 2px 0;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
 .icon-box-sm[b-3ytcq3wt23] {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     margin-right: 15px;
-}
-
-.action-card h6[b-3ytcq3wt23] {
-    margin: 0;
-    font-weight: 700;
-    color: #1e293b;
-    font-size: 0.9rem;
+    flex-shrink: 0;
 }
 
 /* Empty State Styling */
@@ -83,4 +84,9 @@
 .hover-lift:hover[b-3ytcq3wt23] {
     transform: translateY(-2px);
     transition: transform 0.2s ease;
+}
+
+.stats-box[b-3ytcq3wt23] {
+    background: white;
+    border-left: 4px solid #0d6efd;
 }

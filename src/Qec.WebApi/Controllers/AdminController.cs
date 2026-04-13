@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Users.Admin.Query.GetAdminById;

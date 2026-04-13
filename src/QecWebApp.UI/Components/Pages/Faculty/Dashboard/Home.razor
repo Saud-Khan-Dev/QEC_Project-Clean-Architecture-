@@ -2,12 +2,6 @@
 @rendermode InteractiveServer
 @inject NavigationManager Nav
 
-
-<button @onclick="@(() => Nav.NavigateTo($"/org/document/template/submit"))">Submit
-    Document</button>
-
-    <button @onclick="@(() => Nav.NavigateTo("/documents/rejected"))">View Rejected Documents</button>
-
 <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
     <div class="row g-4">
         <div class="col-lg-4 col-xl-3">
@@ -32,19 +26,42 @@
                             <h5 class="section-title"><i class="bi bi-lightning-charge-fill me-2 text-warning"></i>Quick
                                 Actions</h5>
                             </div>
-                    
-                            <div class="col-md-6 col-xxl-4 mb-3">
-                                <div class="action-card h-100"
-                                     @onclick="@(() => Nav.NavigateTo($"/org/feedback/submit"))">
-                                    <div class="icon-wrapper bg-danger-subtle text-danger">
-                                        <i class="bi bi-chat-left-dots-fill"></i>
-                                    </div>
-                                    <div class="card-body-content">
-                                        <h6>Submit Feedback</h6>
-                                        <p>Share your thoughts or report issues.</p>
+                                <div class="col-md-6 col-xxl-4 mb-3">
+                                    <div class="action-card h-100"
+                                         @onclick="@(() => Nav.NavigateTo($"/org/document/template/submit"))">
+                                        <div class="icon-wrapper bg-primary-subtle text-primary">
+                                            <i class="bi bi-file-earmark-arrow-up-fill"></i>
+                                        </div>
+                                        <div class="card-body-content">
+                                            <h6>Submit Document</h6>
+                                            <p>Upload your quality enhancement templates and reports.</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+
+                                <div class="col-md-6 col-xxl-4 mb-3">
+                                    <div class="action-card h-100" @onclick="@(() => Nav.NavigateTo($"/documents/rejected"))">
+                                        <div class="icon-wrapper bg-danger-subtle text-danger">
+                                            <i class="bi bi-file-earmark-x-fill"></i>
+                                        </div>
+                                        <div class="card-body-content">
+                                            <h6>Rejected Document</h6>
+                                            <p>Review and resubmit documents that require corrections.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-xxl-4 mb-3">
+                                    <div class="action-card h-100" @onclick="@(() => Nav.NavigateTo($"/org/feedback/submit"))">
+                                        <div class="icon-wrapper bg-success-subtle text-success">
+                                            <i class="bi bi-chat-square-text-fill"></i>
+                                        </div>
+                                        <div class="card-body-content">
+                                            <h6>Submit Feedback</h6>
+                                            <p>Share your thoughts or report issues regarding the course.</p>
+                                        </div>
+                                    </div>
+                                </div>
 
                             <div class="col-md-6 col-xxl-4 mb-3">
                                 <div class="action-card h-100"

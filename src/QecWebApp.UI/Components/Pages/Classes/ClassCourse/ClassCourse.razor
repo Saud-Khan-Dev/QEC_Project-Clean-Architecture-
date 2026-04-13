@@ -5,105 +5,95 @@
 @inject IClassApi ClassApi
 @inject NavigationManager Nav
 
-<button
-    @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/class/{ClassId}/assessment"))">View
-    Assessments</button>
+<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
 
-    <button @onclick="@(() => Nav.NavigateTo($"/class/{ClassId}/study-material"))">Get Study Material</button>
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-sidebar">
 
-
-    <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
-        <div class="row g-4">
-
-            <!-- Sidebar -->
-            <div class="col-lg-4 col-xl-3">
-                <div class="sticky-sidebar">
-
-                    @if (course != null)
-                    {
-                        <div class="course-info-card p-4 rounded-4 shadow-sm bg-white border">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="course-icon-bg shadow-sm">
-                                    <i class="bi bi-book-half text-primary"></i>
-                                </div>
-
-                                <div class="ms-3">
-                                    <span class="text-uppercase text-muted fw-bold"
-                                          style="font-size:0.7rem; letter-spacing:1px;">
-                                        Course Details
-                                    </span>
-                                    <h5 class="fw-bold text-dark mb-0">@course.CourseTitle</h5>
-                                </div>
+                @if (course != null)
+                {
+                    <div class="course-info-card p-4 rounded-4 shadow-sm bg-white border">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="course-icon-bg shadow-sm">
+                                <i class="bi bi-book-half text-primary"></i>
                             </div>
-
-                            <p class="text-muted small mb-4">@course.Description</p>
-
-                            <div class="syllabus-stats bg-light p-3 rounded-3">
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted small">
-                                        <i class="bi bi-clock me-2"></i>Lectures
-                                    </span>
-                                    <span class="fw-bold small">@course.LectureHours hrs</span>
-                                </div>
-
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted small">
-                                        <i class="bi bi-cpu me-2"></i>Lab Work
-                                    </span>
-                                    <span class="fw-bold small">@course.LabHours hrs</span>
-                                </div>
-
-                                <div class="d-flex justify-content-between">
-                                    <span class="text-muted small">
-                                        <i class="bi bi-info-circle me-2"></i>Type
-                                    </span>
-
-                                    <span
-                                        class="badge @(course.IsElective
-                                                                                                                                                                                                       ? "bg-warning-subtle text-warning"
-                                                                                                                                                                                                       : "bg-primary-subtle text-primary") rounded-pill">
-                                        @(course.IsElective ? "Elective" : "Core")
-                                    </span>
-                                </div>
+                            <div class="ms-3">
+                                <span class="text-uppercase text-muted fw-bold d-block"
+                                      style="font-size:0.7rem; letter-spacing:1px;">Course Details</span>
+                                <h5 class="fw-bold text-dark mb-0">@course.CourseTitle</h5>
                             </div>
                         </div>
-                    }
-
-                    <div class="support-box mt-4 p-3 rounded-4 bg-primary text-white shadow-sm">
-                        <h6 class="fw-bold mb-1 small">
-                            <i class="bi bi-question-circle me-2"></i>Need Help?
-                        </h6>
-
-                        <p class="mb-0" style="font-size:0.75rem; opacity:0.9;">
-                            Contact your faculty member if you cannot access resources.
-                        </p>
+                        <p class="text-muted small mb-4">@course.Description</p>
+                        <div class="syllabus-stats bg-light p-3 rounded-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small"><i class="bi bi-clock me-2"></i>Lectures</span>
+                                <span class="fw-bold small">@course.LectureHours hrs</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small"><i class="bi bi-cpu me-2"></i>Lab</span>
+                                <span class="fw-bold small">@course.LabHours hrs</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted small"><i class="bi bi-info-circle me-2"></i>Type</span>
+                                <span
+                                    class="badge @(course.IsElective ? "bg-warning-subtle text-warning" : "bg-primary-subtle text-primary") rounded-pill">
+                                    @(course.IsElective ? "Elective" : "Core")
+                                </span>
+                            </div>
+                        </div>
                     </div>
+                }
 
+                <div class="quick-actions-wrapper mt-4">
+                    <div class="section-header d-flex align-items-center mb-3">
+                        <div class="section-dot bg-info"></div>
+                        <h5 class="mb-0 ms-2">Resources</h5>
+                    </div>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="action-card small-card"
+                             @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/class/{ClassId}/assessment"))">
+                            <div class="icon-box-sm bg-warning bg-opacity-10 text-warning">
+                                <i class="bi bi-journal-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">View Assessments</h6>
+                                <small class="text-muted" style="font-size: 0.7rem;">Quizzes & Exams</small>
+                            </div>
+                        </div>
+                        <div class="action-card small-card"
+                             @onclick="@(() => Nav.NavigateTo($"/class/{ClassId}/study-material"))">
+                            <div class="icon-box-sm bg-info bg-opacity-10 text-info">
+                                <i class="bi bi-book-half"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Study Material</h6>
+                                <small class="text-muted" style="font-size: 0.7rem;">Slides & Notes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="support-box mt-4 p-3 rounded-4 bg-primary text-white shadow-sm">
+                    <h6 class="fw-bold mb-1 small"><i class="bi bi-question-circle me-2"></i>Need Help?</h6>
+                    <p class="mb-0" style="font-size:0.75rem; opacity:0.9;">Contact your faculty member if you cannot
+                        access resources.</p>
+                    </div>
                 </div>
             </div>
 
-
-            <!-- Main Content -->
             <div class="col-lg-8 col-xl-9">
                 <div class="content-area">
-
-                    <!-- ================= Marks Section ================= -->
                     <div class="section-header d-flex align-items-center mb-4">
                         <div class="section-dot bg-success"></div>
-                        <h5 class="mb-0 ms-2 text-uppercase fw-bold" style="font-size:0.8rem; letter-spacing:1px;">
-                            Your Performance
-                        </h5>
+                        <h5 class="mb-0 ms-2">Your Performance</h5>
                     </div>
-
                     <MarksCard OrganizationId="OrganizationId" ClassId="ClassId" StudentId="StudentId" />
-
                 </div>
             </div>
 
         </div>
     </div>
-
-
 @code {
 
     [Parameter] public int OrganizationId { get; set; }

@@ -1357,8 +1357,8 @@ html[b-hbldj3sodx] {
     color: #dee2e6;
 }
 /* /Components/Pages/Classes/ClassCourse/ClassCourse.razor.rz.scp.css */
+/* Core Layout */
 .dashboard-wrapper[b-m6xyexiah3] {
-
     min-height: 100vh;
 }
 
@@ -1367,7 +1367,45 @@ html[b-hbldj3sodx] {
     top: 1.5rem;
 }
 
-/* Course Card Icon */
+/* --- THE MISSING STYLES START HERE --- */
+.action-card.small-card[b-m6xyexiah3] {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 16px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.action-card.small-card:hover[b-m6xyexiah3] {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    border-color: #0d6efd;
+}
+
+.icon-box-sm[b-m6xyexiah3] {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.action-card h6[b-m6xyexiah3] {
+    margin: 0;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+/* --- THE MISSING STYLES END HERE --- */
+
+/* Course Card Logic */
 .course-icon-bg[b-m6xyexiah3] {
     width: 50px;
     height: 50px;
@@ -1380,41 +1418,29 @@ html[b-hbldj3sodx] {
     border: 1px solid #f0f0f0;
 }
 
-/* Resource Item Styling */
-.file-icon[b-m6xyexiah3] {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-}
-
-.hover-bg[b-m6xyexiah3] {
-    transition: background-color 0.2s ease;
-}
-
-.hover-bg:hover[b-m6xyexiah3] {
-    background-color: #fafbfc;
-}
-
-.btn-light:hover[b-m6xyexiah3] {
-    background-color: #fff;
-    color: #0d6efd;
-}
-
-/* Alert Styling */
-.alert-soft-danger[b-m6xyexiah3] {
-    background-color: #fff5f5;
-    color: #c92a2a;
-}
-
+/* Section Header Styles */
 .section-dot[b-m6xyexiah3] {
     width: 8px;
     height: 8px;
     border-radius: 50%;
 }
+
+.section-header h5[b-m6xyexiah3] {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4a5568;
+}
+
+/* Color Variants */
+.bg-warning.bg-opacity-10[b-m6xyexiah3] { background-color: rgba(255, 193, 7, 0.1) !important; }
+.text-warning[b-m6xyexiah3] { color: #ffc107 !important; }
+.bg-info.bg-opacity-10[b-m6xyexiah3] { background-color: rgba(13, 202, 240, 0.1) !important; }
+.text-info[b-m6xyexiah3] { color: #0dcaf0 !important; }
+
+.bg-primary-subtle[b-m6xyexiah3] { background-color: #e7f1ff; }
+.text-primary[b-m6xyexiah3] { color: #0d6efd !important; }
 /* /Components/Pages/Classes/ClassForm/ClassForm.razor.rz.scp.css */
 /* --- Form Layout Animations --- */
 .fade-in-section[b-pto7vummkb] {
@@ -2064,6 +2090,7 @@ html[b-hbldj3sodx] {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
 }
+/* /Components/Pages/Exception/Unauthorize/Unauthorize.razor.rz.scp.css */
 /* /Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor.rz.scp.css */
 /* Custom Icon Boxes */
 .icon-box-sm[b-j5nggz2jjx] {
@@ -3268,22 +3295,23 @@ select.form-select:focus[b-b2jpmu8vmo] {
     font-weight: 700;
 }
 /* /Components/Pages/Student/Dashboard/Dashboard.razor.rz.scp.css */
+/* StudentDashboard.razor.css */
+
+/* Layout & Structure */
+.bg-light[b-3ytcq3wt23] { 
+    background-color: #f8f9fa !important; 
+}
+
 .dashboard-wrapper[b-3ytcq3wt23] {
     min-height: 100vh;
 }
 
-/* Sidebar Logic */
 .sticky-sidebar[b-3ytcq3wt23] {
     position: sticky;
     top: 1.5rem;
 }
 
-.stats-box[b-3ytcq3wt23] {
-    background: white;
-    border-left: 4px solid #0d6efd;
-}
-
-/* Section Styling */
+/* Section Headers */
 .section-dot[b-3ytcq3wt23] {
     width: 8px;
     height: 8px;
@@ -3298,41 +3326,41 @@ select.form-select:focus[b-b2jpmu8vmo] {
     color: #4a5568;
 }
 
-/* Action Card Design */
+/* Quick Action Cards */
 .action-card.small-card[b-3ytcq3wt23] {
     background: white;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.08);
     border-radius: 16px;
-    padding: 15px;
+    padding: 12px 15px;
     display: flex;
     align-items: center;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease-in-out;
 }
 
 .action-card.small-card:hover[b-3ytcq3wt23] {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-    border-color: #0d6efd;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    border-color: #0d6efd; /* Bootstrap Primary Blue */
 }
 
-/* Icon Box Design */
+.action-card h6[b-3ytcq3wt23] {
+    margin: 0 0 2px 0;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
 .icon-box-sm[b-3ytcq3wt23] {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     margin-right: 15px;
-}
-
-.action-card h6[b-3ytcq3wt23] {
-    margin: 0;
-    font-weight: 700;
-    color: #1e293b;
-    font-size: 0.9rem;
+    flex-shrink: 0;
 }
 
 /* Empty State Styling */
@@ -3353,6 +3381,11 @@ select.form-select:focus[b-b2jpmu8vmo] {
 .hover-lift:hover[b-3ytcq3wt23] {
     transform: translateY(-2px);
     transition: transform 0.2s ease;
+}
+
+.stats-box[b-3ytcq3wt23] {
+    background: white;
+    border-left: 4px solid #0d6efd;
 }
 /* /Components/Pages/Student/EnrolledClassCard/EnrolledClassCard.razor.rz.scp.css */
 .enrolled-class-card[b-gku6l9snvz] {
