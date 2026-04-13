@@ -66,7 +66,8 @@ namespace Qec.WebApi.Controllers
         public async Task<IActionResult> GetDocumentTemplateForSubmission()
         {
             int organizationId = currentUser.OrganizationId;
-            var result = await mediator.Send(new GetDocumentTemplateQuery(organizationId));
+            string role = currentUser.CurrentUserRole;
+            var result = await mediator.Send(new GetDocumentTemplateQuery(organizationId, role));
 
             if (!result.IsSuccess)
             {
@@ -114,6 +115,20 @@ namespace Qec.WebApi.Controllers
         {
             int organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetSubmittedDocumentsForReviewQuery(organizationId, documentTemplateId));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [HttpGet("rejected-documents")]
+
+        public async Task<IActionResult> GetRejectedDocuments()
+        {
+            int organizationId = currentUser.OrganizationId;
+            int currentUserId = currentUser.CurrentUserId;
+            var result = await mediator.Send(new GetRejectedDocumentsQuery(organizationId, currentUserId));
 
             if (!result.IsSuccess)
             {

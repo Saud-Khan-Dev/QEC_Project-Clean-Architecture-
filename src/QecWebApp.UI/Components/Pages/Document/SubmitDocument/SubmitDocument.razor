@@ -1,4 +1,5 @@
-@page "/org/{OrganizationId:int}/{UserId:int}/document/template/submit"
+@page "/org/document/template/submit"
+@using System.Text.Json
 @inject IMapper Mapper
 @inject IDocumentApi DocumentApi
 @rendermode InteractiveServer
@@ -11,51 +12,80 @@
             <p class="mt-2">Processing Document...</p>
         </div>
     }
+    else if (!_templates.Any() && !_isError)
+    {
+        <div class="text-center p-5">
+            <p class="text-muted">Loading templates or no templates available...</p>
+        </div>
+    }
     else
     {
-        <div class="form-header">
-            <h2 class="fw-bold text-primary">@_documentTemplateResponseModel.DocumentTitle</h2>
-            <p class="text-muted">@_documentTemplateResponseModel.Description</p>
+        <div class="mb-4 bg-light p-3 rounded shadow-sm">
+            <label class="form-label fw-bold">Select Document Template</label>
+            <select class="form-select form-select-lg" @onchange="OnTemplateSelected">
+                @foreach (var template in _templates)
+                {
+                    <option value="@template.Id" selected="@(_selectedTemplate?.Id == template.Id)">
+                        @template.DocumentTitle
+                    </option>
+                }
+            </select>
         </div>
 
-        <EditForm FormName="Document-Form" Model="@_submitDocumentModel" OnValidSubmit="Submit">
-            <DataAnnotationsValidator />
+        @if (_selectedTemplate != null)
+        {
+            <div class="form-header mb-4">
+                <h2 class="fw-bold text-primary">@_selectedTemplate.DocumentTitle</h2>
+                <p class="text-muted">@_selectedTemplate.Description</p>
+            </div>
 
-            <div class="mb-4">
-                <label class="form-label fw-semibold">Document Attachment</label>
-                <div class="upload-zone">
-                    <InputFile OnChange="HandleFileChange" class="form-control" id="fileInput" />
-                    <small class="text-muted mt-2 d-block">Allowed: .jpg, .png, .pdf (Max 5MB)</small>
+            <EditForm FormName="Document-Form" Model="@_submitDocumentModel" OnValidSubmit="Submit">
+                <DataAnnotationsValidator />
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Document Attachment</label>
+                    <div class="upload-zone">
+                        <InputFile OnChange="HandleFileChange" class="form-control" id="fileInput" />
+                        <small class="text-muted mt-2 d-block">Allowed: .jpg, .png, .pdf (Max 5MB)</small>
+                    </div>
+                    <ValidationMessage For="@(() => _submitDocumentModel.FileName)" class="text-danger mt-1" />
                 </div>
-                <ValidationMessage For="@(() => _submitDocumentModel.FileName)" class="text-danger mt-1" />
-            </div>
 
-            <div class="mb-4">
-                <h5 class="fw-semibold">Required Information</h5>
-                <div class="keyword-grid">
-                    @foreach (var keywordModel in _documentTemplateResponseModel.Keywords)
-                    {
-                        <div class="keyword-card">
-                            <label class="form-label small fw-bold text-uppercase">@keywordModel.Keyword</label>
-                            <input @bind="_keywordValues[keywordModel.Id]" class="form-control"
-                                   placeholder="Type @keywordModel.Keyword..." />
-                        </div>
-                    }
+                <div class="mb-4">
+                    <h5 class="fw-semibold">Required Information</h5>
+                    <div class="keyword-grid row">
+                        @if (_selectedTemplate.Keywords != null && _selectedTemplate.Keywords.Any())
+                        {
+                            @foreach (var keywordModel in _selectedTemplate.Keywords)
+                            {
+                                <div class="keyword-card col-md-6 mb-3">
+                                    <label class="form-label small fw-bold text-uppercase">@keywordModel.Keyword</label>
+                                    <input @bind="_keywordValues[keywordModel.Id]" class="form-control"
+                                           placeholder="Type @keywordModel.Keyword..." required />
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted small">No extra keywords required for this template.</p>
+                        }
+                    </div>
                 </div>
-            </div>
 
-            <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-primary btn-lg py-3 shadow-sm">
-                    <i class="bi bi-cloud-upload"></i> Submit for Review
-                </button>
-            </div>
-        </EditForm>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg py-3 shadow-sm">
+                        <i class="bi bi-cloud-upload"></i> Submit for Review
+                    </button>
+                </div>
+            </EditForm>
+        }
     }
 </div>
 
 @if (!string.IsNullOrEmpty(_alertMessage))
 {
-    <div class="status-toast @(_isError ? "bg-error-custom" : "bg-success-custom") shadow-lg">
+    <div class="status-toast @(_isError ? "bg-error-custom" : "bg-success-custom") shadow-lg mt-3 p-3 rounded text-white"
+         style="position: fixed; bottom: 20px; right: 20px; z-index: 1050;">
         <div class="d-flex align-items-center">
             <span class="me-2">@(_isError ? "❌" : "✅")</span>
             <span>@_alertMessage</span>
@@ -64,12 +94,13 @@
 }
 
 @code {
-    [Parameter] public int OrganizationId { get; set; }
-    [Parameter] public int UserId { get; set; }
 
     private SubmitDocumentModel _submitDocumentModel = new();
     private Dictionary<int, string> _keywordValues = new();
-    private DocumentTemplateResponseModel _documentTemplateResponseModel = new();
+    
+    // Changed to hold a list of templates and the currently selected one
+    private List<DocumentTemplateResponseModel> _templates = new();
+    private DocumentTemplateResponseModel _selectedTemplate;
 
     private string _alertMessage = "";
     private bool _isError = false;
@@ -79,17 +110,49 @@
     {
         var response = await DocumentApi.GetDocumentTemplateForSubmission();
 
-
-        if(!response.IsSuccess){
+        if (!response.IsSuccess)
+        {
             _isError = true;
             _alertMessage = response.Message;
-        }else{
-            _documentTemplateResponseModel = response.Value;
-            foreach (var kw in _documentTemplateResponseModel.Keywords)
+        }
+        else
+        {
+            // Assign the list of templates from the response value
+            _templates = response.Value;
+
+            // Auto-select the first template if the list is not empty
+            if (_templates.Any())
+            {
+                SelectTemplate(_templates.First());
+            }
+        }
+    }
+
+    private void OnTemplateSelected(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int selectedId))
+        {
+            var template = _templates.FirstOrDefault(t => t.Id == selectedId);
+            if (template != null)
+            {
+                SelectTemplate(template);
+            }
+        }
+    }
+
+    private void SelectTemplate(DocumentTemplateResponseModel template)
+    {
+        _selectedTemplate = template;
+        _submitDocumentModel = new SubmitDocumentModel { DocumentTemplateId = template.Id };
+        
+        // Reset and rebuild the dictionary for the newly selected template's keywords
+        _keywordValues.Clear();
+        if (template.Keywords != null)
+        {
+            foreach (var kw in template.Keywords)
             {
                 _keywordValues[kw.Id] = string.Empty;
             }
-            _submitDocumentModel.DocumentTemplateId = _documentTemplateResponseModel.Id;
         }
     }
 
@@ -106,8 +169,16 @@
 
     protected async Task Submit()
     {
+        // Basic validation: ensure a file was uploaded
+        if (_submitDocumentModel.FileBuffer == null || _submitDocumentModel.FileBuffer.Length == 0)
+        {
+            _isError = true;
+            _alertMessage = "Please attach a document before submitting.";
+            return;
+        }
+
         _isProcessing = true;
-        _alertMessage = ""; // Clear previous
+        _alertMessage = "";
         
         try
         {
@@ -119,8 +190,9 @@
             {
                 _isError = false;
                 _alertMessage = "Document submitted successfully!";
-                // Reset form?
-                _submitDocumentModel = new();
+                
+                // Reset form but keep the same template selected
+                SelectTemplate(_selectedTemplate);
             }
             else
             {
@@ -132,6 +204,7 @@
         {
             _isError = true;
             _alertMessage = "An unexpected error occurred.";
+            Console.WriteLine(ex.Message); // Good for debugging
         }
         finally
         {

@@ -4,4 +4,4 @@ using Qec.Application.Document.DTOs;
 
 namespace Qec.Application.Document.Query.GetDocumentTemplate;
 
-public record GetDocumentTemplateQuery(int OrganizationId) : IRequest<Result<DocumentTemplateResponseDto>>;
+public record GetDocumentTemplateQuery(int OrganizationId, string Role) : IRequest<Result<List<DocumentTemplateResponseDto>>>;

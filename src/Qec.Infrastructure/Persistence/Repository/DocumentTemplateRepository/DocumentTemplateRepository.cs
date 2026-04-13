@@ -37,17 +37,17 @@ public class DocumentTemplateRepository(ApplicationDbContext db) : IDocumentTemp
         return await db.DocumentTemplates.Include(d => d.Submissions).FirstOrDefaultAsync(d => d.Id == dTId && d.OrganizationId == organizationId);
     }
 
-    public async Task<DocumentTemplate?> GetDocumentTemplatesForSubmission(int organizationId, Role role)
+    public async Task<List<DocumentTemplate>> GetDocumentTemplatesForSubmission(int organizationId, Role role)
     {
         var now = DateTime.Now;
 
         return await db.DocumentTemplates
                     .Include(d => d.Keywords)
-                    .FirstOrDefaultAsync(d =>
+                    .Where(d =>
                             d.OrganizationId == organizationId
                             && d.StartingDateTime <= now
                             && d.EndingDateTime >= now
-                            && d.Role == role)
+                            && d.Role == role).ToListAsync()
             ;
     }
 

@@ -3,6 +3,11 @@
 @inject NavigationManager Nav
 
 
+<button @onclick="@(() => Nav.NavigateTo($"/org/document/template/submit"))">Submit
+    Document</button>
+
+    <button @onclick="@(() => Nav.NavigateTo("/documents/rejected"))">View Rejected Documents</button>
+
 <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
     <div class="row g-4">
         <div class="col-lg-4 col-xl-3">

@@ -10,6 +10,6 @@ public interface IDocumentTemplateRepository
     Task<DocumentTemplate?> GetDocumentTemplateWithKeywords(int organizationId, int dtId);
 
     Task<List<DocumentTemplate>> GetAllDocumentTemplates(int organizationId);
-    Task<DocumentTemplate?> GetDocumentTemplatesForSubmission(int organizationId, Role role);
+    Task<List<DocumentTemplate>> GetDocumentTemplatesForSubmission(int organizationId, Role role);
     Task SaveChangesInDocumentTable();
 }

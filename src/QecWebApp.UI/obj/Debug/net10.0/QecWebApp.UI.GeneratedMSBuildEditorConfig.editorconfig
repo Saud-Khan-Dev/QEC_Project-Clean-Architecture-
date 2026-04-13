@@ -150,6 +150,10 @@ build_metadata.AdditionalFiles.CssScope = b-oyjy1qohvf
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy9HZXRBbGxEb2N1bWVudFRlbXBsYXRlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-1iqcv02rg3
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/RejectedDocuments/RejectedDocuments.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9SZWplY3RlZERvY3VtZW50cy9SZWplY3RlZERvY3VtZW50cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-a2ra59d6k1
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Document/ReviewDocs/ReviewDocs.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9SZXZpZXdEb2NzL1Jldmlld0RvY3MucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-57pg9sapcb

@@ -83,7 +83,7 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<DocumentTemplateResponseModel>> GetDocumentTemplateForSubmission()
+  public async Task<ApiResult<List<DocumentTemplateResponseModel>>> GetDocumentTemplateForSubmission()
   {
     try
     {
@@ -93,18 +93,44 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<DocumentTemplateResponseModel>.Error(message);
+        return ApiResult<List<DocumentTemplateResponseModel>>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<DocumentTemplateResponseModel>>() ?? ApiResult<DocumentTemplateResponseModel>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<DocumentTemplateResponseModel>>>() ?? ApiResult<List<DocumentTemplateResponseModel>>.Error("Empty Response from server");
       return data;
     }
     catch (HttpRequestException)
     {
-      return ApiResult<DocumentTemplateResponseModel>.Error("Could not connect to the server. Please check your internet.");
+      return ApiResult<List<DocumentTemplateResponseModel>>.Error("Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<DocumentTemplateResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<List<DocumentTemplateResponseModel>>.Error("An unexpected error occurred");
+
+    }
+  }
+
+  public async Task<ApiResult<List<RejectedDocumentResponseModel>>> GetRejectedDocuments()
+  {
+    try
+    {
+      var response = await http.GetAsync(api.GetBaseUrl + $"/document/rejected-documents"
+      );
+
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<RejectedDocumentResponseModel>>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<RejectedDocumentResponseModel>>>() ?? ApiResult<List<RejectedDocumentResponseModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<RejectedDocumentResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<RejectedDocumentResponseModel>>.Error("An unexpected error occurred");
 
     }
   }

@@ -10,6 +10,6 @@ public class DocumentConfig : IRegister
   {
     config.NewConfig<DocumentTemplate, DocumentTemplateResponseDto>();
     config.NewConfig<DocumentTemplate, SubmittedDocsForReviewDto>();
-
+    config.NewConfig<DocumentSubmitted, RejectedDocumentResponseDto>();
   }
 }
