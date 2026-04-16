@@ -4,5 +4,7 @@ public record UserResponse(int Id,
     int OrganizationId,
     string Name,
     string Email,
-    string Role
+    string Role,
+    Gender Gender,
+    string PhoneNumber
 );

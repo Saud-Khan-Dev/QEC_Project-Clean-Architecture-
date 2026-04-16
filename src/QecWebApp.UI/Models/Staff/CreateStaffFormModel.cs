@@ -28,4 +28,11 @@ public class CreateStaffFormModel
   public string Qualification { get; set; } = string.Empty;
 
   public int OrganizationId { get; set; }
+  [Required(ErrorMessage = "Gender is required.")]
+  [EnumDataType(typeof(Gender), ErrorMessage = "Invalid Gender value.")]
+  public Gender Gender { get; set; }
+
+  [Required(ErrorMessage = "Phone number is required.")]
+  [RegularExpression(@"^\+92\s?\d{10}$", ErrorMessage = "Phone number must be in format +92 3XXXXXXXXX")]
+  public string PhoneNumber { get; set; } = string.Empty;
 }

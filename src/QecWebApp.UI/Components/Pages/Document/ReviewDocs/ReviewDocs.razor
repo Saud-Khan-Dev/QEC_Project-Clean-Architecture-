@@ -1,4 +1,5 @@
 @page "/org/{OrganizationId:int}/{DocumentTemplateId:int}/submitted-docs"
+@using System.Text.Json
 @inject IMapper Mapper
 @inject IDocumentApi DocumentApi
 @inject IConfiguration Configuration
@@ -66,6 +67,10 @@
                                 <button @onclick="() => OpenImage(sub.FilePath)" class="btn btn-outline-primary btn-sm">
                                     <i class="bi bi-eye-fill"></i> View Image
                                 </button>
+                                <button @onclick="() => DownloadDocument(sub.FilePath)" class="btn btn-outline-secondary btn-sm"
+                                        title="Download Document">
+                                    <i class="bi bi-download me-1"></i> Download
+                                </button>
                             </div>
 
                             <div class="form-group mb-4 flex-grow-1">
@@ -98,11 +103,11 @@
 
     private bool _isLoading = true;
     private SubmittedDocsForReviewModel? _data;
-    
+
     // UI State
     private string? _successMessage;
     private string? _errorMessage;
-    
+
     // Dictionary to hold individual comments for each submission safely
     private Dictionary<int, string> _comments = new();
 
@@ -115,13 +120,14 @@
     {
         _isLoading = true;
         _errorMessage = null; // Clear old errors when reloading
-        
+
         var response = await DocumentApi.GetSubmittedDocumentsForReview( DocumentTemplateId);
-        
+
+
         if (response != null && response.IsSuccess)
         {
             _data = response.Value;
-            
+
             // Initialize dictionary so Blazor binding doesn't throw a KeyNotFoundException
             if (_data?.Submissions != null)
             {
@@ -138,7 +144,7 @@
         {
             _errorMessage = "Failed to load submissions. Please try again.";
         }
-        
+
         _isLoading = false;
     }
 
@@ -195,6 +201,42 @@
         {
             _errorMessage = response?.Message ?? "An error occurred while submitting the review.";
             _isLoading = false; // Turn off loader so user can read the error and try again
+        }
+    }
+
+    private async Task DownloadDocument(string fileName)
+    {
+        try
+        {
+            _isLoading = true; // Show your spinner
+            StateHasChanged();
+
+            string apiBaseUrl = Configuration["ApiSettings:ImageUrl"]!;
+            var fileUrl = $"{apiBaseUrl}/{fileName}";
+
+            // Use HttpClient to download the file directly on the server
+            using var client = new HttpClient();
+            var fileBytes = await client.GetByteArrayAsync(fileUrl);
+        
+            // Convert to Base64 string
+            var base64Data = Convert.ToBase64String(fileBytes);
+        
+            // Get the original file name
+            var downloadName = System.IO.Path.GetFileName(fileName);
+        
+            // Trigger the NEW JS function
+            await JS.InvokeVoidAsync("downloadBase64File", base64Data, downloadName);
+        
+            _successMessage = "Download started!";
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Download failed: {ex.Message}";
+        }
+        finally
+        {
+            _isLoading = false;
+            StateHasChanged();
         }
     }
 }

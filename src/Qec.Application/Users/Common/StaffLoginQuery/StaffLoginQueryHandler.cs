@@ -45,6 +45,9 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
           user.Name,
           user.Email,
           Role.Admin.ToString(),
+ user.PhoneNumber!,
+          user.Gender.ToString()!,
+
           token
           ));
     }
@@ -63,6 +66,9 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
           user.Name,
           user.Email,
           Role.Faculty.ToString(),
+ user.PhoneNumber!,
+          user.Gender.ToString()!,
+
       token
 
       ));

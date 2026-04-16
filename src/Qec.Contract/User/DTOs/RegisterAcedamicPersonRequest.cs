@@ -8,5 +8,7 @@ public record RegisterAcedamicPersonRequest
   string Name,
   string Email,
   string Password,
-  string Qualification
+  string Qualification,
+  Gender Gender,
+  string PhoneNumber
 );

@@ -39,6 +39,9 @@ public class LoginQueryHandler(IOrganizationRepository organizationRepository, I
       user.Name,
       user.Email,
       Role.Student.ToString(),
+ user.PhoneNumber!,
+          user.Gender.ToString()!,
+
       token
       );
     return Result<UserResponseDto>.Ok(result);

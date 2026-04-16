@@ -7,5 +7,7 @@ public record UserResponseDto(
   string Name,
   string Email,
   string Role,
+  string PhoneNumber,
+  string Gender,
   string Token
 );

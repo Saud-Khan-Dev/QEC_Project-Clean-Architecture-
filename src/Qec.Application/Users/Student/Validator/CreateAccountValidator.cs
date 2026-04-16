@@ -25,5 +25,14 @@ public class CreateAccountValidator : AbstractValidator<CreateAccountCommand>
         RuleFor(x => x.Dto.Email)
             .NotEmpty()
             .EmailAddress().WithMessage("A valid email address is required.").OverridePropertyName("Email");
+        RuleFor(x => x.Dto.PhoneNumber)
+            .NotEmpty()
+            .WithMessage("Phone Number is required")
+            .Matches(@"^\+92\s?\d{10}$")
+            .WithMessage("Phone number must start with +92 and contain 10 digits (e.g., +92 3705024789)");
+        RuleFor(x => x.Dto.Gender)
+        .IsInEnum()
+        .WithMessage("Provide Valid data");
+
     }
 }

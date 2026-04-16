@@ -65,6 +65,20 @@
               </div>
 
               <div class="col-md-6">
+                <label class="form-label fw-bold">Phone Number</label>
+
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-phone"></i>
+                  </span>
+
+                  <InputText type="tel" @bind-Value="Request.PhoneNumber" class="form-control"
+                             placeholder="+92 3XXXXXXXXX" />
+                </div>
+
+                <ValidationMessage For="@(() => Request.PhoneNumber)" class="text-danger small" />
+              </div>
+              <div class="col-md-6">
                 <label class="form-label fw-bold">Highest Qualification</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-mortarboard"></i></span>
@@ -74,26 +88,45 @@
                 <ValidationMessage For="@(() => Request.Qualification)" class="text-danger small" />
               </div>
             </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Gender</label>
+    
+              <div class="input-group">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-person"></i>
+                </span>
 
-            <div class="mt-5 d-grid gap-2 d-md-flex justify-content-md-end">
-              <button type="button" class="btn btn-light px-4 border" @onclick="ResetForm">Reset</button>
-              <button type="submit" class="btn btn-primary px-5 shadow-sm" disabled="@_isSubmitting">
-                @if (_isSubmitting)
-                {
-                  <span class="spinner-border spinner-border-sm me-2"></span>
-                  @("Creating...")
-                }
-                else
-                {
-                  @("Create Account")
-                }
-              </button>
+                <InputSelect @bind-Value="Request.Gender" class="form-control">
+                  <option value="">-- Select Gender --</option>
+                  @foreach (var gender in Enum.GetValues(typeof(Gender)))
+                  {
+                    <option value="@gender">@gender</option>
+                  }
+                </InputSelect>
+              </div>
+
+              <ValidationMessage For="@(() => Request.Gender)" class="text-danger small" />
             </div>
-          </EditForm>
-        </div>
+
+          <div class="mt-5 d-grid gap-2 d-md-flex justify-content-md-end">
+            <button type="button" class="btn btn-light px-4 border" @onclick="ResetForm">Reset</button>
+            <button type="submit" class="btn btn-primary px-5 shadow-sm" disabled="@_isSubmitting">
+              @if (_isSubmitting)
+              {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                @("Creating...")
+              }
+              else
+              {
+                @("Create Account")
+              }
+            </button>
+          </div>
+        </EditForm>
       </div>
     </div>
   </div>
+</div>
 </div>
 
 @code {

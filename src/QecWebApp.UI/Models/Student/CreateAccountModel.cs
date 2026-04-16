@@ -25,4 +25,12 @@ public class CreateAccountModel
         ErrorMessage = "Password must contain uppercase, lowercase, number, special character and no spaces."
     )]
     public string Password { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Gender is required.")]
+    [EnumDataType(typeof(Gender), ErrorMessage = "Invalid Gender value.")]
+    public Gender? Gender { get; set; }
+
+    [Required(ErrorMessage = "Phone number is required.")]
+    [RegularExpression(@"^\+92\s?\d{10}$", ErrorMessage = "Phone number must be in format +92 3XXXXXXXXX")]
+    public string PhoneNumber { get; set; } = string.Empty;
 }

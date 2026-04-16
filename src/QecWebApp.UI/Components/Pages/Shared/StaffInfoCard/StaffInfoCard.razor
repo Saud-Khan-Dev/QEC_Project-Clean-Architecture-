@@ -1,4 +1,6 @@
+@using Microsoft.VisualBasic
 @using QecWebApp.UI.Models.Shared.RoleEnums
+@using System.Text.Json
 @inject IAdminApi AdminApi
 @inject IFacultyApi FacultyApi
 
@@ -45,6 +47,14 @@ else if (_staff != null)
           <span class="footer-label">Qualification</span>
           <span class="footer-value text-truncate">@_staff.Qualification</span>
         </div>
+        <div class="col-6 footer-item">
+          <span class="footer-label">Gender</span>
+          <span class="footer-value text-truncate">@_staff.Gender</span>
+        </div>
+        <div class="col-6 footer-item">
+          <span class="footer-label">Phone Number</span>
+          <span class="footer-value text-truncate">@_staff.PhoneNumber</span>
+        </div>
       </div>
     </div>
   </div>
@@ -67,11 +77,14 @@ else if (_staff != null)
     _isLoading = true;
     _apiMessage = null;
     _staff = null;
+    var res = await AdminApi.GetAdminById();
+    Console.WriteLine(JsonSerializer.Serialize(res));
 
     var result = Role switch
     {
       Roles.Admin =>
          await AdminApi.GetAdminById(),
+         
 
       Roles.Faculty =>
           await FacultyApi.GetFacultyById( StaffId),

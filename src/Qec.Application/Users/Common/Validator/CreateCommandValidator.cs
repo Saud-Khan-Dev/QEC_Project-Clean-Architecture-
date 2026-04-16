@@ -36,6 +36,14 @@ public class CreateCommandValidator : AbstractValidator<CreateCommand>
      .NotEmpty().WithMessage("Qualification is required.")
      .MaximumLength(100).WithMessage("Qualification is too long.").OverridePropertyName("Qualification");
 
+        RuleFor(x => x.Dto.PhoneNumber)
+               .NotEmpty()
+               .WithMessage("Phone Number is required")
+               .Matches(@"^\+92\s?\d{10}$")
+               .WithMessage("Phone number must start with +92 and contain 10 digits (e.g., +92 3705024789)");
+        RuleFor(x => x.Dto.Gender)
+        .IsInEnum()
+        .WithMessage("Provide Valid data");
 
     }
 }

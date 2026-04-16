@@ -27,7 +27,7 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
             return Result<UserResponseDto>.Error("User already exist with this email");
         }
 
-        var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Student);
+        var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Student,request.Dto.Gender,request.Dto.PhoneNumber);
         var newUser = await userRepository.AddAsync(user);
         var student = new Domain.Entities.cs.Student(user.Id, false, false);
         UserBehaviors.AttachStudent(newUser, student);
@@ -41,6 +41,8 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
             newUser.Name,
             newUser.Email,
             Role.Student.ToString(),
+       newUser.PhoneNumber!,
+       newUser.Gender.ToString()!,
             token
             );
 

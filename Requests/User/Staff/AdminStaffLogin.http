@@ -2,8 +2,8 @@ POST http://localhost:4999/api/auth/staff/login
 Content-Type: application/json
 
 {
-  "organizationId": 2002,
+  "organizationId": 1,
   "employeeId": "EMP101",
   "email": "saud@gmail.com",
-  "password": "Saud123!"
+  "password": "Saud@gmail.com1"
 }

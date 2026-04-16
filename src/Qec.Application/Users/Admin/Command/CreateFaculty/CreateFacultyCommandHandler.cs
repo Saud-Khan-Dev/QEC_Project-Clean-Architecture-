@@ -26,7 +26,7 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken j
       return Result<UserResponseDto>.Error("No Organization exist with this Id");
     }
     // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
-    var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Faculty);
+    var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Faculty, request.Dto.Gender, request.Dto.PhoneNumber);
     var newUser = await repository.AddAsync(user);
     var faculty = new Domain.Entities.cs.Faculty(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
     UserBehaviors.AttachFaculty(newUser, faculty);
@@ -39,6 +39,8 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken j
       newUser.Name,
       newUser.Email,
       Role.Faculty.ToString(),
+      newUser.PhoneNumber!,
+      newUser.Gender.ToString()!,
     token
 
     );

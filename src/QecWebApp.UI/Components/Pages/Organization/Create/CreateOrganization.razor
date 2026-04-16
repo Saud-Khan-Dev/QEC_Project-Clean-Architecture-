@@ -1,4 +1,5 @@
 @page "/create-new-organization"
+@using System.Text.Json
 @rendermode InteractiveServer
 @inject IOrganizationApi OrganizationApi
 @inject IAuthApi AuthApi
@@ -101,6 +102,39 @@
                   <ValidationMessage For="@(() => StaffFormModel.Password)" class="text-danger x-small mt-1" />
                 </div>
                 <div class="col-md-6">
+                  <label class="form-label fw-bold">Phone Number</label>
+
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-phone"></i>
+                    </span>
+
+                    <InputText type="tel" @bind-Value="StaffFormModel.PhoneNumber" class="form-control"
+                               placeholder="+92 3XXXXXXXXX" />
+                  </div>
+
+                  <ValidationMessage For="@(() => StaffFormModel.PhoneNumber)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Gender</label>
+    
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-person"></i>
+                    </span>
+
+                    <InputSelect @bind-Value="StaffFormModel.Gender" class="form-control">
+                      <option value="">-- Select Gender --</option>
+                      @foreach (var gender in Enum.GetValues(typeof(Gender)))
+                      {
+                        <option value="@gender">@gender</option>
+                      }
+                    </InputSelect>
+                  </div>
+
+                  <ValidationMessage For="@(() => StaffFormModel.Gender)" class="text-danger small" />
+                </div>
+                <div class="col-md-6">
                   <label class="form-label fw-bold">Qualification</label>
                   <InputText @bind-Value="StaffFormModel.Qualification" class="form-control custom-input" />
                   <ValidationMessage For="@(() => StaffFormModel.Qualification)" class="text-danger x-small mt-1" />
@@ -150,6 +184,7 @@
       var request = Mapper.Map<CreateOrganizationRequest>(Model);
       var result = await OrganizationApi.CreateOrganization(request);
 
+
       if (result.IsSuccess)
       {
         _createdOrgId = result.Value.Id; // Capturing the ID from backend
@@ -176,14 +211,9 @@
     try
     {
       // Manual mapping to include the captured OrgId in the Record
-      var request = new RegisterAcedamicPersonRequest(
-          StaffFormModel.EmployeeId,
-          _createdOrgId, // From Step 1
-          StaffFormModel.Name,
-          StaffFormModel.Email,
-          StaffFormModel.Password,
-          StaffFormModel.Qualification
-      );
+      StaffFormModel.OrganizationId = _createdOrgId;
+
+      var request = Mapper.Map<RegisterAcedamicPersonRequest>(StaffFormModel);
 
       var result = await AuthApi.CreateAdminAccount(request);
 
@@ -192,7 +222,7 @@
         _feedbackMessage = "Setup complete! Redirecting...";
         await Task.Delay(1500); // Let them see the success message
         // Final Navigation to your dynamic route
-        Nav.NavigateTo($"org/{_createdOrgId}/admin/{result.Value.Id}/home");
+        Nav.NavigateTo($"/organization/{_createdOrgId}/staff/login");
       }
       else
       {
