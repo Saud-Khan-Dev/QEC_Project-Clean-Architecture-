@@ -4,4 +4,4 @@ using Qec.Application.Users.Common.DTOs;
 
 namespace Qec.Application.Users.Admin.Command.CreateFaculty;
 
-public record CreateFacultyCommand(CreateAcademicPersonRequest Dto) : IRequest<Result<UserResponseDto>>;
+public record CreateFacultyCommand(CreateAcademicPersonRequest Dto) : IRequest<Result<AuthResponseDto>>;

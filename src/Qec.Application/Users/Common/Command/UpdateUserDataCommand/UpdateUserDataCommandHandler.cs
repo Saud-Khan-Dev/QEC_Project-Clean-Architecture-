@@ -22,8 +22,9 @@ public class UpdateUserDataCommandHandler(IOrganizationRepository organizationRe
         if (!string.IsNullOrEmpty(request.UpdateInformationDto.NewPassword))
         {
             //Hashing Password and Then Store it in hashesdpassword variable
+            hashedPassword = request.UpdateInformationDto.NewPassword;
         }
-        user.UpdateUserData(request.UpdateInformationDto.Name, request.UpdateInformationDto.Email, hashedPassword, request.UpdateInformationDto.Role, request.UpdateInformationDto.PhoneNumber);
+        user.UpdateUserData(request.UpdateInformationDto.Name, request.UpdateInformationDto.Email, hashedPassword, request.UpdateInformationDto.PhoneNumber);
         await userRepository.SaveChangesInUserTable();
         return Result<bool>.Ok(true);
     }

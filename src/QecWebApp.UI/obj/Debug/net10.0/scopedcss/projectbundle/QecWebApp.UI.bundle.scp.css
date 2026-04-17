@@ -785,6 +785,58 @@ main[b-v7p31fhgpr] {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+/* /Components/Pages/Admin/UpdateProfile/UpdateProfile.razor.rz.scp.css */
+/* UpdateProfile.razor.css */
+
+.profile-card[b-sudgut4ith] {
+    border-radius: 1rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.profile-card:hover[b-sudgut4ith] {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.avatar-circle[b-sudgut4ith] {
+    width: 80px;
+    height: 80px;
+    background-color: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    border: 3px solid #e9ecef;
+}
+
+/* Customizes the Bootstrap input focus ring to look cleaner */
+.form-control:focus[b-sudgut4ith] {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Make validation summary visually fit the design */
+[b-sudgut4ith] .validation-message {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+}
+
+/* Button hover animations */
+.custom-submit-btn[b-sudgut4ith] {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-submit-btn:hover:not(:disabled)[b-sudgut4ith] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+.custom-submit-btn:active:not(:disabled)[b-sudgut4ith] {
+    transform: translateY(0);
+}
 /* /Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor.rz.scp.css */
 .max-w-1200[b-s7mp6x1ngz] {
     max-width: 1200px;
@@ -2090,7 +2142,6 @@ html[b-hbldj3sodx] {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
 }
-/* /Components/Pages/Exception/Unauthorize/Unauthorize.razor.rz.scp.css */
 /* /Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor.rz.scp.css */
 /* Custom Icon Boxes */
 .icon-box-sm[b-j5nggz2jjx] {
@@ -2485,6 +2536,58 @@ html[b-hbldj3sodx] {
     .upload-card[b-bcbagjcqt6] {
         padding: 10px;
     }
+}
+/* /Components/Pages/Faculty/UpdateProfile/UpdateProfile.razor.rz.scp.css */
+/* UpdateProfile.razor.css */
+
+.profile-card[b-2atttacst8] {
+    border-radius: 1rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.profile-card:hover[b-2atttacst8] {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.avatar-circle[b-2atttacst8] {
+    width: 80px;
+    height: 80px;
+    background-color: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    border: 3px solid #e9ecef;
+}
+
+/* Customizes the Bootstrap input focus ring to look cleaner */
+.form-control:focus[b-2atttacst8] {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Make validation summary visually fit the design */
+[b-2atttacst8] .validation-message {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+}
+
+/* Button hover animations */
+.custom-submit-btn[b-2atttacst8] {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-submit-btn:hover:not(:disabled)[b-2atttacst8] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+.custom-submit-btn:active:not(:disabled)[b-2atttacst8] {
+    transform: translateY(0);
 }
 /* /Components/Pages/Faculty/UploadMarks/UploadMarks.razor.rz.scp.css */
 .upload-container[b-i804iczj8i] {
@@ -3714,3 +3817,55 @@ select.form-select:focus[b-b2jpmu8vmo] {
     justify-content: center;
 }
 
+/* /Components/Pages/Student/UpdateProfile/UpdateProfile.razor.rz.scp.css */
+/* UpdateProfile.razor.css */
+
+.profile-card[b-4tvx4n44d8] {
+    border-radius: 1rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.profile-card:hover[b-4tvx4n44d8] {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.avatar-circle[b-4tvx4n44d8] {
+    width: 80px;
+    height: 80px;
+    background-color: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    border: 3px solid #e9ecef;
+}
+
+/* Customizes the Bootstrap input focus ring to look cleaner */
+.form-control:focus[b-4tvx4n44d8] {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Make validation summary visually fit the design */
+[b-4tvx4n44d8] .validation-message {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+}
+
+/* Button hover animations */
+.custom-submit-btn[b-4tvx4n44d8] {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-submit-btn:hover:not(:disabled)[b-4tvx4n44d8] {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+.custom-submit-btn:active:not(:disabled)[b-4tvx4n44d8] {
+    transform: translateY(0);
+}

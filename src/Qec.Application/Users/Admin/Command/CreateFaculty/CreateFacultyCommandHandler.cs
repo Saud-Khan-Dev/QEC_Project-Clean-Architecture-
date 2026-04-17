@@ -10,20 +10,20 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Admin.Command.CreateFaculty;
 
-public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository) : IRequestHandler<CreateFacultyCommand, Result<UserResponseDto>>
+public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository) : IRequestHandler<CreateFacultyCommand, Result<AuthResponseDto>>
 {
-  public async Task<Result<UserResponseDto>> Handle(CreateFacultyCommand request, CancellationToken cancellationToken)
+  public async Task<Result<AuthResponseDto>> Handle(CreateFacultyCommand request, CancellationToken cancellationToken)
   {
     var isExist = await repository.GetUserByEmpId(request.Dto.OrganizationId, request.Dto.EmployeeId);
     if (isExist != null)
     {
-      return Result<UserResponseDto>.Error("Employee Already Exist");
+      return Result<AuthResponseDto>.Error("Employee Already Exist");
     }
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
 
     if (organization == null)
     {
-      return Result<UserResponseDto>.Error("No Organization exist with this Id");
+      return Result<AuthResponseDto>.Error("No Organization exist with this Id");
     }
     // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
     var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Faculty, request.Dto.Gender, request.Dto.PhoneNumber);
@@ -33,17 +33,15 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken j
     UserBehaviors.AssignOrganizationId(newUser, organization.Id);
     await repository.SaveChangesInUserTable();
     var token = jwtToken.GenerateToken(user);
-    var response = new UserResponseDto(
+    var response = new AuthResponseDto(
       newUser.Faculty!.Id,
       newUser.OrganizationId,
       newUser.Name,
       newUser.Email,
-      Role.Faculty.ToString(),
-      newUser.PhoneNumber!,
-      newUser.Gender.ToString()!,
+user.Role.ToString(),
     token
 
     );
-    return Result<UserResponseDto>.Ok(response);
+    return Result<AuthResponseDto>.Ok(response);
   }
 }

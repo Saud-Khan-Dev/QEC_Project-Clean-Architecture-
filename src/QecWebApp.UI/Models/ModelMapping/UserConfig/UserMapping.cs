@@ -9,5 +9,7 @@ public class UserMapping : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<CreateStaffFormModel, RegisterAcedamicPersonRequest>();
+    config.NewConfig<UpdateUserDataModel, UpdateUserDataRequest>();
+
   }
 }

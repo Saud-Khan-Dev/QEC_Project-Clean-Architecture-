@@ -12,12 +12,12 @@ public class GetFacultyByIdQueryHandler(IUserRepository userRepository, IMapper 
 {
   public async Task<Result<AcademicPersonResponse>> Handle(GetFacultyByIdQuery request, CancellationToken cancellationToken)
   {
-    if (request.FacultyId <= 0 || request.OrganizationId <= 0)
+    if (request.UserId <= 0 || request.OrganizationId <= 0)
     {
       throw new ValidationException("Invalid Request");
     }
 
-    var user = await userRepository.GetFacultyByIdAsync(request.OrganizationId, request.FacultyId);
+    var user = await userRepository.GetUserByIdAsync(request.OrganizationId, request.UserId);
     if (user == null || user.Faculty == null)
     {
       return Result<AcademicPersonResponse>.Error("Not Found");

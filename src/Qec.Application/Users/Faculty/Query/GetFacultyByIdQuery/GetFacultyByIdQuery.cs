@@ -4,4 +4,4 @@ using Qec.Application.Users.Common.DTOs;
 
 namespace Qec.Application.Users.Faculty.Query.GetFacultyByIdQuery;
 
-public record GetFacultyByIdQuery(int OrganizationId, int FacultyId) : IRequest<Result<AcademicPersonResponse>>;
+public record GetFacultyByIdQuery(int OrganizationId, int UserId) : IRequest<Result<AcademicPersonResponse>>;

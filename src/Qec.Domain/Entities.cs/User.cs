@@ -51,7 +51,7 @@ public class User
   }
 
 
-  public void UpdateUserData(string name, string email, string? passwordHash, Role role, string phoneNumber)
+  public void UpdateUserData(string name, string email, string? passwordHash,string phoneNumber)
   {
     if (!string.IsNullOrEmpty(passwordHash))
     {
@@ -59,7 +59,6 @@ public class User
     }
     Name = name;
     Email = email;
-    Role = role;
     PhoneNumber = phoneNumber;
   }
 

@@ -12,8 +12,6 @@ public class UpdateUserDataDtoValidator : AbstractValidator<UpdateUserDataDto>
         .NotEmpty().WithMessage("Email is required.")
         .EmailAddress().WithMessage("Invalid email format.");
 
-    RuleFor(x => x.Role)
-        .IsInEnum().WithMessage("Invalid role value.");
 
         RuleFor(x => x.NewPassword)
             .MinimumLength(8).WithMessage("Password must be at least 8 characters.")
@@ -26,9 +24,6 @@ public class UpdateUserDataDtoValidator : AbstractValidator<UpdateUserDataDto>
                .WithMessage("Phone Number is required")
                .Matches(@"^\+92\s?\d{10}$")
                .WithMessage("Phone number must start with +92 and contain 10 digits (e.g., +92 3705024789)");
-        RuleFor(x => x.Gender)
-        .IsInEnum()
-        .WithMessage("Provide Valid data");
 
 
     }

@@ -5,4 +5,4 @@ using Qec.Application.Users.Common.DTOs;
 
 namespace Qec.Application.Users.Admin.Command.CreateAdmin;
 
-public record CreateCommand(CreateAcademicPersonRequest Dto) : IRequest<Result<UserResponseDto>>;
+public record CreateCommand(CreateAcademicPersonRequest Dto) : IRequest<Result<AuthResponseDto>>;

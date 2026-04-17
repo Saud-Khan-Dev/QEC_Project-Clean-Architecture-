@@ -5,4 +5,4 @@ using Qec.Application.Users.Student.DTOs;
 
 namespace Qec.Application.Users.Student.Command.CreateAccount;
 
-public record CreateAccountCommand(CreateAccountDto Dto) : IRequest<Result<UserResponseDto>>;
+public record CreateAccountCommand(CreateAccountDto Dto) : IRequest<Result<AuthResponseDto>>;

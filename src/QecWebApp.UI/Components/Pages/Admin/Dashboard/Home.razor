@@ -3,6 +3,7 @@
 @inject NavigationManager Nav
 @inject IOrganizationApi OrganizationApi
 
+<button @onclick="@(() => Nav.NavigateTo("/admin/update-profile"))">Update Profile</button>
 
 <div class="admin-dashboard-container container-fluid py-4 px-lg-5">
   <div class="row g-4">

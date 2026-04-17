@@ -8,14 +8,14 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Query.LoginQuery;
 
-public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<LoginQuery, Result<UserResponseDto>>
+public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<LoginQuery, Result<AuthResponseDto>>
 {
-  public async Task<Result<UserResponseDto>> Handle(LoginQuery request, CancellationToken cancellationToken)
+  public async Task<Result<AuthResponseDto>> Handle(LoginQuery request, CancellationToken cancellationToken)
   {
     var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
     if (organization == null)
     {
-      return Result<UserResponseDto>.Error("No organization found");
+      return Result<AuthResponseDto>.Error("No organization found");
     }
 
 
@@ -23,27 +23,24 @@ public class LoginQueryHandler(IOrganizationRepository organizationRepository, I
     var user = await userRepository.GetStudentByEmail(request.Dto.OrganizationId, request.Dto.Email);
     if (user == null || user.Student == null)
     {
-      return Result<UserResponseDto>.Error("No user found");
+      return Result<AuthResponseDto>.Error("No user found");
     }
 
     if (request.Dto.Password != user.PasswordHash)
     {
-      return Result<UserResponseDto>.Error("Invalid credentials");
+      return Result<AuthResponseDto>.Error("Invalid credentials");
     }
 
     var token = jwtToken.GenerateToken(user);
 
-    var result = new UserResponseDto(
+    var result = new AuthResponseDto(
       user.Student.Id,
       user.OrganizationId,
       user.Name,
       user.Email,
-      Role.Student.ToString(),
- user.PhoneNumber!,
-          user.Gender.ToString()!,
-
+user.Role.ToString(),
       token
       );
-    return Result<UserResponseDto>.Ok(result);
+    return Result<AuthResponseDto>.Ok(result);
   }
 }

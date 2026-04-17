@@ -28,6 +28,21 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [HttpPut("update-profile")]
+        public async Task<IActionResult> UpdateProfile([FromBody] UpdateUserDataRequest request)
+        {
+            int organizationId = currentUser.OrganizationId;
+            int userId = currentUser.CurrentUserId;
+            var data = mapper.Map<UpdateUserDataDto>(request);
+            var result = await mediator.Send(new UpdateUserDataCommand(organizationId, userId, data));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
+
         [HttpGet("enrolled-in-classes")]
         public async Task<IActionResult> GetEnrolledClasses()
         {

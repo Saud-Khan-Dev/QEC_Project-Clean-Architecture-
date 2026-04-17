@@ -10,24 +10,24 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Command.CreateAccount;
 
-public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<CreateAccountCommand, Result<UserResponseDto>>
+public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<CreateAccountCommand, Result<AuthResponseDto>>
 {
-    public async Task<Result<UserResponseDto>> Handle(CreateAccountCommand request, CancellationToken cancellationToken)
+    public async Task<Result<AuthResponseDto>> Handle(CreateAccountCommand request, CancellationToken cancellationToken)
     {
         var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
 
         if (organization == null)
         {
-            return Result<UserResponseDto>.Error("No organization found");
+            return Result<AuthResponseDto>.Error("No organization found");
         }
 
         var isUserExist = await userRepository.GetStudentByEmail(request.Dto.OrganizationId, request.Dto.Email);
         if (isUserExist != null)
         {
-            return Result<UserResponseDto>.Error("User already exist with this email");
+            return Result<AuthResponseDto>.Error("User already exist with this email");
         }
 
-        var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Student,request.Dto.Gender,request.Dto.PhoneNumber);
+        var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Student, request.Dto.Gender, request.Dto.PhoneNumber);
         var newUser = await userRepository.AddAsync(user);
         var student = new Domain.Entities.cs.Student(user.Id, false, false);
         UserBehaviors.AttachStudent(newUser, student);
@@ -35,17 +35,15 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
         organization.AddUsersToOrganization(user);
         await userRepository.SaveChangesInUserTable();
         var token = jwtToken.GenerateToken(user);
-        var result = new UserResponseDto(
+        var result = new AuthResponseDto(
             newUser.Student!.Id,
             newUser.OrganizationId,
             newUser.Name,
             newUser.Email,
-            Role.Student.ToString(),
-       newUser.PhoneNumber!,
-       newUser.Gender.ToString()!,
+user.Role.ToString(),
             token
             );
 
-        return Result<UserResponseDto>.Ok(result);
+        return Result<AuthResponseDto>.Ok(result);
     }
 }

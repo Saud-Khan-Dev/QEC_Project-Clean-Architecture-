@@ -74,6 +74,10 @@ build_metadata.AdditionalFiles.CssScope = b-wi8vtu7iah
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9EYXNoYm9hcmQvSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s9xno7wyry
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Admin/UpdateProfile/UpdateProfile.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9VcGRhdGVQcm9maWxlL1VwZGF0ZVByb2ZpbGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-sudgut4ith
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0NyZWF0ZU9ubGluZU1jcUFzc2Vzc21lbnQvQ3JlYXRlT25saW5lTWNxQXNzZXNzbWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s7mp6x1ngz
@@ -162,10 +166,6 @@ build_metadata.AdditionalFiles.CssScope = b-57pg9sapcb
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Eb2N1bWVudC9TdWJtaXREb2N1bWVudC9TdWJtaXREb2N1bWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-vru6p9mga1
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Exception/Unauthorize/Unauthorize.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9FeGNlcHRpb24vVW5hdXRob3JpemUvVW5hdXRob3JpemUucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = b-0x5uvc4fk8
-
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzL0FsbEFzaWduZWRDb3Vyc2VzVG9DbGFzc2VzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-j5nggz2jjx
@@ -189,6 +189,10 @@ build_metadata.AdditionalFiles.CssScope = b-zhojlibn47
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/StudyMaterial/UplaodStudyMaterial/UplaodStudyMaterial.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1N0dWR5TWF0ZXJpYWwvVXBsYW9kU3R1ZHlNYXRlcmlhbC9VcGxhb2RTdHVkeU1hdGVyaWFsLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-bcbagjcqt6
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/UpdateProfile/UpdateProfile.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1VwZGF0ZVByb2ZpbGUvVXBkYXRlUHJvZmlsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-2atttacst8
 
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Faculty/UploadMarks/UploadMarks.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9GYWN1bHR5L1VwbG9hZE1hcmtzL1VwbG9hZE1hcmtzLnJhem9y
@@ -245,3 +249,7 @@ build_metadata.AdditionalFiles.CssScope = b-xw976a8yn9
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/StudentInfoCard/StudentInfoCard.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L1N0dWRlbnRJbmZvQ2FyZC9TdHVkZW50SW5mb0NhcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-yhbdtq09ob
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/UpdateProfile/UpdateProfile.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L1VwZGF0ZVByb2ZpbGUvVXBkYXRlUHJvZmlsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-4tvx4n44d8

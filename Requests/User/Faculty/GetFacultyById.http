@@ -1,2 +1,7 @@
-GET http://localhost:4999/api/faculty/2002/1002
+GET http://localhost:4999/api/faculty
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiT3JnYW5pemF0aW9uSWQiOiI0IiwiZW1haWwiOiJhc2FkQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkZhY3VsdHkiLCJleHAiOjE3ODE2MjIxOTIsImlzcyI6IlByb3BlcnR5LkFwaSIsImF1ZCI6IlByb3BlcnR5LkNsaWVudCJ9.g17duXAP8J7X1RrEEbj4FEIQYypSAkDlYwuPk__e6L0
+
+
+
+

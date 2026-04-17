@@ -6,9 +6,9 @@ namespace QecWebApp.UI.Services.Abstraction;
 
 public interface IAuthApi
 {
-    Task<ApiResult<UserResponseModel>> CreateAccountStudent(StudentCreateAccountRequest request);
-    Task<ApiResult<UserResponseModel>> LoginAccountStudent(StudentLoginRequest request);
-    Task<ApiResult<UserResponseModel>> StaffLoginAccount(StaffLoginRequest request);
-    Task<ApiResult<UserResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request);
-    Task<ApiResult<UserResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request);
+    Task<ApiResult<UserAuthResponseModel>> CreateAccountStudent(StudentCreateAccountRequest request);
+    Task<ApiResult<UserAuthResponseModel>> LoginAccountStudent(StudentLoginRequest request);
+    Task<ApiResult<UserAuthResponseModel>> StaffLoginAccount(StaffLoginRequest request);
+    Task<ApiResult<UserAuthResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request);
+    Task<ApiResult<UserAuthResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request);
 }

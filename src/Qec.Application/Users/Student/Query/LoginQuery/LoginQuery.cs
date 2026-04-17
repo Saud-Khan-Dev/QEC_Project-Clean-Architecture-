@@ -5,4 +5,4 @@ using Qec.Application.Users.Student.DTOs;
 
 namespace Qec.Application.Users.Student.Query.LoginQuery;
 
-public record LoginQuery(LoginAccountDto Dto) : IRequest<Result<UserResponseDto>>;
+public record LoginQuery(LoginAccountDto Dto) : IRequest<Result<AuthResponseDto>>;

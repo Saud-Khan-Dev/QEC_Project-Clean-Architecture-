@@ -1,6 +1,3 @@
-@using Microsoft.VisualBasic
-@using QecWebApp.UI.Models.Shared.RoleEnums
-@using System.Text.Json
 @inject IAdminApi AdminApi
 @inject IFacultyApi FacultyApi
 
@@ -78,16 +75,15 @@ else if (_staff != null)
     _apiMessage = null;
     _staff = null;
     var res = await AdminApi.GetAdminById();
-    Console.WriteLine(JsonSerializer.Serialize(res));
 
     var result = Role switch
     {
       Roles.Admin =>
          await AdminApi.GetAdminById(),
-         
 
+         
       Roles.Faculty =>
-          await FacultyApi.GetFacultyById( StaffId),
+                await FacultyApi.GetFacultyById(),
 
       _ => null
     };

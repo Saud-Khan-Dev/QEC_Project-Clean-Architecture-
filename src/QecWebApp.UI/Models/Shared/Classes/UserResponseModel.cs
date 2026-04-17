@@ -1,6 +1,6 @@
 namespace QecWebApp.UI.Models.Shared.Classes;
 
-public class UserResponseModel
+public class UserAuthResponseModel
 {
   public int Id { get; set; }
   public int OrganizationId { get; set; }

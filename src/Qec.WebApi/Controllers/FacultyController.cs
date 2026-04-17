@@ -32,11 +32,27 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
-        [HttpGet("{facultyId}")]
-        public async Task<IActionResult> GetFacultyById([FromRoute] int facultyId)
+        [HttpGet]
+        public async Task<IActionResult> GetFacultyById()
         {
             int organizationId = currentUser.OrganizationId;
-            var result = await mediator.Send(new GetFacultyByIdQuery(organizationId, facultyId));
+            var userId = currentUser.CurrentUserId;
+            var result = await mediator.Send(new GetFacultyByIdQuery(organizationId, userId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
+
+        [HttpPut("update-profile")]
+        public async Task<IActionResult> UpdateProfile([FromBody] UpdateUserDataRequest request)
+        {
+            int organizationId = currentUser.OrganizationId;
+            int userId = currentUser.CurrentUserId;
+            var data = mapper.Map<UpdateUserDataDto>(request);
+            var result = await mediator.Send(new UpdateUserDataCommand(organizationId, userId, data));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

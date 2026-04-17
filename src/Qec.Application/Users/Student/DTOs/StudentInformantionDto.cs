@@ -10,7 +10,6 @@ public record StudentInformantionDto(
     string? PhoneNumber,
     string? Gender,
     DateTime? DateOfJoining
-
 );
 
 

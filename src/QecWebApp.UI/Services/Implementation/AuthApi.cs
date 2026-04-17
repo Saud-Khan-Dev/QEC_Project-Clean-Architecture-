@@ -10,7 +10,7 @@ namespace QecWebApp.UI.Services.Implementation;
 
 public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
 {
-  public async Task<ApiResult<UserResponseModel>> CreateAccountStudent(StudentCreateAccountRequest request)
+  public async Task<ApiResult<UserAuthResponseModel>> CreateAccountStudent(StudentCreateAccountRequest request)
   {
     try
     {
@@ -19,27 +19,27 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<UserResponseModel>.Error(message);
+        return ApiResult<UserAuthResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserAuthResponseModel>>() ?? ApiResult<UserAuthResponseModel>.Error("Empty Response from server");
 
 
-      return ApiResult<UserResponseModel>.Ok(data.Value);
+      return ApiResult<UserAuthResponseModel>.Ok(data.Value);
     }
     catch (HttpRequestException)
     {
-      return ApiResult<UserResponseModel>.Error(
+      return ApiResult<UserAuthResponseModel>.Error(
         "Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
 
-      return ApiResult<UserResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
 
     }
   }
 
-  public async Task<ApiResult<UserResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request)
+  public async Task<ApiResult<UserAuthResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request)
   {
     try
     {
@@ -48,27 +48,27 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<UserResponseModel>.Error(message);
+        return ApiResult<UserAuthResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserAuthResponseModel>>() ?? ApiResult<UserAuthResponseModel>.Error("Empty Response from server");
 
 
-      return ApiResult<UserResponseModel>.Ok(data.Value);
+      return ApiResult<UserAuthResponseModel>.Ok(data.Value);
     }
     catch (HttpRequestException)
     {
-      return ApiResult<UserResponseModel>.Error(
+      return ApiResult<UserAuthResponseModel>.Error(
         "Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
 
-      return ApiResult<UserResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
 
     }
   }
 
-  public async Task<ApiResult<UserResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request)
+  public async Task<ApiResult<UserAuthResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request)
   {
     try
     {
@@ -76,24 +76,24 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<UserResponseModel>.Error(message);
+        return ApiResult<UserAuthResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
-      return ApiResult<UserResponseModel>.Ok(data.Value);
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserAuthResponseModel>>() ?? ApiResult<UserAuthResponseModel>.Error("Empty Response from server");
+      return ApiResult<UserAuthResponseModel>.Ok(data.Value);
 
     }
     catch (HttpRequestException)
     {
-      return ApiResult<UserResponseModel>.Error(
+      return ApiResult<UserAuthResponseModel>.Error(
         "Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<UserResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
     }
   }
 
-  public async Task<ApiResult<UserResponseModel>> LoginAccountStudent(StudentLoginRequest request)
+  public async Task<ApiResult<UserAuthResponseModel>> LoginAccountStudent(StudentLoginRequest request)
   {
     try
     {
@@ -102,27 +102,27 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<UserResponseModel>.Error(message);
+        return ApiResult<UserAuthResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserAuthResponseModel>>() ?? ApiResult<UserAuthResponseModel>.Error("Empty Response from server");
 
 
-      return ApiResult<UserResponseModel>.Ok(data.Value);
+      return ApiResult<UserAuthResponseModel>.Ok(data.Value);
     }
     catch (HttpRequestException)
     {
-      return ApiResult<UserResponseModel>.Error(
+      return ApiResult<UserAuthResponseModel>.Error(
         "Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
 
-      return ApiResult<UserResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
 
     }
   }
 
-  public async Task<ApiResult<UserResponseModel>> StaffLoginAccount(StaffLoginRequest request)
+  public async Task<ApiResult<UserAuthResponseModel>> StaffLoginAccount(StaffLoginRequest request)
   {
     try
     {
@@ -131,20 +131,20 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<UserResponseModel>.Error(message);
+        return ApiResult<UserAuthResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserResponseModel>>() ?? ApiResult<UserResponseModel>.Error("Empty Response from server");
-      return ApiResult<UserResponseModel>.Ok(data.Value);
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<UserAuthResponseModel>>() ?? ApiResult<UserAuthResponseModel>.Error("Empty Response from server");
+      return ApiResult<UserAuthResponseModel>.Ok(data.Value);
     }
     catch (HttpRequestException)
     {
-      return ApiResult<UserResponseModel>.Error(
+      return ApiResult<UserAuthResponseModel>.Error(
         "Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
 
-      return ApiResult<UserResponseModel>.Error("An unexpected error occurred");
+      return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
 
     }
   }

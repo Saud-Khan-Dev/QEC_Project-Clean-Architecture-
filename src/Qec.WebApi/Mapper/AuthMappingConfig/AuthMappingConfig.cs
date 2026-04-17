@@ -8,6 +8,6 @@ public class AuthMappingConfig : IRegister
 {
   public void Register(TypeAdapterConfig config)
   {
-    config.NewConfig<UserResponseDto,UserResponse>();
+    config.NewConfig<AuthResponseDto, UserResponse>();
   }
 }

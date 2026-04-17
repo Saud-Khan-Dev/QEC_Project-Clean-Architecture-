@@ -6,7 +6,7 @@ namespace QecWebApp.UI.Services.Abstraction
   public interface IAdminApi
   {
     Task<ApiResult<AcademicPersonResponseModel>> GetAdminById();
-
+    Task<ApiResult<bool>> UpdateProfile(UpdateUserDataRequest request);
 
   }
 }

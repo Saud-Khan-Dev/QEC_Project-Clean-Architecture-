@@ -1,4 +1,5 @@
 
+using System.Text.Json;
 using Qec.Contract.ClassRequest.DTOs;
 using Qec.Contract.User.DTOs;
 using QecWebApp.UI.Models.ClassRequestModel;
@@ -187,11 +188,11 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         }
     }
 
-    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById(int facultyId)
+    public async Task<ApiResult<AcademicPersonResponseModel>> GetFacultyById()
     {
         try
         {
-            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty/{facultyId}");
+            var response = await http.GetAsync(api.GetBaseUrl + $"/faculty");
             if (!response.IsSuccessStatusCode)
             {
                 var message = await response.Content.ReadAsStringAsync();
@@ -234,6 +235,30 @@ public class FacultyApi(HttpClient http, IBaseApi api) : IFacultyApi
         {
             return ApiResult<bool>.Error("An unexpected error occurred");
 
+        }
+    }
+
+    public async Task<ApiResult<bool>> UpdateProfile(UpdateUserDataRequest request)
+    {
+        try
+        {
+
+            var response = await http.PutAsJsonAsync(api.GetBaseUrl + $"/faculty/update-profile", request);
+            if (!response.IsSuccessStatusCode)
+            {
+                var message = await response.Content.ReadAsStringAsync();
+                return ApiResult<bool>.Error(message);
+            }
+            var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+            return data;
+        }
+        catch (HttpRequestException)
+        {
+            return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+        }
+        catch (Exception)
+        {
+            return ApiResult<bool>.Error("An unexpected error occurred");
         }
     }
 }
