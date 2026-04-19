@@ -1,3 +1,4 @@
+using javax.management.relation;
 using MapsterMapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -9,6 +10,7 @@ using Qec.Application.Users.Admin.Query.GetAdminById;
 
 namespace Qec.WebApi.Controllers
 {
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class AdminController(IMediator mediator, ICurrentUser currentUser, IMapper mapper) : ControllerBase
@@ -42,6 +44,6 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
-       
+
     }
 }

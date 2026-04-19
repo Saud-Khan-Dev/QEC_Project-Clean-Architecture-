@@ -2142,6 +2142,116 @@ html[b-hbldj3sodx] {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
 }
+/* /Components/Pages/Exceptions/Error/Error.razor.rz.scp.css */
+.error-container[b-yzwtvzufj4] {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f7f6;
+}
+
+.error-card[b-yzwtvzufj4] {
+    background: white;
+    border-radius: 24px;
+    max-width: 600px;
+    width: 90%;
+    overflow: hidden; /* Clips the background footer */
+}
+
+.error-visual[b-yzwtvzufj4] {
+    padding-top: 3rem;
+    color: #6c757d;
+}
+
+.gear-icon[b-yzwtvzufj4] {
+    animation: spin-b-yzwtvzufj4 8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin-b-yzwtvzufj4 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.error-footer[b-yzwtvzufj4] {
+    border-top: 1px solid #eee;
+    font-family: 'Courier New', Courier, monospace;
+}
+/* /Components/Pages/Exceptions/Forbidden/Forbidden.razor.rz.scp.css */
+.forbidden-container[b-7vma0807ue] {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fdfdfd;
+}
+
+.forbidden-card[b-7vma0807ue] {
+    background: white;
+    padding: 3.5rem;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+}
+
+.icon-box[b-7vma0807ue] {
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+/* /Components/Pages/Exceptions/Unauthorized/Unauthorized.razor.rz.scp.css */
+/* Container takes up full viewport height */
+.unauthorized-container[b-aqul4b99ht] {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa; /* Light subtle grey */
+}
+
+/* The Glassmorphism / Premium Card Style */
+.unauthorized-card[b-aqul4b99ht] {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 550px;
+    width: 90%;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.unauthorized-card:hover[b-aqul4b99ht] {
+    transform: translateY(-5px);
+}
+
+/* Icon Animation */
+.icon-box[b-aqul4b99ht] {
+    color: #0d6efd; /* Bootstrap Primary Blue */
+    margin-bottom: 1.5rem;
+    animation: pulse-b-aqul4b99ht 2s infinite;
+}
+
+@keyframes pulse-b-aqul4b99ht {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Typography refinements */
+h1[b-aqul4b99ht] {
+    letter-spacing: -1px;
+}
+
+p[b-aqul4b99ht] {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.tracking-wider[b-aqul4b99ht] {
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
 /* /Components/Pages/Faculty/AllAsignedCoursesToClasses/AllAsignedCoursesToClasses.razor.rz.scp.css */
 /* Custom Icon Boxes */
 .icon-box-sm[b-j5nggz2jjx] {

@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Users.Admin.Command.CreateAdmin;
 using Qec.Application.Users.Admin.Command.CreateFaculty;
@@ -10,6 +11,7 @@ using Qec.Contract.User.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
+    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class AuthController(IMediator mediator, IMapper mapper) : ControllerBase

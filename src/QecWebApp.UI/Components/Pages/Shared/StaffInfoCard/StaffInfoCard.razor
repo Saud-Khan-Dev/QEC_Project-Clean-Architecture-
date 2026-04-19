@@ -74,8 +74,7 @@ else if (_staff != null)
     _isLoading = true;
     _apiMessage = null;
     _staff = null;
-    var res = await AdminApi.GetAdminById();
-
+   
     var result = Role switch
     {
       Roles.Admin =>

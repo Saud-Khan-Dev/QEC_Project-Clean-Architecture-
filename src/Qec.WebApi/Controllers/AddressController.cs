@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Address.Command.AddAddress;
 using Qec.Application.Address.Command.Update;
@@ -10,6 +11,7 @@ using Qec.Contract.Address.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class AddressController(IMediator mediator, ICurrentUser currentUser, IMapper mapper) : ControllerBase

@@ -1,0 +1,52 @@
+/* Container takes up full viewport height */
+.unauthorized-container {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa; /* Light subtle grey */
+}
+
+/* The Glassmorphism / Premium Card Style */
+.unauthorized-card {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 550px;
+    width: 90%;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.unauthorized-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Icon Animation */
+.icon-box {
+    color: #0d6efd; /* Bootstrap Primary Blue */
+    margin-bottom: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Typography refinements */
+h1 {
+    letter-spacing: -1px;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.tracking-wider {
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}

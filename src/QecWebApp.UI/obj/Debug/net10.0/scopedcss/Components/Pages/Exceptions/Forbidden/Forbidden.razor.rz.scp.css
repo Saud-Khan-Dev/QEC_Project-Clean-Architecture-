@@ -1,0 +1,20 @@
+.forbidden-container[b-7vma0807ue] {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fdfdfd;
+}
+
+.forbidden-card[b-7vma0807ue] {
+    background: white;
+    padding: 3.5rem;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+}
+
+.icon-box[b-7vma0807ue] {
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}

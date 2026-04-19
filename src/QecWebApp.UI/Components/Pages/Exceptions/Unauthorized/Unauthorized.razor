@@ -1,0 +1,30 @@
+@page "/Unauthorized"
+
+<div class="unauthorized-container">
+  <div class="unauthorized-card text-center shadow-lg">
+    <div class="icon-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-shield-lock"
+           viewBox="0 0 16 16">
+        <path
+        d="M8 1a5 5 0 0 1 5 5v2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1V6a5 5 0 0 1 5-5zM4 6v2h8V6a4 4 0 0 0-8 0zM3 9v5h10V9H3z" />
+      </svg>
+    </div>
+        
+    <h1 class="display-5 fw-bold text-dark">Access Restricted</h1>
+        
+    <p class="text-muted mb-4">
+      Oops! It looks like you don’t have the necessary permissions to view this section.
+      This area is reserved for authorized personnel.
+    </p>
+
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+      <a href="/" class="btn btn-primary btn-lg px-4 gap-3">Return Home</a>
+    </div>
+
+    <div class="mt-5 pt-3 border-top">
+      <small class="text-uppercase tracking-wider text-secondary">
+        Error Code: 401 | Unauthorized
+      </small>
+    </div>
+  </div>
+</div>

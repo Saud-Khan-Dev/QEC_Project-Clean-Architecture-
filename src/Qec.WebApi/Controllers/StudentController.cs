@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Users.Student.Command.MakeRequestForClass;
@@ -9,11 +10,12 @@ using Qec.Contract.ClassRequest.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
-    // [Authorize]
+    [Authorize(Roles ="Student")]
     [Route("api/[controller]")]
     [ApiController]
     public class StudentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Student")]
         [HttpGet]
         public async Task<IActionResult> GetStudentById()
         {
@@ -28,6 +30,8 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+
+        [Authorize(Roles = "Student")]
         [HttpPut("update-profile")]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateUserDataRequest request)
         {
@@ -42,7 +46,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
-
+        [Authorize(Roles = "Student,Faculty")]
         [HttpGet("enrolled-in-classes")]
         public async Task<IActionResult> GetEnrolledClasses()
         {
@@ -56,6 +60,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Student")]
         [HttpPost("make-request-for-class")]
         public async Task<IActionResult> MakeRequestForClass([FromBody] RequestForClassRequest request)
         {

@@ -1,5 +1,8 @@
+using System.Text.Json;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Users.Faculty.Command.AcceptStudentRequest;
@@ -16,10 +19,12 @@ using Qec.Contract.User.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
+    
     [Route("api/[controller]")]
     [ApiController]
     public class FacultyController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Admin")]
         [HttpGet("all-faculties")]
         public async Task<IActionResult> GetAllFaculties()
         {
@@ -32,6 +37,8 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
+
+        [Authorize(Roles = "Faculty")]
         [HttpGet]
         public async Task<IActionResult> GetFacultyById()
         {
@@ -46,6 +53,7 @@ namespace Qec.WebApi.Controllers
 
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpPut("update-profile")]
         public async Task<IActionResult> UpdateProfile([FromBody] UpdateUserDataRequest request)
         {
@@ -61,6 +69,8 @@ namespace Qec.WebApi.Controllers
 
         }
 
+
+        [Authorize(Roles = "Faculty")]
         [HttpGet("get-all-request/{reqId}")]
         public async Task<IActionResult> AllRequests([FromRoute] int reqId)
         {
@@ -73,6 +83,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpPost("accpet-request")]
         public async Task<IActionResult> AccpetRequest([FromBody] AcceptClassRequest request)
         {
@@ -86,6 +97,7 @@ namespace Qec.WebApi.Controllers
 
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpDelete("reject-request/{reqId}")]
         public async Task<IActionResult> RejectRequest([FromRoute] int reqId)
         {
@@ -98,6 +110,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpPost("assign-course-to-class")]
         public async Task<IActionResult> AssignCourseToClass([FromBody] AssignCourseToClassRequest request)
         {
@@ -109,6 +122,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty")]
         [HttpGet("{facultyId}/assigned-courses-to-class")]
         public async Task<IActionResult> AssignedCourseToClass([FromRoute] int facultyId)
         {
@@ -121,6 +136,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpDelete("{assignmentId}/remove-assigned-course-to-class")]
         public async Task<IActionResult> RemoveAssignedCourseToClass([FromRoute] int assignmentId)
         {
@@ -133,6 +149,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpGet("{classId}/enrolled-students")]
         public async Task<IActionResult> GetEnrolledStudentsInClass([FromRoute] int classId)
         {
@@ -144,8 +161,5 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-
-
-
     }
 }

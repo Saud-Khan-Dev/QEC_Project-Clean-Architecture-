@@ -12,13 +12,16 @@ public static class DependencyInjection
     var baseUrl = configuration["ApiSettings:BaseUrl"]!;
 
     services.AddTransient<CookieHandler>();
+    services.AddTransient<CheckingExceptions>();
+
 
     // 2. Register the HttpClient and link the handler
     services.AddHttpClient("QecApi", client =>
     {
       client.BaseAddress = new Uri(baseUrl);
     })
-    .AddHttpMessageHandler<CookieHandler>();
+  .AddHttpMessageHandler<CookieHandler>()
+  .AddHttpMessageHandler<CheckingExceptions>(); ;
 
     // 3. Keep your existing scoped registration
     services.AddScoped(sp =>

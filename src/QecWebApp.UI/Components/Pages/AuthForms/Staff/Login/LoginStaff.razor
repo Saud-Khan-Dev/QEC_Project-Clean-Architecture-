@@ -1,4 +1,5 @@
 @page "/organization/{OrganizationId:int}/staff/login"
+@using System.Text.Json
 @inject IAuthApi AuthApi
 @inject IMapper Mapper
 @inject NavigationManager Nav
@@ -83,9 +84,12 @@
             // Set the token received from the API into a browser cookie
             httpContext.Response.Cookies.Append("AuthToken", result.Value.Token, cookieOptions);
          }
- 
+
          var staffId = result.Value.Id;
          var role = result.Value.Role;
+
+
+         Console.WriteLine(JsonSerializer.Serialize(result));
 
          switch (role)
          {

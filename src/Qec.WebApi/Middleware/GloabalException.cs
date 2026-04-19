@@ -16,9 +16,13 @@ public class GloabalException(RequestDelegate next)
     {
       await HandleValidation(context, e);
     }
-    catch (ForbiddenException e)
+    // catch (ForbiddenException e)
+    // {
+    //   await HandleForbiddenException(context, e);
+    // }
+    catch (UnauthorizedAccessException e)
     {
-      await HandleForbiddenException(context, e);
+      await HandleUnauthorizedAccessException(context, e);
     }
     catch (Exception e)
     {
@@ -61,6 +65,18 @@ public class GloabalException(RequestDelegate next)
     var response = new
     {
       message = e.Message ?? "Attempted to perform an unauthorized operation."
+    };
+    return context.Response.WriteAsync(
+      JsonSerializer.Serialize(response)
+  );
+  }
+  private Task HandleUnauthorizedAccessException(HttpContext context, Exception e)
+  {
+    context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    context.Response.ContentType = "application/json";
+    var response = new
+    {
+      message = e.Message ?? "Unauthorize"
     };
     return context.Response.WriteAsync(
       JsonSerializer.Serialize(response)

@@ -43,7 +43,7 @@ public static class DependencyInjection
             Encoding.UTF8.GetBytes(configuration["Jwt:Secret"]!)
         ),
 
-          ValidateIssuerSigningKey = true
+          ValidateIssuerSigningKey = true,
         };
 
         options.Events = new JwtBearerEvents

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Class.Command.Create;
 using Qec.Application.Class.Command.Delete;
@@ -19,6 +20,7 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class ClassController(IMapper mapper, IMediator mediator, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-new-class")]
         public async Task<IActionResult> CreateClass([FromBody] ClassRequest request)
         {
@@ -31,6 +33,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpGet("{facultyId}/all-classes")]
         public async Task<IActionResult> GetAllClassesbyFacultyId([FromRoute] int facultyId)
         {
@@ -42,6 +45,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty,Student")]
         [HttpGet("all-classes")]
         public async Task<IActionResult> GetAllClassesbyOrgId()
         {
@@ -54,6 +59,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty,Student")]
         [HttpGet("{classId}/get-class")]
         public async Task<IActionResult> GetClassById([FromRoute] int classId)
         {
@@ -67,6 +74,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpPut("{classId}update-class")]
         public async Task<IActionResult> UpdateClass([FromRoute] int classId, [FromBody] ClassRequest request)
         {
@@ -80,6 +88,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpDelete("{classId}/delete-class")]
         public async Task<IActionResult> DeleteClass([FromRoute] int classId)
         {

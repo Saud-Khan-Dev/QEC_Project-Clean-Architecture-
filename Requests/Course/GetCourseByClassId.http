@@ -1,2 +1,5 @@
-GET  http://localhost:4999/api/course/get-all-class-course/2002/1
+GET http://localhost:4999/api/course/get-all-class-course/1
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiT3JnYW5pemF0aW9uSWQiOiI0IiwiZW1haWwiOiJhc2FkQGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkZhY3VsdHkiLCJleHAiOjE3ODE3NzM5MzIsImlzcyI6IlByb3BlcnR5LkFwaSIsImF1ZCI6IlByb3BlcnR5LkNsaWVudCJ9.eyH_nr0FVUdKVzAWxBjY2Il0VCkp8n7AmXjhhpWwnx4
+
+

@@ -1,0 +1,35 @@
+.error-container[b-yzwtvzufj4] {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f7f6;
+}
+
+.error-card[b-yzwtvzufj4] {
+    background: white;
+    border-radius: 24px;
+    max-width: 600px;
+    width: 90%;
+    overflow: hidden; /* Clips the background footer */
+}
+
+.error-visual[b-yzwtvzufj4] {
+    padding-top: 3rem;
+    color: #6c757d;
+}
+
+.gear-icon[b-yzwtvzufj4] {
+    animation: spin-b-yzwtvzufj4 8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin-b-yzwtvzufj4 {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.error-footer[b-yzwtvzufj4] {
+    border-top: 1px solid #eee;
+    font-family: 'Courier New', Courier, monospace;
+}

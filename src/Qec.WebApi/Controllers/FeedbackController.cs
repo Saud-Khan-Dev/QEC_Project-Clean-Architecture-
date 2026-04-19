@@ -16,6 +16,7 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class FeedbackController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Admin")]
         [HttpPost("create-feedback")]
         public async Task<IActionResult> CreateFeedback([FromBody] CreateFeedbackRequest request)
         {
@@ -30,6 +31,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize]
         [HttpPost("submit-feedback")]
         public async Task<IActionResult> SubmitFeedback([FromBody] SubmitFeedbackRequest request)
         {
@@ -45,6 +47,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize]
         [HttpGet("get-feedback-for-submission")]
         public async Task<IActionResult> GetFeedbackForFacultySubmission()
         {
@@ -61,6 +64,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("submissions")]
         public async Task<IActionResult> GetSubmittedFeedback(
             [FromQuery] string? sortByRating,

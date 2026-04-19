@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Document.Command.CreateDocumentTemplate;
@@ -15,13 +16,13 @@ using Qec.Contract.Document.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
-    // [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class DocumentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
-        [HttpPost("create-document-template")]
 
+        [Authorize(Roles = "Admin")]
+        [HttpPost("create-document-template")]
         public async Task<IActionResult> CreateDocumentTemplate(CreateDocumentTemplateRequest request)
         {
             var command = mapper.Map<CreateDocumentTemplateCommand>(request);
@@ -33,6 +34,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("update-document-template")]
 
         public async Task<IActionResult> UpdateDocumentTemplate([FromBody] UpdateDocumentTemplateRequest request)
@@ -46,6 +48,8 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+
+        [Authorize(Roles = "Admin")]
         [HttpGet("{documentTemplateId}")]
 
         public async Task<IActionResult> GetDocumentTemplate([FromRoute] int documentTemplateId)
@@ -60,7 +64,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize]
         [HttpGet("for-submission")]
 
         public async Task<IActionResult> GetDocumentTemplateForSubmission()
@@ -77,6 +81,7 @@ namespace Qec.WebApi.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("all-document-templates")]
 
         public async Task<IActionResult> GetAllDocumentTemplate()
@@ -91,7 +96,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize]
         [HttpPost("submit")]
 
         public async Task<IActionResult> SubmitDocument([FromBody] SubmitDocumentRequest request)
@@ -109,6 +114,7 @@ namespace Qec.WebApi.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("{documentTemplateId}/submissions")]
 
         public async Task<IActionResult> GetSubmittedDocumentsForReview([FromRoute] int documentTemplateId)
@@ -124,6 +130,7 @@ namespace Qec.WebApi.Controllers
         }
         [HttpGet("rejected-documents")]
 
+        [Authorize(Roles = "Faculty,Student,Admin")]
         public async Task<IActionResult> GetRejectedDocuments()
         {
             int organizationId = currentUser.OrganizationId;
@@ -137,7 +144,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost("submit-review")]
 
         public async Task<IActionResult> SubmitDocsReview([FromBody] SubmitReviewRequest request)

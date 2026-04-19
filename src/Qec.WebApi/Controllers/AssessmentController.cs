@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Assessment.Command.CreateAssessment;
 using Qec.Application.Assessment.Command.CreateOnlineAssessment;
@@ -18,6 +19,7 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class AssessmentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-assessment")]
         public async Task<IActionResult> CreateAssessment([FromBody] CreateAssessmentRequest request)
         {
@@ -29,6 +31,9 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+
+        [Authorize(Roles = "Student")]
         [HttpGet("{classId}/all-assessments")]
         public async Task<IActionResult> GetAllAssessmentsByClassId([FromRoute] int classId)
         {
@@ -40,6 +45,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty")]
         [HttpPost("upload-marks")]
         public async Task<IActionResult> UploadMarks([FromBody] UploadMarksRequest request)
         {
@@ -52,6 +59,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Student")]
         [HttpGet("class/{classId}/get-marks/{studentId}")]
         public async Task<IActionResult> GetStudentMarks([FromRoute] int classId, [FromRoute] int studentId)
         {
@@ -64,6 +72,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-online-assessment")]
         public async Task<IActionResult> CreateOnlineMcqAssessment([FromBody] CreateOnlineAssessmentMcqRequest request)
         {
@@ -75,6 +85,7 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+        [Authorize(Roles = "Student")]
         [HttpGet("{assessmentId}/mcqs")]
         public async Task<IActionResult> GetMcqsAssessment([FromRoute] int assessmentId)
         {
@@ -87,7 +98,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize(Roles = "Student")]
         [HttpPost("mcqs/submit")]
         public async Task<IActionResult> SubmitMcqs([FromBody] McqSubmissionRequest request)
         {
@@ -103,7 +114,7 @@ namespace Qec.WebApi.Controllers
 
 
         // Generating Mcqs using AI from Content That are Uploaded 
-
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-mcqs-ai")]
 
         public async Task<IActionResult> CreateMcqsWithAi([FromBody] CreateMcqsWithAiRequest request)

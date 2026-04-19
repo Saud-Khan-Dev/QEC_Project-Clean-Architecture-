@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Organization.Command.Create;
@@ -9,10 +10,12 @@ using Qec.Contract.Organization.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
+   
     [Route("api/[controller]")]
     [ApiController]
     public class OrganizationController(IMapper mapper, IMediator mediator, ICurrentUser currentUser) : ControllerBase
     {
+        [AllowAnonymous]
         [HttpPost("create-new-organization")]
         public async Task<IActionResult> CreateOrganization([FromBody] CreateOrganizationRequest request)
         {
@@ -24,6 +27,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize]
         [HttpGet("get-organization")]
         public async Task<IActionResult> GetOrganization()
         {
@@ -35,6 +40,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+        
+        [AllowAnonymous]
         [HttpGet("all")]
         public async Task<IActionResult> GetAllOrganizations()
         {

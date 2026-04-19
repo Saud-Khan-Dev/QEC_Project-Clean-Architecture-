@@ -1,6 +1,5 @@
 using Qec.WebApi.DependecyInjection;
 using Qec.WebApi.Middleware;
-
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.ProjectDependency(builder.Configuration);
@@ -10,8 +9,8 @@ app.UseStaticFiles(new StaticFileOptions());
 app.UseMiddleware<GloabalException>();
 app.UseCors("MyAllowSpecificOrigin");
 app.UseHttpsRedirection();
-// app.UseAuthentication();
-// app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();
 

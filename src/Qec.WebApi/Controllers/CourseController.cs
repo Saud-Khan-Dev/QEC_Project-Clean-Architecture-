@@ -1,6 +1,8 @@
+using javax.management.relation;
 using Mapster;
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Course.Command.CreateCourse;
@@ -14,6 +16,7 @@ using Qec.Contract.Course.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
+    [Authorize(Roles = "Faculty")]
     [Route("api/[controller]")]
     [ApiController]
     public class CourseController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase

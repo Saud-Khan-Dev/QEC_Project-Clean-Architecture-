@@ -1,0 +1,32 @@
+@page "/Error"
+
+<div class="error-container">
+  <div class="error-card text-center shadow-lg">
+    <div class="error-visual">
+      <div class="gear-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor"
+             class="bi bi-gear-wide-connected" viewBox="0 0 16 16">
+          <path
+          d="M7.068.727c.243-.97 1.62-.97 1.864 0l.071.286a.96.96 0 0 0 1.622.634l.244-.163c.846-.564 1.962.554 1.398 1.4l-.163.244a.96.96 0 0 0 .634 1.622l.286.071c.97.243.97 1.62 0 1.864l-.286.071a.96.96 0 0 0-.634 1.622l.163.244c.564.846-.554 1.962-1.4 1.398l-.244-.163a.96.96 0 0 0-1.622.634l-.071.286c-.243.97-1.62.97-1.864 0l-.071-.286a.96.96 0 0 0-1.622-.634l-.244.163c-.846.564-1.962-.554-1.398-1.4l.163-.244a.96.96 0 0 0-.634-1.622l-.286-.071c-.97-.243-.97-1.62 0-1.864l.286-.071a.96.96 0 0 0 .634-1.622l-.163-.244c-.564-.846.554-1.962 1.4-1.398l.244.163a.96.96 0 0 0 1.622-.634l.071-.286zM8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" />
+        </svg>
+      </div>
+    </div>
+        
+    <h1 class="display-5 fw-bold mt-4">Something went wrong</h1>
+        
+    <p class="text-muted mb-4 px-lg-5">
+      Our servers are having a bit of a moment. We've been notified of the issue and are looking into it.
+    </p>
+
+    <div class="button-group">
+      <button onclick="window.location.reload()" class="btn btn-primary btn-lg">
+        Try Refreshing
+      </button>
+      <a href="/" class="btn btn-outline-secondary btn-lg ms-2">Home</a>
+    </div>
+
+    <div class="error-footer mt-5 p-3 bg-light rounded-bottom">
+      <code>HTTP 500: INTERNAL_SERVER_ERROR</code>
+    </div>
+  </div>
+</div>

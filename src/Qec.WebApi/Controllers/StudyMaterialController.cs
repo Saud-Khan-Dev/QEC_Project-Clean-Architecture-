@@ -1,5 +1,6 @@
 using MapsterMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.StudyMaterial.Command.CreateStudyMaterial;
@@ -16,7 +17,7 @@ namespace Qec.WebApi.Controllers
     [ApiController]
     public class StudyMaterialController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
-
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-study-material")]
         public async Task<IActionResult> CreateStudyMaterial([FromBody] CreateStudyMaterialRequest request)
         {
@@ -30,6 +31,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpPut("update-study-material")]
         public async Task<IActionResult> UpdateStudyMaterial([FromBody] StudyMaterialRequest request)
         {
@@ -43,6 +45,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Student,Faculty")]
         [HttpGet("all/{classId}")]
         public async Task<IActionResult> GetAllStudyMaterial([FromRoute] int classId)
         {
@@ -55,6 +58,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty")]
         [HttpGet("{classId}/{studyMaterialId}")]
         public async Task<IActionResult> GetStudyMaterial([FromRoute] int classId, [FromRoute] int studyMaterialId)
         {
@@ -66,6 +70,8 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+
+        [Authorize(Roles = "Faculty")]
         [HttpDelete("{classId}/{studyMaterialId}")]
         public async Task<IActionResult> DeleteStudyMaterial([FromRoute] int classId, [FromRoute] int studyMaterialId)
         {
