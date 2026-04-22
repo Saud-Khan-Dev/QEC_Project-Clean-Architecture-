@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Qec.Domain.Entities.cs;
+using Qec.Domain.Enums.Roles;
 using Qec.Domain.Repository.IUserRepository;
 using Qec.Infrastructure.Persistence.Data;
 
@@ -62,7 +63,7 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
   public async Task<List<User>> GetAllFacultiesByOrgId(int organizationId)
   {
     var users = await db.Users.Include(f => f.Faculty).Include(o => o.Organization)
-      .Where(o => o.OrganizationId == organizationId).ToListAsync();
+      .Where(f => f.OrganizationId == organizationId && f.Role == Role.Faculty).ToListAsync();
     return users;
   }
 
@@ -99,5 +100,17 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
   public async Task<User?> GetUserByIdAsync(int organizationId, int userId)
   {
     return await db.Users.Include(u => u.Admin).Include(u => u.Student).Include(u => u.Faculty).FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId);
+  }
+
+  public async Task<bool> RemoveUser(int organizationId, int userId)
+  {
+    var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId);
+    if (user == null)
+    {
+      return false;
+    }
+
+    db.Users.Remove(user);
+    return true;
   }
 }

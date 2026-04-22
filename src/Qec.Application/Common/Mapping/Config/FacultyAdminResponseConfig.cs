@@ -18,9 +18,9 @@ public class FacultyAdminResponseConfig : IRegister
 
             .Map(d => d.Id, s =>
                 s.Admin != null
-                    ? s.Admin.Id
+                    ? s.Id
                     : s.Faculty != null
-                        ? s.Faculty.Id
+                        ? s.Id
                         : 0)
 
             .Map(d => d.EmployeeId, s =>
@@ -36,7 +36,6 @@ public class FacultyAdminResponseConfig : IRegister
                     : s.Faculty != null
                         ? s.Faculty.Qualification
                         : null);
-
 
     }
 

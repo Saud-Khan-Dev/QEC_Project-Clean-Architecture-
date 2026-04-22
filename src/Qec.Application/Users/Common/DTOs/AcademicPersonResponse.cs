@@ -10,3 +10,5 @@ public record AcademicPersonResponse(
   string PhoneNumber,
   string Gender
 );
+
+

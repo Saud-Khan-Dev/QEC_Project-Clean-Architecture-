@@ -16,11 +16,12 @@ using Qec.Contract.Course.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
-    [Authorize(Roles = "Faculty")]
+
     [Route("api/[controller]")]
     [ApiController]
     public class CourseController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase
     {
+        [Authorize(Roles = "Faculty")]
         [HttpPost("create-new-course")]
         public async Task<IActionResult> CreateCourse([FromBody] CreateCourseRequest request)
         {
@@ -32,6 +33,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Faculty,Student")]
         [HttpGet("get-course/{courseId}")]
         public async Task<IActionResult> GetCourseById([FromRoute] int courseId)
         {
@@ -44,7 +46,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize(Roles = "Faculty")]
         [HttpGet("get-all-courses/{createdById}")]
         public async Task<IActionResult> GetAllCourseByCreatedById([FromRoute] int createdById)
         {
@@ -56,7 +58,7 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-
+        [Authorize(Roles = "Faculty,Student")]
         [HttpGet("get-all-class-course/{classId}")]
         public async Task<IActionResult> GetAllCourseByClassById([FromRoute] int classId)
         {
@@ -69,7 +71,7 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
-
+        [Authorize(Roles = "Faculty")]
         [HttpPut("edit-courses/{courseId}")]
         public async Task<IActionResult> UpdateCourseById([FromRoute] int courseId, [FromBody] UpdateCourseRequest request)
         {
@@ -87,7 +89,7 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
-
+        [Authorize(Roles = "Faculty")]
         [HttpDelete("delete-courses/{courseId}")]
         public async Task<IActionResult> DeleteCourseById([FromRoute] int courseId)
         {

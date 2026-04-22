@@ -1,0 +1,165 @@
+@page "/all-faculties"
+@using System.Text.Json
+@inject IFacultyApi FacultyApi
+@inject IAdminApi AdminApi
+@rendermode InteractiveServer
+
+<div class="container mt-4 faculties-container">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="mb-0 text-dark">Faculty Directory</h2>
+      <p class="text-muted">Manage all registered faculty members</p>
+    </div>
+  </div>
+
+  @* --- Status Message Section --- *@
+  @if (!string.IsNullOrEmpty(statusMessage))
+  {
+    <div class="alert @statusClass alert-dismissible fade show shadow-sm" role="alert">
+      <i class="bi @(statusClass == "alert-danger" ? "bi-exclamation-triangle" : "bi-check-circle") me-2"></i>
+      @statusMessage
+      <button type="button" class="btn-close" @onclick="() => statusMessage = null" aria-label="Close"></button>
+    </div>
+  }
+
+  @if (isLoading)
+  {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  }
+  else if (faculties == null || !faculties.Any())
+  {
+    <div class="alert alert-info shadow-sm" role="alert">
+      <i class="bi bi-info-circle me-2"></i> No faculties found in the system.
+    </div>
+  }
+  else
+  {
+    <div class="table-responsive shadow-sm rounded border">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Emp ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Qualification</th>
+            <th>Phone Number</th>
+            <th>Gender</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var faculty in faculties)
+          {
+            <tr>
+              <td><span class="badge bg-secondary">@faculty.EmployeeId</span></td>
+              <td class="fw-bold text-primary">@faculty.Name</td>
+              <td><a href="mailto:@faculty.Email" class="text-decoration-none">@faculty.Email</a></td>
+              <td>@faculty.Role</td>
+              <td>@faculty.Qualification</td>
+              <td>@faculty.PhoneNumber</td>
+              <td>@faculty.Gender</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-danger remove-btn" @onclick="() => RemoveFaculty(faculty.Id)"
+                        disabled="@isProcessing">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@code {
+  private List<AcademicPersonResponseModel> faculties = new();
+  private bool isLoading = true;
+  private bool isProcessing = false; // Prevent double clicks
+  
+  // Status message variables
+  private string? statusMessage;
+  private string? statusClass;
+
+  protected override async Task OnInitializedAsync()
+  {
+    try
+    {
+      isLoading = true;
+      var response = await FacultyApi.GetAllFacultiesByOrgId();
+
+        
+
+
+      if (response?.IsSuccess == true && response.Value != null)
+      {
+        faculties = response.Value.ToList();
+      }
+      else
+      {
+        ShowMessage("Failed to load faculty list.", true);
+      }
+    }
+    catch (Exception ex)
+    {
+      ShowMessage($"An error occurred: {ex.Message}", true);
+    }
+    finally
+    {
+      isLoading = false;
+    }
+  }
+
+  private async Task RemoveFaculty(int id)
+  {
+    try
+    {
+      Console.WriteLine(JsonSerializer.Serialize(id));
+
+      isProcessing = true;
+      var res = await AdminApi.RemoveUser(id);
+      
+      if (res.IsSuccess)
+      {
+        // Remove from local list
+        var facultyToRemove = faculties.FirstOrDefault(f => f.Id == id);
+        if (facultyToRemove != null)
+        {
+          faculties.Remove(facultyToRemove);
+        }
+        ShowMessage("Faculty member successfully removed.", false);
+      }
+      else
+      {
+        ShowMessage("Failed to remove faculty. Please try again.", true);
+      }
+    }
+    catch (Exception)
+    {
+      ShowMessage("A network error occurred while trying to remove the user.", true);
+    }
+    finally
+    {
+      isProcessing = false;
+    }
+  }
+
+  // Helper to display and automatically clear messages
+  private void ShowMessage(string message, bool isError)
+  {
+    statusMessage = message;
+    statusClass = isError ? "alert-danger" : "alert-success";
+    
+    // Optional: Auto-clear message after 5 seconds
+    Task.Delay(5000).ContinueWith(_ =>
+    {
+      statusMessage = null;
+      InvokeAsync(StateHasChanged);
+    });
+  }
+}

@@ -1,0 +1,35 @@
+/* Container styling to separate it from the main app background */
+.faculties-container {
+    background-color: #fbfbfc;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+/* Ensure the table wrapper has a clean white background */
+.table-responsive {
+    background-color: #ffffff;
+}
+
+/* Make table cells a bit roomier */
+.table > :not(caption) > * > * {
+    padding: 1rem 1rem;
+}
+
+/* Custom animated styling for the remove button */
+.remove-btn {
+    transition: all 0.2s ease-in-out;
+    font-weight: 500;
+    min-width: 85px;
+}
+
+.remove-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.25);
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Optional: Subtle hover effect for rows */
+tbody tr:hover {
+    background-color: #f1f3f5 !important;
+}

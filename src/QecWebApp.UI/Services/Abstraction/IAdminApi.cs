@@ -7,6 +7,7 @@ namespace QecWebApp.UI.Services.Abstraction
   {
     Task<ApiResult<AcademicPersonResponseModel>> GetAdminById();
     Task<ApiResult<bool>> UpdateProfile(UpdateUserDataRequest request);
+    Task<ApiResult<bool>> RemoveUser(int userId);
 
   }
 }

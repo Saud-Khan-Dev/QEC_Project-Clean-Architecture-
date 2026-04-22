@@ -45,5 +45,20 @@ namespace Qec.WebApi.Controllers
 
         }
 
+        [HttpDelete("remove-user/{userId}")]
+        public async Task<IActionResult> RemoveUser([FromRoute] int userId)
+        {
+            int organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new RemoveUserCommand(organizationId, userId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
+
+
+
     }
 }
