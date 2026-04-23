@@ -8,5 +8,5 @@ public record AiMcqResponseDto(
         string OptionB,
         string OptionC,
         string OptionD,
-        OptionType CorrectOption
+        string CorrectOption
     );

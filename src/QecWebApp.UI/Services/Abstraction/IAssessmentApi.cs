@@ -13,6 +13,6 @@ public interface IAssessmentApi
     Task<ApiResult<McqAssessmentResponseModel>> GetAssessmentMcqs(int assessmentId);
     Task<ApiResult<bool>> UploadMarks(UploadMarksRequest request);
     Task<ApiResult<bool>> SubmitMcqs(McqSubmissionRequest request);
-    Task<ApiResult<McqModel>> GenerateMcqsWithAi(CreateMcqsWithAiRequest request);
+    Task<ApiResult<List<McqModel>>> GenerateMcqsWithAi(CreateMcqsWithAiRequest request);
 
 }

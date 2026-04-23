@@ -1,225 +1,438 @@
 @page "/org/{OrganizationId:int}/faculty/{FacultyId:int}/assessment/create/mcqs"
-@using System.Text.Json
-
 @inject IMapper Mapper
 @inject IClassApi ClassApi
-@* Assuming you have an IAssessmentApi for the Create API call *@
 @inject IAssessmentApi AssessmentApi
 @rendermode InteractiveServer
-<div class="container-fluid py-4 max-w-1200">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+
+<style>
+   
+</style>
+
+<div class="container-fluid py-4" style="max-width: 1200px;">
+
+    @* ── Page Header ── *@
+    <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
-            <h2 class="fw-bolder text-primary mb-1">Create MCQ Assessment</h2>
-            <p class="text-muted mb-0">Configure your assessment and add multiple-choice questions.</p>
+            <h2 class="fw-bold mb-1">Create MCQ Assessment</h2>
+            <p class="text-muted mb-0">Build your question pool manually or let AI generate it from a document.</p>
         </div>
-        <span class="badge bg-light text-dark border px-3 py-2 fs-6 shadow-sm">
-            Org: @OrganizationId | Faculty: @FacultyId
+        <span class="badge bg-light text-dark border px-3 py-2">
+            Faculty @FacultyId &nbsp;|&nbsp; Org @OrganizationId
         </span>
     </div>
 
-    @if (!string.IsNullOrEmpty(ErrorMessage))
+    @* ── Alerts ── *@
+    @if (!string.IsNullOrEmpty(_errorMessage))
     {
-        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 border-start border-danger border-4"
-             role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Error:</strong> @ErrorMessage
-            <button type="button" class="btn-close" @onclick="() => ErrorMessage = null"></button>
+        <div class="alert alert-danger alert-dismissible border-0 border-start border-danger border-4 shadow-sm mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Error:</strong> @_errorMessage
+            <button type="button" class="btn-close" @onclick="() => _errorMessage = null"></button>
         </div>
     }
-    @if (!string.IsNullOrEmpty(SuccessMessage))
+    @if (!string.IsNullOrEmpty(_successMessage))
     {
-        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 border-start border-success border-4"
-             role="alert">
-            <i class="bi bi-check-circle-fill me-2"></i><strong>Success:</strong> @SuccessMessage
-            <button type="button" class="btn-close" @onclick="() => SuccessMessage = null"></button>
+        <div class="alert alert-success alert-dismissible border-0 border-start border-success border-4 shadow-sm mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i><strong>Success:</strong> @_successMessage
+            <button type="button" class="btn-close" @onclick="() => _successMessage = null"></button>
         </div>
     }
 
-    <EditForm Model="@AssessmentMcqModel">
+    <EditForm Model="@_assessmentModel">
         <DataAnnotationsValidator />
-
         <div class="row g-4">
+
+            @* ════════════════════════════════════════
+               LEFT COLUMN — Assessment Details + Mode
+               ════════════════════════════════════════ *@
             <div class="col-lg-8">
 
-                <div class="card shadow-sm border-0 mb-4 rounded-4">
-                    <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 px-4">
-                        <h5 class="fw-bold text-secondary mb-0">General Details</h5>
-                    </div>
+                @* ── Assessment Details ── *@
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
                     <div class="card-body p-4">
+                        <h6 class="fw-bold text-uppercase text-muted small mb-3 d-flex align-items-center gap-2">
+                            <span class="step-dot">1</span> Assessment Details
+                        </h6>
                         <div class="row g-3">
                             <div class="col-md-12">
-                                <label class="form-label fw-semibold">Assessment Title</label>
-                                <InputText class="form-control form-control-lg bg-light"
-                                           placeholder="e.g., Midterm Exam"
-                                           @bind-Value="@AssessmentMcqModel.CreateAssessment.AssessmentTitle" />
-                                <ValidationMessage For="@(() => AssessmentMcqModel.CreateAssessment.AssessmentTitle)"
-                                                   class="text-danger small mt-1" />
+                                <label class="form-label fw-semibold small">Assessment Title</label>
+                                <InputText class="form-control bg-light" placeholder="e.g., Midterm Exam – Chapter 1-4"
+                                           @bind-Value="_assessmentModel.CreateAssessment.AssessmentTitle" />
+                                <ValidationMessage For="@(() => _assessmentModel.CreateAssessment.AssessmentTitle)"
+                                                   class="text-danger small" />
                             </div>
-
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Target Class</label>
+                                <label class="form-label fw-semibold small">Target Class</label>
                                 <InputSelect class="form-select bg-light"
-                                             @bind-Value="@AssessmentMcqModel.CreateAssessment.ClassId">
-                                    <option value="0">-- Select Class --</option>
-                                    @foreach (var cls in Classes)
+                                             @bind-Value="_assessmentModel.CreateAssessment.ClassId">
+                                    <option value="0">— Select Class —</option>
+                                    @foreach (var cls in _classes)
                                     {
                                         <option value="@cls.Id">@cls.ClassName</option>
                                     }
                                 </InputSelect>
-                                <ValidationMessage For="@(() => AssessmentMcqModel.CreateAssessment.ClassId)"
-                                                   class="text-danger small mt-1" />
                             </div>
-
                             <div class="col-md-3">
-                                <label class="form-label fw-semibold">Base Marks</label>
+                                <label class="form-label fw-semibold small">Base Marks</label>
                                 <InputNumber class="form-control bg-light"
-                                             @bind-Value="@AssessmentMcqModel.CreateAssessment.BaseMarks" />
-                                <ValidationMessage For="@(() => AssessmentMcqModel.CreateAssessment.BaseMarks)"
-                                                   class="text-danger small mt-1" />
+                                             @bind-Value="_assessmentModel.CreateAssessment.BaseMarks" />
                             </div>
-
                             <div class="col-md-3">
-                                <label class="form-label fw-semibold text-muted">Category</label>
+                                <label class="form-label fw-semibold small text-muted">Category</label>
                                 <input class="form-control bg-light text-muted"
-                                       value="@AssessmentMcqModel.CreateAssessment.Category" disabled />
+                                       value="@_assessmentModel.CreateAssessment.Category" disabled />
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card shadow-sm border-0 mb-4 rounded-4">
-                    <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 px-4">
-                        <h5 class="fw-bold text-secondary mb-0">Timing & Constraints</h5>
-                    </div>
-                    <div class="card-body p-4">
-                        <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Start Time (Your Local Time)</label>
+                                <label class="form-label fw-semibold small">Start Time</label>
                                 <InputDate Type="InputDateType.DateTimeLocal" class="form-control bg-light"
-                                           @bind-Value="LocalStartTime" />
+                                           @bind-Value="_localStart" />
                             </div>
-
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">End Time (Your Local Time)</label>
+                                <label class="form-label fw-semibold small">End Time</label>
                                 <InputDate Type="InputDateType.DateTimeLocal" class="form-control bg-light"
-                                           @bind-Value="LocalEndTime" />
-                                <ValidationMessage For="@(() => AssessmentMcqModel.EndTimeUtc)"
-                                                   class="text-danger small mt-1" />
+                                           @bind-Value="_localEnd" />
                             </div>
-
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Duration (Minutes)</label>
+                                <label class="form-label fw-semibold small">Duration (Minutes)</label>
                                 <div class="input-group">
                                     <InputNumber class="form-control bg-light"
-                                                 @bind-Value="@AssessmentMcqModel.DurationMinutes" />
-                                    <span class="input-group-text border-0 bg-secondary text-white">Min</span>
+                                                 @bind-Value="_assessmentModel.DurationMinutes" />
+                                    <span class="input-group-text bg-secondary text-white border-0">min</span>
                                 </div>
-                                <ValidationMessage For="@(() => AssessmentMcqModel.DurationMinutes)"
-                                                   class="text-danger small mt-1" />
                             </div>
-
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Total Questions</label>
+                                <label class="form-label fw-semibold small">Total Questions</label>
                                 <InputNumber class="form-control bg-light"
-                                             @bind-Value="@AssessmentMcqModel.TotalQuestions" />
-                                <ValidationMessage For="@(() => AssessmentMcqModel.TotalQuestions)"
-                                                   class="text-danger small mt-1" />
+                                             @bind-Value="_assessmentModel.TotalQuestions" />
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-lg-4">
-                <div class="card shadow-sm border-0 rounded-4 sticky-top" style="top: 2rem;">
-                    <div class="card-header bg-primary text-white border-bottom-0 pt-4 pb-3 px-4 rounded-top-4">
-                        <h5 class="fw-bold mb-0"><i class="bi bi-plus-circle me-2"></i>Add Question</h5>
-                    </div>
-                    <div class="card-body p-4 bg-light">
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold">Question Text</label>
-                            <InputTextArea class="form-control form-control-sm" rows="3" @bind-Value="@McqModel.Text" />
+                @* ── Mode Selector ── *@
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold text-uppercase text-muted small mb-3 d-flex align-items-center gap-2">
+                            <span class="step-dot">2</span> Choose How to Add Questions
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <button type="button" class="mode-toggle-btn @(_mode == Mode.Manual ? "active" : "")"
+                                        @onclick="() => _mode = Mode.Manual">
+                                    <span class="mode-icon"><i class="bi bi-pencil-square"></i></span>
+                                    <span>
+                                        <strong class="d-block">Manual Entry</strong>
+                                        <small>Write each question yourself</small>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" class="mode-toggle-btn @(_mode == Mode.Ai ? "active" : "")"
+                                        @onclick="() => _mode = Mode.Ai">
+                                    <span class="mode-icon"><i class="bi bi-robot"></i></span>
+                                    <span>
+                                        <strong class="d-block">AI Generator</strong>
+                                        <small>Upload a doc, AI does the rest</small>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-bold text-muted">Option A</label>
-                            <InputText class="form-control form-control-sm" @bind-Value="@McqModel.OptionA" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-bold text-muted">Option B</label>
-                            <InputText class="form-control form-control-sm" @bind-Value="@McqModel.OptionB" />
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-bold text-muted">Option C</label>
-                            <InputText class="form-control form-control-sm" @bind-Value="@McqModel.OptionC" />
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-muted">Option D</label>
-                            <InputText class="form-control form-control-sm" @bind-Value="@McqModel.OptionD" />
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label small fw-bold">Correct Option (A, B, C, or D)</label>
-                            <InputText class="form-control form-control-sm text-uppercase fw-bold text-success"
-                                       maxlength="1" @bind-Value="@McqModel.CorrectOption" />
-                        </div>
-
-                        <button type="button" class="btn btn-outline-primary w-100 fw-bold mb-3" @onclick="AddMcq">
-                            <i class="bi bi-arrow-down-circle me-1"></i> Add to Pool
-                        </button>
-
-                        <hr class="text-muted" />
-
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="fw-bold text-secondary">Added Questions:</span>
-                            <span class="badge bg-primary rounded-pill fs-6">@McqModels.Count</span>
-                        </div>
-
-                        <button type="submit" @onclick="@(() => SubmitForm())"
-                                class="btn btn-success btn-lg w-100 fw-bold shadow-sm">
-                            <i class="bi bi-cloud-arrow-up me-2"></i> Publish Assessment
-                        </button>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        @if (McqModels.Any())
-        {
-            <div class="mt-4 mb-5">
-                <h4 class="fw-bold text-secondary mb-3">Question Pool</h4>
-                <div class="row g-3">
-                    @foreach (var (q, index) in McqModels.Select((val, i) => (val, i)))
-                    {
-                        <div class="col-md-6 col-lg-4">
-                            <div class="card h-100 border-0 shadow-sm question-card rounded-4">
-                                <div class="card-body p-4">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <span class="badge bg-dark px-3 py-2">Question @(index + 1)</span>
-                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-circle p-1 lh-1"
-                                                @onclick="() => McqModels.Remove(q)" title="Remove">
-                                            <i class="bi bi-x"></i>
-                                        </button>
-                                    </div>
-                                    <p class="fw-semibold mb-3">@q.Text</p>
-                                    <div class="d-flex flex-column gap-2 small">
-                                        <div                            class="p-2 rounded @(q.CorrectOption?.ToUpper() == "A" ? "bg-success-subtle border-success border fw-bold" : "bg-light border")">
-                                            <span class="text-muted me-2">A.</span> @q.OptionA
-                                        </div>
-                                        <div                    class="p-2 rounded @(q.CorrectOption?.ToUpper() == "B" ? "bg-success-subtle border-success border fw-bold" : "bg-light border")">
-                                            <span class="text-muted me-2">B.</span> @q.OptionB
-                                        </div>
-                                        <div                    class="p-2 rounded @(q.CorrectOption?.ToUpper() == "C" ? "bg-success-subtle border-success border fw-bold" : "bg-light border")">
-                                            <span class="text-muted me-2">C.</span> @q.OptionC
-                                        </div>
-                                        <div                    class="p-2 rounded @(q.CorrectOption?.ToUpper() == "D" ? "bg-success-subtle border-success border fw-bold" : "bg-light border")">
-                                            <span class="text-muted me-2">D.</span> @q.OptionD
-                                        </div>
+                @* ── MANUAL MODE ── *@
+                @if (_mode == Mode.Manual)
+                {
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-uppercase text-muted small mb-3 d-flex align-items-center gap-2">
+                                <span class="step-dot">3</span> Add a Question
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Question Text</label>
+                                    <InputTextArea class="form-control bg-light" rows="3"
+                                                   placeholder="Type your question here..." @bind-Value="_manualMcq.Text" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Option A</label>
+                                    <InputText class="form-control bg-light" @bind-Value="_manualMcq.OptionA" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Option B</label>
+                                    <InputText class="form-control bg-light" @bind-Value="_manualMcq.OptionB" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Option C</label>
+                                    <InputText class="form-control bg-light" @bind-Value="_manualMcq.OptionC" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Option D</label>
+                                    <InputText class="form-control bg-light" @bind-Value="_manualMcq.OptionD" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Correct Option</label>
+                                    <select class="form-select bg-light fw-bold text-success"
+                                            @bind="_manualMcq.CorrectOption">
+                                        <option value="">— Pick —</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-8 d-flex align-items-end">
+                                    <button type="button" class="btn btn-outline-primary w-100 fw-bold"
+                                            @onclick="AddManualMcq">
+                                        <i class="bi bi-plus-circle me-1"></i> Add to Pool
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @* ── AI MODE ── *@
+                @if (_mode == Mode.Ai)
+                {
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-uppercase text-muted small mb-3 d-flex align-items-center gap-2">
+                                <span class="step-dot">3</span> AI Generation Settings
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Number of Questions</label>
+                                    <input type="number" class="form-control bg-light" min="1" max="50"
+                                           @bind="@_aiModel.NumberOfQuestions" disabled="@_isProcessing" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Complexity Level</label>
+                                    <select class="form-select bg-light" @bind="_aiModel.McqComplexityLevel"
+                                            disabled="@_isProcessing">
+                                        <option value="">— Select Level —</option>
+                                        @foreach (var level in Enum.GetValues<McqComplexityEnum>())
+                                        {
+                                            <option value="@level">@level</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Source Document</label>
+                                    <div class="file-drop-zone @(_aiModel.FileBuffer != null ? "has-file" : "")">
+                                        @if (_aiModel.FileBuffer != null)
+                                        {
+                                            <i class="bi bi-file-earmark-check-fill text-success fs-2 d-block mb-2"></i>
+                                            <strong class="text-success">@_uploadedFileName</strong>
+                                            <div class="text-muted small mt-1">File ready for processing</div>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-cloud-upload fs-2 text-muted d-block mb-2"></i>
+                                            <strong>Drop your file here or click to browse</strong>
+                                            <div class="text-muted small mt-1">Accepted: .pdf, .docx — Max 5 MB</div>
+                                        }
+                                        <InputFile OnChange="OnFileChange" class="form-control mt-3" accept=".pdf,.docx"
+                                                   disabled="@_isProcessing" />
                                     </div>
                                 </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary w-100 fw-bold py-2"
+                                            @onclick="GenerateWithAi" disabled="@_isProcessing">
+                                        @if (_isProcessing)
+                                        {
+                                            <span class="spinner-border spinner-border-sm me-2"></span>
+                                            <span>Generating MCQs…</span>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-robot me-2"></i>
+                                            <span>Generate MCQs with AI</span>
+                                        }
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* ── AI Results — Editable cards ── *@
+                    @if (_aiGeneratedMcqs.Any())
+                    {
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold text-uppercase text-muted small mb-0 d-flex align-items-center gap-2">
+                                        <i class="bi bi-magic text-primary"></i> AI Generated Questions
+                                        <span class="badge bg-primary rounded-pill">@_aiGeneratedMcqs.Count</span>
+                                    </h6>
+                                    <button type="button" class="btn btn-success btn-sm fw-bold px-3"
+                                            @onclick="AddAllAiMcqsToPool">
+                                        <i class="bi bi-check2-all me-1"></i> Add All to Pool
+                                    </button>
+                                </div>
+                                <p class="text-muted small mb-3">
+                                    Review and edit each question below, then add them to the pool.
+                                </p>
+
+                                @foreach (var (mcq, idx) in _aiGeneratedMcqs.Select((m, i) => (m, i)))
+                                {
+                                    <div class="ai-mcq-card mb-3">
+                                        <div class="card-header-strip">
+                                            Question @(idx + 1)
+                                        </div>
+                                        <div class="p-3">
+                                            <div class="mb-2">
+                                                <label class="form-label small fw-semibold mb-1">Question</label>
+                                                <InputTextArea class="form-control form-control-sm bg-light" rows="2"
+                                                               @bind-Value="mcq.Text" />
+                                            </div>
+                                            <div class="row g-2 mb-2">
+                                                <div class="col-md-6">
+                                                    <label class="form-label small text-muted mb-1">Option A</label>
+                                                    <InputText class="form-control form-control-sm bg-light"
+                                                               @bind-Value="mcq.OptionA" />
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small text-muted mb-1">Option B</label>
+                                                    <InputText class="form-control form-control-sm bg-light"
+                                                               @bind-Value="mcq.OptionB" />
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small text-muted mb-1">Option C</label>
+                                                    <InputText class="form-control form-control-sm bg-light"
+                                                               @bind-Value="mcq.OptionC" />
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small text-muted mb-1">Option D</label>
+                                                    <InputText class="form-control form-control-sm bg-light"
+                                                               @bind-Value="mcq.OptionD" />
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div class="col-md-4">
+                                                    <label class="form-label small fw-semibold">Correct Option</label>
+                                                    <select class="form-select bg-light fw-bold text-success"
+                                                            @bind="mcq.CorrectOption">
+                                                        <option value="A">A</option>
+                                                        <option value="B">B</option>
+                                                        <option value="C">C</option>
+                                                        <option value="D">D</option>
+                                                    </select>
+                                                </div>
+                                                <div class="d-flex gap-2">
+                                                    <button type="button" class="btn btn-outline-success btn-sm fw-bold"
+                                                            @onclick="() => AddSingleAiMcqToPool(mcq, idx)">
+                                                        <i class="bi bi-plus-circle me-1"></i> Add
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger btn-sm"
+                                                            @onclick="() => _aiGeneratedMcqs.RemoveAt(idx)">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
                             </div>
                         </div>
                     }
+                }
+
+                @* ── Question Pool ── *@
+                @if (_questionPool.Any())
+                {
+                    <div class="section-divider">
+                        <i class="bi bi-collection-fill text-primary"></i>
+                        Question Pool
+                        <span class="badge bg-primary">@_questionPool.Count</span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        @foreach (var (q, i) in _questionPool.Select((x, i) => (x, i)))
+                        {
+                            <div class="col-md-6">
+                                <div class="question-card p-3 position-relative h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge bg-dark px-2 py-1">Q@(i + 1)</span>
+                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-circle p-0"
+                                                style="width:26px;height:26px;line-height:1;"
+                                                @onclick="() => _questionPool.RemoveAt(i)">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                    <p class="fw-semibold small mb-2">@q.Text</p>
+                                    <div class="d-flex flex-column gap-1">
+                                        <div class="option-row @(q.CorrectOption?.ToUpper() == "A" ? "correct" : "wrong")">
+                                            <span class="text-muted me-1 small">A.</span> @q.OptionA
+                                        </div>
+                                        <div class="option-row @(q.CorrectOption?.ToUpper() == "B" ? "correct" : "wrong")">
+                                            <span class="text-muted me-1 small">B.</span> @q.OptionB
+                                        </div>
+                                        <div class="option-row @(q.CorrectOption?.ToUpper() == "C" ? "correct" : "wrong")">
+                                            <span class="text-muted me-1 small">C.</span> @q.OptionC
+                                        </div>
+                                        <div class="option-row @(q.CorrectOption?.ToUpper() == "D" ? "correct" : "wrong")">
+                                            <span class="text-muted me-1 small">D.</span> @q.OptionD
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+            </div>
+
+            @* ════════════════════════════════════
+               RIGHT COLUMN — Summary & Publish
+               ════════════════════════════════════ *@
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 1.5rem;">
+                    <div class="card-header bg-primary text-white rounded-top-4 border-0 p-4">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-clipboard-check me-2"></i>Assessment Summary</h5>
+                    </div>
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted small">Questions in Pool</span>
+                            <span class="fw-bold fs-5 text-primary">@_questionPool.Count</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted small">Duration</span>
+                            <span class="fw-bold small">@_assessmentModel.DurationMinutes min</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted small">Base Marks</span>
+                            <span class="fw-bold small">@_assessmentModel.CreateAssessment.BaseMarks</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-2">
+                            <span class="text-muted small">Mode</span>
+                            <span class="badge @(_mode == Mode.Ai ? "bg-primary" : "bg-secondary")">
+                                @(_mode == Mode.Ai ? "AI" : "Manual")
+                            </span>
+                        </div>
+
+                        @if (_questionPool.Count == 0)
+                        {
+                            <div class="alert alert-warning border-0 small mt-3 mb-0 py-2">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Add at least one question to the pool before publishing.
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-4 shadow-sm"
+                                @onclick="SubmitForm" disabled="@(!_questionPool.Any())">
+                            <i class="bi bi-cloud-arrow-up me-2"></i> Publish Assessment
+                        </button>
+
+                        <button type="button" class="btn btn-outline-secondary w-100 mt-2 small"
+                                @onclick="() => _questionPool.Clear()">
+                            <i class="bi bi-trash me-1"></i> Clear Pool
+                        </button>
+                    </div>
                 </div>
             </div>
-        }
+
+        </div>
     </EditForm>
 </div>
 
@@ -227,109 +440,167 @@
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int FacultyId { get; set; }
 
-    @* private CreateAssessmentModel CreateAssessmentModel = new(); *@
-    private CreateOnlineAssessmentMcqModel AssessmentMcqModel { get; set; } = new()
+    // ── Mode ──
+    private enum Mode { Manual, Ai }
+    private Mode _mode = Mode.Manual;
+
+    // ── Assessment form model ──
+    private CreateOnlineAssessmentMcqModel _assessmentModel = new()
     {
         CreateAssessment = new(),
         Mcqs = new List<McqModel>()
     };
-    private List<ClassResponseModel> Classes { get; set; } = new();
-    private List<McqModel> McqModels { get; set; } = new();
-    private McqModel McqModel { get; set; } = new();
-    private string message;
+    private DateTime _localStart = DateTime.Now.AddMinutes(5);
+    private DateTime _localEnd = DateTime.Now.AddHours(1);
 
-    // UI State & Messages
-    private string? ErrorMessage;
-    private string? SuccessMessage;
+    // ── Classes ──
+    private List<ClassResponseModel> _classes = new();
 
-    // Local DateTimes for UI Binding (Defaults)
-    private DateTime LocalStartTime = DateTime.Now.AddMinutes(5);
-    private DateTime LocalEndTime = DateTime.Now.AddHours(1);
+    // ── Manual MCQ ──
+    private McqModel _manualMcq = new();
+
+    // ── AI MCQ ──
+    private CreateMcqsWithAiModel _aiModel = new() { NumberOfQuestions = 5 };
+    private string? _uploadedFileName;
+    private bool _isProcessing;
+
+    // AI results — editable before adding to pool
+    private List<McqModel> _aiGeneratedMcqs = new();
+
+    // ── Final question pool ──
+    private List<McqModel> _questionPool = new();
+
+    // ── Messages ──
+    private string? _errorMessage;
+    private string? _successMessage;
+
+    // ────────────────────────────────────────
     protected override async Task OnInitializedAsync()
     {
+        var resp = await ClassApi.GetAllClassByFacultyId(FacultyId);
+        if (resp?.Value != null) _classes = resp.Value;
 
-        var classResponse = await ClassApi.GetAllClassByFacultyId(FacultyId);
-        if (classResponse?.Value != null)
-            Classes = classResponse.Value;
-
-
-
-        AssessmentMcqModel.OrganizationId = OrganizationId;
-        AssessmentMcqModel.CreateAssessment.OrganizationId = OrganizationId;
-        AssessmentMcqModel.CreateAssessment.FacultyId = FacultyId;
-        AssessmentMcqModel.CreateAssessment.Category = AssessmentCategory.Quiz;
+        _assessmentModel.OrganizationId = OrganizationId;
+        _assessmentModel.CreateAssessment.OrganizationId = OrganizationId;
+        _assessmentModel.CreateAssessment.FacultyId = FacultyId;
+        _assessmentModel.CreateAssessment.Category = AssessmentCategory.Quiz;
     }
 
-    private void AddMcq()
+    // ── File upload ──
+    private async Task OnFileChange(InputFileChangeEventArgs e)
     {
-        ErrorMessage = null;
-        SuccessMessage = null;
-
-        // Basic manual validation for the individual MCQ before adding to the list
-        if (string.IsNullOrWhiteSpace(McqModel.Text) ||
-            string.IsNullOrWhiteSpace(McqModel.OptionA) ||
-            string.IsNullOrWhiteSpace(McqModel.CorrectOption))
-        {
-            ErrorMessage = "Please fill out the question text, options, and select a valid correct option (A, B, C, or D).";
-            return;
-        }
-
-        McqModels.Add(McqModel);
-        McqModel = new();
-        Console.WriteLine(JsonSerializer.Serialize(McqModels));
-        // Reset the form fields
+        _uploadedFileName = e.File.Name;
+        using var ms = new MemoryStream();
+        await e.File.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(ms);
+        _aiModel.FileBuffer = ms.ToArray();
     }
 
-    private async Task SubmitForm()
+    // ── AI generation ──
+    private async Task GenerateWithAi()
     {
-        message = "The Submit Function";
-
-
-        ErrorMessage = null;
-        SuccessMessage = null;
-
-        if (!McqModels.Any())
+        _errorMessage = null;
+        if (_aiModel.FileBuffer == null)
         {
-            ErrorMessage = "You must add at least one question to the pool before publishing the assessment.";
+            _errorMessage = "Please upload a document before generating.";
             return;
         }
 
-        // Convert the UI-bound local times to UTC for the backend
-        AssessmentMcqModel.StartTimeUtc = LocalStartTime
-        .ToUniversalTime()
-           .AddMinutes(1);
-        AssessmentMcqModel.EndTimeUtc = LocalEndTime.ToUniversalTime();
-        if (LocalStartTime <= DateTime.Now)
+        _isProcessing = true;
+        StateHasChanged();
+
+        var request = Mapper.Map<CreateMcqsWithAiRequest>(_aiModel);
+
+        var response = await AssessmentApi.GenerateMcqsWithAi(request);
+
+         
+        _isProcessing = false;
+
+        if (response.IsSuccess && response.Value != null)
         {
-            ErrorMessage = "Start time must be in the future.";
-            return;
-        }
-        if (LocalEndTime <= LocalStartTime)
-        {
-            ErrorMessage = "End time must be greater than start time.";
-            return;
-        }
-
-        AssessmentMcqModel.Mcqs = McqModels;
-
-
-        var request = Mapper.Map<CreateOnlineAssessmentMcqRequest>(AssessmentMcqModel);
-
-        // API Call
-        var result = await AssessmentApi.CreateOnlineAssessmentMcqs(request);
-
-        if (result.IsSuccess)
-        {
-            SuccessMessage = "Assessment published successfully!";
-            // Optional: Reset form or navigate away
-            // McqModels.Clear();
-            // CreateAssessmentModel = new();
+            // Map the API response DTOs into editable McqModel objects
+            _aiGeneratedMcqs = response.Value
+                .Select(dto => new McqModel
+                {
+                    Text = dto.Text,
+                    OptionA = dto.OptionA,
+                    OptionB = dto.OptionB,
+                    OptionC = dto.OptionC,
+                    OptionD = dto.OptionD,
+                    CorrectOption = dto.CorrectOption
+                })
+                .ToList();
         }
         else
         {
-            ErrorMessage = result.Message ?? "Failed to save the assessment on the server.";
+            _errorMessage = response.Message ?? "AI generation failed. Please try again.";
+        }
+    }
+
+    // ── Add a single AI MCQ to pool ──
+    private void AddSingleAiMcqToPool(McqModel mcq, int idx)
+    {
+        _questionPool.Add(mcq);
+        _aiGeneratedMcqs.RemoveAt(idx);
+    }
+
+    // ── Add all AI MCQs to pool ──
+    private void AddAllAiMcqsToPool()
+    {
+        _questionPool.AddRange(_aiGeneratedMcqs);
+        _aiGeneratedMcqs.Clear();
+    }
+
+    // ── Manual add ──
+    private void AddManualMcq()
+    {
+        _errorMessage = null;
+        if (string.IsNullOrWhiteSpace(_manualMcq.Text) ||
+            string.IsNullOrWhiteSpace(_manualMcq.OptionA) ||
+            string.IsNullOrWhiteSpace(_manualMcq.OptionB) ||
+            string.IsNullOrWhiteSpace(_manualMcq.OptionC) ||
+            string.IsNullOrWhiteSpace(_manualMcq.OptionD) ||
+            string.IsNullOrWhiteSpace(_manualMcq.CorrectOption))
+        {
+            _errorMessage = "Please fill in all fields and select a correct option.";
+            return;
         }
 
+        _questionPool.Add(_manualMcq);
+        _manualMcq = new();
+    }
 
+    // ── Submit ──
+    private async Task SubmitForm()
+    {
+        _errorMessage = _successMessage = null;
+
+        if (!_questionPool.Any())
+        {
+            _errorMessage = "Add at least one question to the pool before publishing.";
+            return;
+        }
+
+        if (_localStart <= DateTime.Now)
+        {
+            _errorMessage = "Start time must be in the future.";
+            return;
+        }
+        if (_localEnd <= _localStart)
+        {
+            _errorMessage = "End time must be after start time.";
+            return;
+        }
+
+        _assessmentModel.StartTimeUtc = _localStart.ToUniversalTime();
+        _assessmentModel.EndTimeUtc = _localEnd.ToUniversalTime();
+        _assessmentModel.Mcqs = _questionPool;
+
+        var request = Mapper.Map<CreateOnlineAssessmentMcqRequest>(_assessmentModel);
+        var result = await AssessmentApi.CreateOnlineAssessmentMcqs(request);
+
+        if (result.IsSuccess)
+            _successMessage = "Assessment published successfully!";
+        else
+            _errorMessage = result.Message ?? "Failed to publish. Please try again.";
     }
 }

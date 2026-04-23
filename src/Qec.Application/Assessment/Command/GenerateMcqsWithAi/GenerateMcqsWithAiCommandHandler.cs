@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MediatR;
 using Qec.Application.Assessment.DTOs;
 using Qec.Application.Common.Interface.Service.AiService;
@@ -17,6 +18,8 @@ public class GenerateMcqsWithAiCommandHandler(IFileExtractionService fileExtract
     {
       return Result<List<AiMcqResponseDto>>.Error("something went wrong during creating Mcqs");
     }
+
+
     return Result<List<AiMcqResponseDto>>.Ok(mcqsResult);
   }
 }

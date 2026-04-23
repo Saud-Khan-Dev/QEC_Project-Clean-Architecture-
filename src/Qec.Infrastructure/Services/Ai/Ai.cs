@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 using Qec.Application.Assessment.DTOs;
 using Qec.Application.Common.Interface.Service.AiService;
@@ -9,25 +10,84 @@ namespace Qec.Infrastructure.Services.Ai;
 
 public class Ai(IOptions<AiSettings> options, HttpClient http) : IAiService
 {
-    public async Task<List<AiMcqResponseDto>> GenerateMcqWith(string fileContent, int questionNumbers, McqComplexityEnum mcqComplexityEnum)
+    public async Task<List<AiMcqResponseDto>> GenerateMcqWith(
+    string fileContent,
+    int questionNumbers,
+    McqComplexityEnum mcqComplexityEnum)
     {
-        var systemPrompt = $@"Generate {questionNumbers} Complexity Level {mcqComplexityEnum.ToString()} MCQs in JSON format. 
-        Each object must have: Text, OptionA, OptionB, OptionC, OptionD, and CorrectOption. 
-        CorrectOption must be a string: 'OptionA', 'OptionB', 'OptionC', or 'OptionD'.";
-        string uri = options.Value.BaseUrl;
-        var request = new
+        var systemPrompt = $@"
+Generate {questionNumbers} {mcqComplexityEnum} level MCQs in JSON format.
+
+Each object must include:
+- Text
+- OptionA
+- OptionB
+- OptionC
+- OptionD
+- CorrectOption
+
+Rules:
+- CorrectOption must ONLY be one of the following exact strings:
+  'A', 'B', 'C', or 'D'
+- Do NOT include the answer text or sentence in CorrectOption
+- Return ONLY a valid JSON array
+- Do NOT include any explanation or extra text
+";
+
+        var requestBody = new
         {
             model = options.Value.ModelName,
-            format = "json",
-            stream = false,
-            system = systemPrompt,
-            prompt = $"Context: {fileContent}"
+            messages = new[]
+            {
+            new { role = "system", content = systemPrompt },
+            new { role = "user", content = fileContent }
+        },
+            temperature = 0.7
         };
 
-        var response = await http.PostAsJsonAsync(uri, request);
-        Console.WriteLine(JsonSerializer.Serialize(response));
-        response.EnsureSuccessStatusCode();
-        var mcqs = await response.Content.ReadFromJsonAsync<List<AiMcqResponseDto>>(new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        var request = new HttpRequestMessage(HttpMethod.Post, options.Value.BaseUrl);
+
+        request.Headers.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", options.Value.Key);
+
+        request.Content = JsonContent.Create(requestBody);
+
+        var response = await http.SendAsync(request);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var error = await response.Content.ReadAsStringAsync();
+            throw new Exception($"Groq API Error: {error}");
+        }
+
+        var responseString = await response.Content.ReadAsStringAsync();
+
+
+        using var doc = JsonDocument.Parse(responseString);
+
+        var content = doc
+            .RootElement
+            .GetProperty("choices")[0]
+            .GetProperty("message")
+            .GetProperty("content")
+            .GetString();
+
+
+        var cleanedContent = content!
+            .Trim()
+            .Replace("```json", "")
+            .Replace("```", "")
+            .Trim();
+        var mcqs =
+
+         JsonSerializer.Deserialize<List<AiMcqResponseDto>>(cleanedContent!,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                Converters = { new JsonStringEnumConverter() }
+            });
+
         return mcqs ?? new List<AiMcqResponseDto>();
     }
 }
+

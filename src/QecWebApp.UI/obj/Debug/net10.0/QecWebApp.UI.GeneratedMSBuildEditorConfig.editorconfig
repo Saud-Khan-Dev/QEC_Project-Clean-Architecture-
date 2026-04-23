@@ -82,10 +82,6 @@ build_metadata.AdditionalFiles.CssScope = b-sudgut4ith
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0NyZWF0ZU9ubGluZU1jcUFzc2Vzc21lbnQvQ3JlYXRlT25saW5lTWNxQXNzZXNzbWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s7mp6x1ngz
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/GenerateMcqsWithAI/GenerateMcqsWithAI.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0dlbmVyYXRlTWNxc1dpdGhBSS9HZW5lcmF0ZU1jcXNXaXRoQUkucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = b-oh80qt3rke
-
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/GetAllAssessmentByStudent/GetAllAssessmentByStudent.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0dldEFsbEFzc2Vzc21lbnRCeVN0dWRlbnQvR2V0QWxsQXNzZXNzbWVudEJ5U3R1ZGVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-ulfijst2q0

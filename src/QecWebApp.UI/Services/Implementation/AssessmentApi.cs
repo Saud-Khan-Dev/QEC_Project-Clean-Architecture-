@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qec.Contract.Assessment.DTOs;
 using QecWebApp.UI.Models.AssessmentModel;
 using QecWebApp.UI.Services.Abstraction;
@@ -55,31 +56,28 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<McqModel>> GenerateMcqsWithAi(CreateMcqsWithAiRequest request)
+  public async Task<ApiResult<List<McqModel>>> GenerateMcqsWithAi(CreateMcqsWithAiRequest request)
   {
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/create-mcqs-ai", request);
-
-
-
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<McqModel>.Error(message);
+        return ApiResult<List<McqModel>>.Error(message);
       }
 
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<McqModel>>() ?? ApiResult<McqModel>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<McqModel>>>() ?? ApiResult<List<McqModel>>.Error("Empty Response from server");
       return data;
 
     }
     catch (HttpRequestException)
     {
-      return ApiResult<McqModel>.Error("Could not connect to the server. Please check your internet.");
+      return ApiResult<List<McqModel>>.Error("Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<McqModel>.Error("An unexpected error occurred");
+      return ApiResult<List<McqModel>>.Error("An unexpected error occurred");
     }
   }
 
