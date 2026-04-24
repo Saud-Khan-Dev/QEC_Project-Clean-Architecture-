@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.AspNetCore.Components;
 
 public class CheckingExceptions(IHttpContextAccessor accessor) : DelegatingHandler
@@ -36,7 +35,6 @@ public class CheckingExceptions(IHttpContextAccessor accessor) : DelegatingHandl
       }
 
 
-      Console.WriteLine(JsonSerializer.Serialize(response));
 
       return response;
     }

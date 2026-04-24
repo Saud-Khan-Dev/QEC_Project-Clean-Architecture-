@@ -3004,139 +3004,127 @@ select.form-select:focus[b-b2jpmu8vmo] {
 /* Icon inclusions (Assumes you are using Bootstrap Icons) */
 /* If you don't have Bootstrap icons, you can remove the <i> tags in the Razor file or add the CDN to your index.html/App.razor */
 /* /Components/Pages/Home.razor.rz.scp.css */
-/* Container styling */
-.landing-wrapper[b-w6eyc6zx8y] {
+:root[b-w6eyc6zx8y] {
+    --primary-blue: #0061ff;
+    --bg-light: #f8f9fc;
+    --text-dark: #2d3436;
+    --border-color: #e9ecef;
+}
+
+.qec-light-wrapper[b-w6eyc6zx8y] {
+    background-color: var(--bg-light);
     min-height: 100vh;
-
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
 }
 
-/* Hero Section with a modern gradient */
-.hero-section[b-w6eyc6zx8y] {
-    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-    color: white;
-    padding: 80px 0;
-    margin-bottom: 40px;
-    border-bottom-left-radius: 50px;
-    border-bottom-right-radius: 50px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+/* Badge & Stat Pills */
+.badge-pill[b-w6eyc6zx8y] {
+    display: inline-block;
+    background: rgba(0, 97, 255, 0.1);
+    color: var(--primary-blue);
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
-.hero-section h1[b-w6eyc6zx8y] {
-    letter-spacing: -1px;
+.stat-pill[b-w6eyc6zx8y] {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
 }
 
-/* Custom Button */
-.btn-create-new[b-w6eyc6zx8y] {
-    background: rgba(255, 255, 255, 0.2);
-    border: 2px solid white;
-    color: white;
-    padding: 12px 24px;
-    border-radius: 30px;
+/* Section Label Tabs */
+.section-label[b-w6eyc6zx8y] {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.section-label span[b-w6eyc6zx8y] {
+    color: #b2bec3;
     font-weight: 600;
-    transition: all 0.3s ease;
-    margin-top: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
 }
 
-.btn-create-new:hover[b-w6eyc6zx8y] {
+.section-label span.active[b-w6eyc6zx8y] {
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--primary-blue);
+    padding-bottom: 8px;
+}
+
+/* Feature Cards */
+.feature-card[b-w6eyc6zx8y] {
     background: white;
-    color: #1e3a8a;
-    transform: translateY(-2px);
-}
-
-/* Organization Grid */
-.org-grid[b-w6eyc6zx8y] {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
-}
-
-/* Modern Card Styling */
-.org-card[b-w6eyc6zx8y] {
-    background: white;
+    border: 1px solid var(--border-color);
     border-radius: 20px;
     padding: 30px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid #eee;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.3s ease;
 }
 
-.org-card:hover[b-w6eyc6zx8y] {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    border-color: #3b82f6;
+.feature-card:hover[b-w6eyc6zx8y] {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border-color: var(--primary-blue);
 }
 
-/* Circle Icon for Organization */
-.org-icon[b-w6eyc6zx8y] {
-    width: 60px;
-    height: 60px;
-    background: #eff6ff;
-    color: #3b82f6;
-    font-size: 24px;
-    font-weight: bold;
+.feature-icon[b-w6eyc6zx8y] {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
+    font-size: 1.5rem;
     margin-bottom: 20px;
 }
 
-.org-card h3[b-w6eyc6zx8y] {
-    font-size: 1.25rem;
-    margin-bottom: 5px;
-    color: #1f2937;
-}
+/* Icon Colors */
+.bg-blue-light[b-w6eyc6zx8y] { background: #eef2ff; color: #4f46e5; }
+.bg-green-light[b-w6eyc6zx8y] { background: #f0fdf4; color: #16a34a; }
+.bg-orange-light[b-w6eyc6zx8y] { background: #fff7ed; color: #ea580c; }
+.bg-purple-light[b-w6eyc6zx8y] { background: #faf5ff; color: #9333ea; }
+.bg-red-light[b-w6eyc6zx8y] { background: #fef2f2; color: #dc2626; }
+.bg-teal-light[b-w6eyc6zx8y] { background: #f0fdfa; color: #0d9488; }
 
-.org-card code[b-w6eyc6zx8y] {
-    background: #f3f4f6;
-    color: #6b7280;
-    padding: 4px 10px;
-    border-radius: 6px;
-}
+.feature-card h5[b-w6eyc6zx8y] { font-weight: 700; margin-bottom: 12px; font-size: 1.1rem; }
+.feature-card p[b-w6eyc6zx8y] { font-size: 0.9rem; color: #636e72; line-height: 1.6; margin-bottom: 0; }
 
-.org-footer[b-w6eyc6zx8y] {
-    margin-top: 25px;
-    color: #3b82f6;
-    font-weight: 600;
-    font-size: 0.9rem;
+/* Organization Selection Cards */
+.org-selection-card[b-w6eyc6zx8y] {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px 20px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-/* Loading Spinner */
-.custom-spinner[b-w6eyc6zx8y] {
-    width: 50px;
-    height: 50px;
-    border: 5px solid #f3f3f3;
-    border-top: 5px solid #3b82f6;
-    border-radius: 50%;
-    animation: spin-b-w6eyc6zx8y 1s linear infinite;
-    margin: 40px auto;
+.org-selection-card:hover[b-w6eyc6zx8y] {
+    border-color: var(--primary-blue);
+    background: #f0f7ff;
 }
 
-@keyframes spin-b-w6eyc6zx8y {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Empty State */
-.empty-state[b-w6eyc6zx8y] {
-    text-align: center;
-    padding: 60px;
-}
-
-.empty-state img[b-w6eyc6zx8y] {
-    width: 150px;
-    margin-bottom: 20px;
-    opacity: 0.5;
+.org-avatar[b-w6eyc6zx8y] {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
 }
 /* /Components/Pages/Organization/Create/CreateOrganization.razor.rz.scp.css */
 /* Container Depth */
