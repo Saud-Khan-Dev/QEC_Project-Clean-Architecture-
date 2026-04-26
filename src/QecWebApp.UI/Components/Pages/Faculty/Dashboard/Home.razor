@@ -2,7 +2,9 @@
 @rendermode InteractiveServer
 @inject NavigationManager Nav
 
-<button @onclick="@(() => Nav.NavigateTo("/faculty/update-profile"))">Update Profile</button>
+<button class="btn-update-profile" @onclick="@(() => Nav.NavigateTo("/faculty/update-profile"))">
+    <i class="bi bi-person-gear me-2"></i> Update Profile
+</button>
 
 <div class="dashboard-wrapper container-fluid py-4 px-lg-5">
     <div class="row g-4">

@@ -81,3 +81,28 @@
 
 /* Indigo helper if not in standard Bootstrap */
 .text-indigo[b-cy474fjqsc] { color: #6610f2; }
+
+
+.btn-update-profile[b-cy474fjqsc] {
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-update-profile:hover[b-cy474fjqsc] {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-update-profile:active[b-cy474fjqsc] {
+    transform: translateY(0);
+}

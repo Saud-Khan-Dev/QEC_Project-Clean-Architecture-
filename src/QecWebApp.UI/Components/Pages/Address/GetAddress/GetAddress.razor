@@ -48,7 +48,7 @@
                             <i class="bi bi-map text-muted fs-1"></i>
                         </div>
                         <p class="text-muted">No address found for this organization.</p>
-                        <button class="btn btn-primary btn-sm rounded-pill px-4" @onclick="NavigateToEdit">
+                        <button class="btn btn-primary btn-sm rounded-pill px-4" @onclick="NavigateToAddAddress">
                             <i class="bi bi-plus-lg me-1"></i> Add Address
                         </button>
                     </div>
@@ -99,4 +99,11 @@
         // Note: Ensure your route for adding/editing is consistent
         Nav.NavigateTo($"/org/{OrganizationId}/address/edit");
     }
+
+    private void NavigateToAddAddress()
+    {
+        // Note: Ensure your route for adding/editing is consistent
+        Nav.NavigateTo($"/org/{OrganizationId}/address/manage");
+    }
 }
+
