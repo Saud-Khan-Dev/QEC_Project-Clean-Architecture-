@@ -16,9 +16,16 @@ public class McqAssessmentOnlineRepository
 
   public async Task<McqAssessmentOnline?> GetMcqAssessment(int organizationId, int assessmentId)
   {
+    var time = DateTime.Now;
+
     return await db.McqAssessmentOnlines
-      .Include(m=>m.McqQuestions)
-      .FirstOrDefaultAsync(m => m.OrganizationId == organizationId && m.AssessmentId == assessmentId);
+        .Include(m => m.McqQuestions)
+        .FirstOrDefaultAsync(m =>
+            m.OrganizationId == organizationId &&
+            m.AssessmentId == assessmentId &&
+            m.StartTimeUtc <= time &&
+            m.EndTimeUtc >= time
+        );
   }
 
   public async Task SaveChangesInMcqTableTask()

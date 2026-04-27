@@ -5,5 +5,5 @@ public enum Category
     Quiz,
     Assignment,
     MidTerm,
-    FinalTerm
+    FinalTerm,
 }

@@ -10,7 +10,6 @@ using Qec.Contract.ClassRequest.DTOs;
 
 namespace Qec.WebApi.Controllers
 {
-    [Authorize(Roles ="Student")]
     [Route("api/[controller]")]
     [ApiController]
     public class StudentController(IMediator mediator, IMapper mapper, ICurrentUser currentUser) : ControllerBase

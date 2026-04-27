@@ -15,8 +15,11 @@ public class AssessmentRepository(ApplicationDbContext db) : IAssessmentReposito
 
   public async Task<List<Assessment>> GetAllAssessmentsByClassId(int organizationId, int classId)
   {
+    var now = DateTime.Now;
     return await db.Assessments.Include(a => a.Class)
-      .Where(c => c.Class.Id == classId && c.Class.OrganizationId == organizationId).ToListAsync();
+      .Where(c => c.Class.Id == classId
+       && c.Class.OrganizationId == organizationId
+       ).ToListAsync();
   }
 
   public async Task<Assessment?> GetAssessmentsByClassId(int organizationId, int classId)

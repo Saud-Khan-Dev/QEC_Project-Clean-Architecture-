@@ -33,7 +33,7 @@ namespace Qec.WebApi.Controllers
         }
 
 
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Faculty")]
         [HttpGet("{classId}/all-assessments")]
         public async Task<IActionResult> GetAllAssessmentsByClassId([FromRoute] int classId)
         {

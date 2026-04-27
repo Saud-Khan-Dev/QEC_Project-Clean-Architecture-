@@ -9,7 +9,7 @@ public class McqSubmissionRepository(ApplicationDbContext db) : IMcqSubmissionRe
 {
   public async Task<bool> SubmitMcqs(McqSubmission mcqSubmission)
   {
-    var isSubmitted = await db.McqSubmissions.FirstOrDefaultAsync(s=>s.StudentId==mcqSubmission.StudentId && s.McqAssessmentOnlineId==mcqSubmission.McqAssessmentOnlineId);
+    var isSubmitted = await db.McqSubmissions.FirstOrDefaultAsync(s => s.StudentId == mcqSubmission.StudentId && s.McqAssessmentOnlineId == mcqSubmission.McqAssessmentOnlineId);
     if (isSubmitted != null)
     {
       return true;
