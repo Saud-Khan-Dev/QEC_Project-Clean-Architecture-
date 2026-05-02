@@ -93,7 +93,7 @@ public class FeedbackApi(HttpClient http, IBaseApi api) : IFeedbackApi
   {
     try
     {
-      var baseUrl = api.GetBaseUrl + $"/feedback/{organizationId}/submissions";
+      var baseUrl = api.GetBaseUrl + $"/feedback/submissions";
       var queryParams = new Dictionary<string, string?>()
       {
         ["sortByRating"] = sortByRating,
