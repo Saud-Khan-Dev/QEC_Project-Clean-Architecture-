@@ -40,7 +40,7 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
             newUser.OrganizationId,
             newUser.Name,
             newUser.Email,
-user.Role.ToString(),
+            user.Role.ToString(),
             token
             );
 

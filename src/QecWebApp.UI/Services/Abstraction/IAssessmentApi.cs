@@ -14,5 +14,8 @@ public interface IAssessmentApi
     Task<ApiResult<bool>> UploadMarks(UploadMarksRequest request);
     Task<ApiResult<bool>> SubmitMcqs(McqSubmissionRequest request);
     Task<ApiResult<List<McqModel>>> GenerateMcqsWithAi(CreateMcqsWithAiRequest request);
+    Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssignmentsByClassId(int classId);
+    Task<ApiResult<bool>> SubmitAssignment(SubmitAssignmentRequest request);
+
 
 }

@@ -46,7 +46,7 @@
                     <label class="form-label fw-semibold">Document Attachment</label>
                     <div class="upload-zone">
                         <InputFile OnChange="HandleFileChange" class="form-control" id="fileInput" />
-                        <small class="text-muted mt-2 d-block">Allowed: .jpg, .png, .pdf (Max 5MB)</small>
+                        <small class="text-muted mt-2 d-block">Allowed: .jpg, .png (Max 5MB)</small>
                     </div>
                     <ValidationMessage For="@(() => _submitDocumentModel.FileName)" class="text-danger mt-1" />
                 </div>
@@ -97,7 +97,7 @@
 
     private SubmitDocumentModel _submitDocumentModel = new();
     private Dictionary<int, string> _keywordValues = new();
-    
+
     // Changed to hold a list of templates and the currently selected one
     private List<DocumentTemplateResponseModel> _templates = new();
     private DocumentTemplateResponseModel _selectedTemplate;
@@ -144,7 +144,7 @@
     {
         _selectedTemplate = template;
         _submitDocumentModel = new SubmitDocumentModel { DocumentTemplateId = template.Id };
-        
+
         // Reset and rebuild the dictionary for the newly selected template's keywords
         _keywordValues.Clear();
         if (template.Keywords != null)
@@ -165,10 +165,13 @@
         _submitDocumentModel.FileBuffer = ms.ToArray();
         _submitDocumentModel.FileName = file.Name;
         _submitDocumentModel.ContentType = file.ContentType;
+
+        
     }
 
     protected async Task Submit()
     {
+        
         // Basic validation: ensure a file was uploaded
         if (_submitDocumentModel.FileBuffer == null || _submitDocumentModel.FileBuffer.Length == 0)
         {
@@ -185,7 +188,7 @@
             _submitDocumentModel.UserKeywords = _keywordValues;
             var request = Mapper.Map<SubmitDocumentRequest>(_submitDocumentModel);
             var result = await DocumentApi.SubmitDocument(request);
-
+            Console.WriteLine(JsonSerializer.Serialize(request));
             if (result.IsSuccess)
             {
                 _isError = false;

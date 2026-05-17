@@ -105,6 +105,30 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
+  public async Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssignmentsByClassId(int classId)
+  {
+    try
+    {
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/assignments/{classId}");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<AssessmentResponseModel>>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<AssessmentResponseModel>>>() ?? ApiResult<List<AssessmentResponseModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<AssessmentResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<AssessmentResponseModel>>.Error("An unexpected error occurred");
+    }
+  }
+
   public async Task<ApiResult<McqAssessmentResponseModel>> GetAssessmentMcqs(int assessmentId)
   {
     try
@@ -130,7 +154,7 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<List<GetStudentMarksModel>>> GetStudentMarks( int studentId, int classId)
+  public async Task<ApiResult<List<GetStudentMarksModel>>> GetStudentMarks(int studentId, int classId)
   {
     try
     {
@@ -151,6 +175,31 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     catch (Exception)
     {
       return ApiResult<List<GetStudentMarksModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<bool>> SubmitAssignment(SubmitAssignmentRequest request)
+  {
+    try
+    {
+
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/assessment/assignment/submit", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return data;
+
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<bool>.Error("An unexpected error occurred");
     }
   }
 

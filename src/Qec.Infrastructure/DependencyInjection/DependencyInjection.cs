@@ -54,48 +54,50 @@ namespace Qec.Infrastructure.DependencyInjection;
 
 public static class DependencyInjection
 {
- public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
- {
-  services.AddDbContext<ApplicationDbContext>(options =>
-     {
-      options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
-     });
-  services.AddHttpClient();
-  services.AddScoped<IUserRepository, UserRepository>();
-  services.AddScoped<IOrganizationRepository, OrganizationRepository>();
-  services.AddScoped<IClassRepository, ClassRepository>();
-  services.AddScoped<ICourseRepository, CourseRepository>();
-  services.AddScoped<IStudentRequestRepository, StudentRequestRepository>();
-  services.AddScoped<IStudentEnrollmentInClass, StudentEnrollmentInClassRepository>();
-  services.AddScoped<ITeachingAssignmentsRepository, TeachingAssignmentsRepository>();
-  services.AddScoped<IAssessmentRepository, AssessmentRepository>();
-  services.AddScoped<IStudentAssessmentRepository, StudentAssessmentRepository>();
-  services.AddScoped<IFeedbackRepository, FeedbackRepository>();
-  services.AddScoped<IFeedbackSubmissionRepository, FeedbackSubmissionRepository>();
-  services.AddScoped<IMcqAssessmentOnlineRepository, McqAssessmentOnlineRepository>();
-  services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
-  services.AddScoped<IDocumentTemplateRepository, DocumentTemplateRepository>();
-  services.AddScoped<IAddressRepository, AddressRepository>();
-  services.AddScoped<IDocumentSubmittedRepository, DocumentSubmittedRepository>();
-  services.AddScoped<IFileStorageService, FileStorageService>();
-  services.AddScoped<IOcrService, OcrService>();
-  services.AddScoped<IFileExtractionService, FileExtraction>();
-  services.AddScoped<IAiService, Ai>();
-  services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
+   public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+   {
+      services.AddDbContext<ApplicationDbContext>(options =>
+         {
+            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+         });
+      services.AddHttpClient();
+      services.AddScoped<IUserRepository, UserRepository>();
+      services.AddScoped<IOrganizationRepository, OrganizationRepository>();
+      services.AddScoped<IClassRepository, ClassRepository>();
+      services.AddScoped<ICourseRepository, CourseRepository>();
+      services.AddScoped<IStudentRequestRepository, StudentRequestRepository>();
+      services.AddScoped<IStudentEnrollmentInClass, StudentEnrollmentInClassRepository>();
+      services.AddScoped<ITeachingAssignmentsRepository, TeachingAssignmentsRepository>();
+      services.AddScoped<IAssessmentRepository, AssessmentRepository>();
+      services.AddScoped<IStudentAssessmentRepository, StudentAssessmentRepository>();
+      services.AddScoped<IFeedbackRepository, FeedbackRepository>();
+      services.AddScoped<IFeedbackSubmissionRepository, FeedbackSubmissionRepository>();
+      services.AddScoped<IMcqAssessmentOnlineRepository, McqAssessmentOnlineRepository>();
+      services.AddScoped<IMcqSubmissionRepository, McqSubmissionRepository>();
+      services.AddScoped<IDocumentTemplateRepository, DocumentTemplateRepository>();
+      services.AddScoped<IAddressRepository, AddressRepository>();
+      services.AddScoped<IDocumentSubmittedRepository, DocumentSubmittedRepository>();
+      services.AddScoped<IFileStorageService, FileStorageService>();
+      services.AddScoped<IOcrService, OcrService>();
+      services.AddScoped<IFileExtractionService, FileExtraction>();
+      services.AddScoped<IAiService, Ai>();
+      services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
+      services.AddScoped<IAssignmentTemplateRepository, AssignmentTemplateRepository>();
+      services.AddScoped<IAssignmentSubmissionRepository, AssignmentSubmissionRepository>();
 
 
 
 
-  //Configuration
-  services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
-  services.Configure<AiSettings>(configuration.GetSection(AiSettings.SectionName));
+      //Configuration
+      services.Configure<JwtSetting>(configuration.GetSection(JwtSetting.SectionName));
+      services.Configure<AiSettings>(configuration.GetSection(AiSettings.SectionName));
 
 
 
-  //JWT Section
-  services.AddSingleton<IJwtToken, JwtToken>();
-  services.AddSingleton<IPasswordHasher, PasswordHasher>();
-  return services;
- }
+      //JWT Section
+      services.AddSingleton<IJwtToken, JwtToken>();
+      services.AddSingleton<IPasswordHasher, PasswordHasher>();
+      return services;
+   }
 
 }

@@ -23,7 +23,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<Feedback> Feedbacks { get; set; } = null!;
   public DbSet<FeedbackQuestions> FeedbackQuestions { get; set; } = null!;
   public DbSet<FeedbackQuestionAnswers> SubmittedFeedbackAnswers { get; set; } = null!;
-
   public DbSet<FeedbackSubmission> FeedbackSubmissions { get; set; } = null!;
   public DbSet<McqAssessmentOnline> McqAssessmentOnlines { get; set; } = null!;
   public DbSet<McqQuestion> McqQuestions { get; set; } = null!;
@@ -34,6 +33,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
   public DbSet<Address> Addresses { get; set; } = null!;
   public DbSet<DocumentSubmitted> DocumentSubmitteds { get; set; } = null!;
   public DbSet<StudyMaterial> StudyMaterials { get; set; } = null!;
+  public DbSet<AssignmentTemplate> AssignmentTemplates { get; set; } = null!;
+  public DbSet<AssignmentSubmission> AssignmentSubmissions { get; set; } = null!;
+
 
 
 
@@ -65,6 +67,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     modelBuilder.ApplyConfiguration(new StudyMaterialConfiguration());
     modelBuilder.ApplyConfiguration(new FeedbackQuestionsConfiguration());
     modelBuilder.ApplyConfiguration(new FeedbackAnswersConfiguration());
+    modelBuilder.ApplyConfiguration(new AssignmentTemplateConfiguration());
+    modelBuilder.ApplyConfiguration(new AssignmentSubmissionConfiguration());
+
+
 
   }
 }

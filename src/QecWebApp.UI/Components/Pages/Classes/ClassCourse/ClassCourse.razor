@@ -1,5 +1,4 @@
 @page "/organization/{OrganizationId:int}/{StudentId:int}/class/{ClassId:int}"
-@using System.Text.Json
 @rendermode InteractiveServer
 @inject ICourseApi CourseApi
 @inject IClassApi ClassApi
@@ -69,6 +68,16 @@
                             <div>
                                 <h6 class="mb-0">Study Material</h6>
                                 <small class="text-muted" style="font-size: 0.7rem;">Slides & Notes</small>
+                            </div>
+                        </div>
+                        <div class="action-card small-card"
+                             @onclick="@(() => Nav.NavigateTo($"/{ClassId}/assignments"))">
+                            <div class="icon-box-sm bg-info bg-opacity-10 text-info">
+                                <i class="bi bi-book-half"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Assignments</h6>
+                                <small class="text-muted" style="font-size: 0.7rem;">Get or Upload the Assignments</small>
                             </div>
                         </div>
                     </div>

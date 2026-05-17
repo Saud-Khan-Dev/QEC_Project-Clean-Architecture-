@@ -22,6 +22,52 @@ namespace Qec.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AssignmentSubmission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssignmentTemplateId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SimilarityScore")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SubmittedById")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignmentTemplateId");
+
+                    b.ToTable("AssignmentSubmissions");
+                });
+
+            modelBuilder.Entity("AssignmentTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssessmentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RelatedContentQuestions")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssessmentId");
+
+                    b.ToTable("AssignmentTemplates");
+                });
+
             modelBuilder.Entity("FeedbackQuestionAnswers", b =>
                 {
                     b.Property<int>("Id")
@@ -828,6 +874,28 @@ namespace Qec.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("AssignmentSubmission", b =>
+                {
+                    b.HasOne("AssignmentTemplate", "AssignmentTemplate")
+                        .WithMany()
+                        .HasForeignKey("AssignmentTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AssignmentTemplate");
+                });
+
+            modelBuilder.Entity("AssignmentTemplate", b =>
+                {
+                    b.HasOne("Qec.Domain.Entities.cs.Assessment", "Assessment")
+                        .WithMany("AssignmentTemplates")
+                        .HasForeignKey("AssessmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Assessment");
+                });
+
             modelBuilder.Entity("FeedbackQuestionAnswers", b =>
                 {
                     b.HasOne("FeedbackQuestions", null)
@@ -1085,6 +1153,8 @@ namespace Qec.Infrastructure.Migrations
 
             modelBuilder.Entity("Qec.Domain.Entities.cs.Assessment", b =>
                 {
+                    b.Navigation("AssignmentTemplates");
+
                     b.Navigation("McqAssessmentOnline");
 
                     b.Navigation("StudentAssessments");

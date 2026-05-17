@@ -129,6 +129,42 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
         }
 
+
+        /// Assignment Portion 
+        [Authorize(Roles = "Student")]
+        [HttpPost("assignment/submit")]
+        public async Task<IActionResult> SubmitAssigment([FromBody] SubmitAssignmentRequest request)
+        {
+            var organizationId = currentUser.OrganizationId;
+            var userId = currentUser.CurrentUserId;
+
+            var data = new SubmitAssignmentDto(
+                organizationId,
+                userId,
+                request.FileBuffer,
+                request.AssessmentId
+            );
+            var result = await mediator.Send(new SubmitAssignmentCommand(data));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+        [Authorize(Roles = "Student,Faculty")]
+        [HttpGet("assignments/{classId}")]
+        public async Task<IActionResult> GetAssigments([FromRoute] int classId)
+        {
+            var organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetAllAssignmentByClassIdQuery(organizationId, classId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+
     }
 
 }

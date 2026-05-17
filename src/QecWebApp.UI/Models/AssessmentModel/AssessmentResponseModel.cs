@@ -1,4 +1,3 @@
-using QecWebApp.UI.Models.Shared;
 using QecWebApp.UI.Models.Shared.AssessmentsEnum;
 
 namespace QecWebApp.UI.Models.AssessmentModel;

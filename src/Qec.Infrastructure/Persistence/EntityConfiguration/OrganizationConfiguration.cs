@@ -17,6 +17,7 @@ public class OrganizationConfiguration : IEntityTypeConfiguration<Organization>
 
     builder.HasMany(o => o.Users)
       .WithOne(u => u.Organization)
-      .HasForeignKey(u => u.OrganizationId);
+      .HasForeignKey(u => u.OrganizationId)
+      ;
   }
 }

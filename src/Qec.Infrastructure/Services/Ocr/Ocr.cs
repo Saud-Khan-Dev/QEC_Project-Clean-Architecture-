@@ -39,8 +39,4 @@ public class OcrService : IOcrService
                 File.Delete(tempImagePath);
         }
     }
-
-
-
-
 }

@@ -785,6 +785,30 @@ main[b-v7p31fhgpr] {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.btn-update-profile[b-s9xno7wyry] {
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-update-profile:hover[b-s9xno7wyry] {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-update-profile:active[b-s9xno7wyry] {
+    transform: translateY(0);
+}
 /* /Components/Pages/Admin/UpdateProfile/UpdateProfile.razor.rz.scp.css */
 /* UpdateProfile.razor.css */
 
@@ -836,6 +860,63 @@ main[b-v7p31fhgpr] {
 
 .custom-submit-btn:active:not(:disabled)[b-sudgut4ith] {
     transform: translateY(0);
+}
+/* /Components/Pages/Assessment/Assignment/Assignment.razor.rz.scp.css */
+.assignment-wrapper[b-8o21an3tip] {
+    max-width: 750px;
+    margin: auto;
+}
+
+.page-title[b-8o21an3tip] {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.page-subtitle[b-8o21an3tip] {
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+.custom-card[b-8o21an3tip] {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover[b-8o21an3tip] {
+    transform: translateY(-2px);
+}
+
+.card-body[b-8o21an3tip] {
+    padding: 2rem;
+}
+
+.custom-select[b-8o21an3tip] {
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+}
+
+.custom-file-input[b-8o21an3tip] {
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.upload-success[b-8o21an3tip] {
+    background: #e9f7ef;
+    color: #198754;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.submit-btn[b-8o21an3tip] {
+    height: 56px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
 }
 /* /Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor.rz.scp.css */
 .max-w-1200[b-s7mp6x1ngz] {
@@ -3738,6 +3819,30 @@ select.form-select:focus[b-b2jpmu8vmo] {
 .stats-box[b-3ytcq3wt23] {
     background: white;
     border-left: 4px solid #0d6efd;
+}
+
+.btn-update-profile[b-3ytcq3wt23] {
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-update-profile:hover[b-3ytcq3wt23] {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-update-profile:active[b-3ytcq3wt23] {
+    transform: translateY(0);
 }
 /* /Components/Pages/Student/EnrolledClassCard/EnrolledClassCard.razor.rz.scp.css */
 .enrolled-class-card[b-gku6l9snvz] {

@@ -13,6 +13,8 @@ public class AssessmentConfig : IRegister
     config.NewConfig<CreateOnlineAssessmentMcqModel, CreateOnlineAssessmentMcqRequest>();
     config.NewConfig<SubmitMcqModel, McqSubmissionRequest>();
     config.NewConfig<CreateMcqsWithAiModel, CreateMcqsWithAiRequest>();
+    config.NewConfig<SubmitAssignmentModel, SubmitAssignmentRequest>();
+
 
 
   }

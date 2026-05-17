@@ -89,5 +89,84 @@ Rules:
 
         return mcqs ?? new List<AiMcqResponseDto>();
     }
+
+    public async Task<int> GetTheSimilarityScoreOfAssignment(string assignmentContent, string relatedQuestionsToAssignment)
+    {
+        var systemPrompt = $@"
+You are an academic assignment evaluator.
+
+Your task is to compare:
+
+1. The assignment question/topic
+2. The student's submitted assignment content
+
+You must determine how relevant and semantically similar the submitted assignment is to the assignment question.
+
+Scoring Rules:
+- Return an INTEGER score ONLY from 0 to 100.
+- 100 means the assignment perfectly answers the question.
+- 0 means completely unrelated.
+- Consider:
+  - topic relevance
+  - semantic meaning
+  - correctness
+  - completeness
+  - contextual alignment
+- Ignore grammar mistakes and spelling mistakes unless they change meaning.
+- Do NOT explain anything.
+- Do NOT return JSON.
+- Do NOT return markdown.
+- Do NOT return text.
+- Output ONLY a single integer.
+
+Assignment Question:
+{relatedQuestionsToAssignment}
+";
+        var requestBody = new
+        {
+            model = options.Value.ModelName,
+            messages = new[]
+     {
+        new
+        {
+            role = "system",
+            content = systemPrompt
+        },
+        new
+        {
+            role = "user",
+            content = assignmentContent
+        }
+    },
+            temperature = 0.1
+        };
+
+        var request = new HttpRequestMessage(HttpMethod.Post, options.Value.BaseUrl);
+
+        request.Headers.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", options.Value.Key);
+
+        request.Content = JsonContent.Create(requestBody);
+        
+        var response = await http.SendAsync(request);
+
+        var result = await response.Content.ReadAsStringAsync();
+
+        var json = JsonDocument.Parse(result);
+
+        var content =
+            json.RootElement
+                .GetProperty("choices")[0]
+                .GetProperty("message")
+                .GetProperty("content")
+                .GetString();
+
+        if (!int.TryParse(content?.Trim(), out int score))
+        {
+            throw new Exception("Invalid similarity score returned from AI.");
+        }
+
+        return Math.Clamp(score, 0, 100);
+    }
 }
 

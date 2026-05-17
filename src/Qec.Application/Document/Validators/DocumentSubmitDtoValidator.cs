@@ -23,7 +23,7 @@ public class DocumentSubmitDtoValidator : AbstractValidator<SubmitDocumentDto>
         if (string.IsNullOrWhiteSpace(filePath))
             return false;
 
-        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png",".pdf" };
 
         var extension = Path.GetExtension(filePath).ToLower();
 

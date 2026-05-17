@@ -78,6 +78,10 @@ build_metadata.AdditionalFiles.CssScope = b-s9xno7wyry
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbi9VcGRhdGVQcm9maWxlL1VwZGF0ZVByb2ZpbGUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-sudgut4ith
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/Assignment/Assignment.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0Fzc2lnbm1lbnQvQXNzaWdubWVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-8o21an3tip
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Assessment/CreateOnlineMcqAssessment/CreateOnlineMcqAssessment.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L0NyZWF0ZU9ubGluZU1jcUFzc2Vzc21lbnQvQ3JlYXRlT25saW5lTWNxQXNzZXNzbWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-s7mp6x1ngz

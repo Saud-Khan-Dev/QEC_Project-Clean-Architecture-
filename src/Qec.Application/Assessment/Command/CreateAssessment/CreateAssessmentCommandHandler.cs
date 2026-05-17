@@ -1,5 +1,6 @@
 using MediatR;
 using Qec.Application.Common.Result;
+using Qec.Domain.Enums.Assessment;
 using Qec.Domain.Repository.IAssessmentRepository;
 using Qec.Domain.Repository.IClassRepository;
 using Qec.Domain.Repository.IOrganizationRepository;
@@ -31,6 +32,12 @@ public class CreateAssessmentCommandHandler(IClassRepository classRepository, IO
     }
 
     var assessment = new Domain.Entities.cs.Assessment(request.Dto.AssessmentTitle, classId.Id, request.Dto.BaseMarks, user.Faculty.Id, request.Dto.Category);
+
+    if (request.Dto.Category.Equals(Category.Assignment) && !string.IsNullOrWhiteSpace(request.Dto.AssignmentTemplateQuestions))
+    {
+      var assignment = new AssignmentTemplate(request.Dto.AssignmentTemplateQuestions);
+      assessment.AddAssignmentTemplate(assignment, Category.Assignment);
+    }
 
     var result = await assessmentRepository.CreateAssessment(assessment);
     if (result == null)

@@ -7,10 +7,10 @@
 
 
 
-        <div class=" dashboard-wrapper container-fluid py-4 px-lg-5">
-<div class="row g-4">
-    
+<div class=" dashboard-wrapper container-fluid py-4 px-lg-5">
+    <div class="row g-4">
 
+    
         <div class="col-lg-4 col-xl-3">
             <div class="sticky-sidebar">
                 <div class="info-card p-4 rounded-4 shadow-sm bg-white border">
@@ -49,12 +49,12 @@
                             @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/all-class"))">
                         <i class="bi bi-arrow-left me-1"></i> Cancel & Go Back
                     </button>
-                        <button
-                            class="btn btn-indigo w-100 rounded-pill py-2 shadow-sm mb-3 d-flex align-items-center justify-content-center"
-                            @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))">
-                            <i class="bi bi-list-check fs-5 me-2"></i>
-                            <span>Switch to Online MCQs</span>
-                        </button>
+                    <button
+                        class="btn btn-indigo w-100 rounded-pill py-2 shadow-sm mb-3 d-flex align-items-center justify-content-center"
+                        @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/faculty/{FacultyId}/assessment/create/mcqs"))">
+                        <i class="bi bi-list-check fs-5 me-2"></i>
+                        <span>Switch to Online MCQs</span>
+                    </button>
                 </div>
             </div>
 
@@ -65,7 +65,8 @@
                     {
                         <div class="alert @_statusClass alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4"
                              role="alert">
-                            <i class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
+                            <i
+                            class="bi @(_statusClass.Contains("success") ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-2"></i>
                             @_statusMessage
                             <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
                         </div>
@@ -106,55 +107,69 @@
                                                            class="text-danger extra-small mt-1" />
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <label class="form-label fw-bold small">Category</label>
-                                        <InputSelect @bind-Value="_assessment.Category" class="form-select rounded-3 py-2">
-                                            @foreach (var category in Enum.GetValues<AssessmentCategory>())
-                                            {
-                                                <option value="@category">@category</option>
-                                            }
-                                        </InputSelect>
-                                        <ValidationMessage For="@(() => _assessment.Category)"
-                                                           class="text-danger extra-small mt-1" />
-                                    </div>
 
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-bold small">Total Marks (Weightage)</label>
-                                        <div class="input-group">
-                                            <span class="input-group-text bg-light border-end-0"><i
-                                                class="bi bi-award"></i></span>
-                                                <InputNumber @bind-Value="_assessment.BaseMarks"
-                                                             class="form-control rounded-end-3 border-start-0 py-2" placeholder="0" />
+                                    @if (_assessment.Category == AssessmentCategory.Assignment)
+                                    {
+                                        <div class="col-md-8">
+                                            <label class="form-label fw-bold small">Assignment Questions That Realted Content
+                                                Must be Present in Student Uploaded Assignment</label>
+                                                <InputText @bind-Value="_assessment.AssignmentTemplateQuestions"
+                                                           class="form-control rounded-3 py-2"
+                                                           placeholder="e.g., Ai Application at least 5" />
+                                    
                                             </div>
-                                            <ValidationMessage For="@(() => _assessment.BaseMarks)"
+
+                                        }
+
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold small">Category</label>
+                                            <InputSelect @bind-Value="_assessment.Category" class="form-select rounded-3 py-2">
+                                                @foreach (var category in Enum.GetValues<AssessmentCategory>())
+                                                {
+                                                    <option value="@category">@category</option>
+                                                }
+                                            </InputSelect>
+                                            <ValidationMessage For="@(() => _assessment.Category)"
                                                                class="text-danger extra-small mt-1" />
                                         </div>
 
-                                        <div class="col-12 mt-5">
-                                            <button type="submit"
-                                                    class="btn btn-primary px-5 py-2 rounded-pill shadow-sm hover-lift"
-                                                    disabled="@_isSubmitting">
-                                                @if (_isSubmitting)
-                                                {
-                                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                                                    <span>Creating...</span>
-                                                }
-                                                else
-                                                {
-                                                    <i class="bi bi-cloud-arrow-up me-2"></i>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold small">Total Marks (Weightage)</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light border-end-0"><i
+                                                    class="bi bi-award"></i></span>
+                                                    <InputNumber @bind-Value="_assessment.BaseMarks"
+                                                                 class="form-control rounded-end-3 border-start-0 py-2" placeholder="0" />
+                                                </div>
+                                                <ValidationMessage For="@(() => _assessment.BaseMarks)"
+                                                                   class="text-danger extra-small mt-1" />
+                                            </div>
 
-                                                    <span>Publish Assessment</span>
-                                                }
-                                            </button>
+                                            <div class="col-12 mt-5">
+                                                <button type="submit"
+                                                        class="btn btn-primary px-5 py-2 rounded-pill shadow-sm hover-lift"
+                                                        disabled="@_isSubmitting">
+                                                    @if (_isSubmitting)
+                                                    {
+                                                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                                        <span>Creating...</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="bi bi-cloud-arrow-up me-2"></i>
+
+                                                        <span>Publish Assessment</span>
+                                                    }
+                                                </button>
+                                            </div>
                                         </div>
-                                    </div>
-                                </EditForm>
+                                    </EditForm>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
 @code {
     [Parameter] public int OrganizationId { get; set; }
