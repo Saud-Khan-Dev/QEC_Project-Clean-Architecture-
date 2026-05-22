@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.ICurrentUser;
 using Qec.Application.Common.Result;
 using Qec.Domain.Entities.cs;
 using Qec.Domain.Repository.IAssessmentRepository;
@@ -12,13 +13,14 @@ public class UploadMarksCommandHandler(
     IStudentAssessmentRepository studentAssessmentRepository,
     IAssessmentRepository assessmentRepository,
     IOrganizationRepository organizationRepository,
-    IClassRepository classRepository
+    IClassRepository classRepository,
+    ICurrentUser currentUser
 ) : IRequestHandler<UploadMarksCommand, Result<bool>>
 {
   public async Task<Result<bool>> Handle(UploadMarksCommand request, CancellationToken cancellationToken)
   {
-
-    var organization = await organizationRepository.GetOrganizationById(request.Dto.OrganizationId);
+    int organizationId = currentUser.OrganizationId;
+    var organization = await organizationRepository.GetOrganizationById(organizationId);
     if (organization == null)
       return Result<bool>.Error("No organization found");
 
@@ -37,24 +39,25 @@ public class UploadMarksCommandHandler(
       var isExist =
         await studentAssessmentRepository.IsStudentAssessmentExist(request.Dto.AssessmentId, mark.StudentId);
 
-      if (!isExist)
+      if (isExist)
       {
-        await studentAssessmentRepository.UpdateMarks(request.Dto.AssessmentId, mark.StudentId, mark.ObtainedMarks);
+        await studentAssessmentRepository.UpdateMarks(
+            request.Dto.AssessmentId,
+            mark.StudentId,
+            mark.ObtainedMarks);
       }
       else
       {
         var studentAssessment = new StudentAssessment(
-         mark.StudentId,
-         request.Dto.AssessmentId,
-         mark.ObtainedMarks
-     );
+            mark.StudentId,
+            request.Dto.AssessmentId,
+            mark.ObtainedMarks
+        );
 
         studentAssessments.Add(studentAssessment);
       }
 
     }
-
-
 
     await studentAssessmentRepository.UploadStudentMarks(studentAssessments);
 

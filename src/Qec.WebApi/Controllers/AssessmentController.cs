@@ -50,6 +50,7 @@ namespace Qec.WebApi.Controllers
         [HttpPost("upload-marks")]
         public async Task<IActionResult> UploadMarks([FromBody] UploadMarksRequest request)
         {
+            
             var command = mapper.Map<UploadMarksCommand>(request);
             var result = await mediator.Send(command);
             if (!result.IsSuccess)
@@ -157,6 +158,19 @@ namespace Qec.WebApi.Controllers
         {
             var organizationId = currentUser.OrganizationId;
             var result = await mediator.Send(new GetAllAssignmentByClassIdQuery(organizationId, classId));
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
+
+        [Authorize(Roles = "Faculty")]
+        [HttpGet("assignment/submissions/{classId}")]
+        public async Task<IActionResult> GetSubmittedAssigments([FromRoute] int classId)
+        {
+            var organizationId = currentUser.OrganizationId;
+            var result = await mediator.Send(new GetSubmittedAssignmentsQuery(organizationId, classId));
             if (!result.IsSuccess)
             {
                 return BadRequest(result.Message);

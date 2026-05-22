@@ -78,8 +78,8 @@
             @foreach (var assignment in _assessmentResponseModel)
             {
               <option value="@assignment.Id">
-                @assignment.AssessmentTitle
-                (Marks: @assignment.BaseMarks)
+                @assignment.Assessment.AssessmentTitle
+                (Marks: @assignment.Assessment.BaseMarks)
               </option>
             }
 
@@ -146,7 +146,7 @@
   public int ClassId { get; set; }
   private string? _successMessage;
   private string? _errorMessage;
-  private List<AssessmentResponseModel> _assessmentResponseModel = new();
+  private List<AssignmentResponseModel> _assessmentResponseModel = new();
 
   private SubmitAssignmentModel _submitModel = new();
 

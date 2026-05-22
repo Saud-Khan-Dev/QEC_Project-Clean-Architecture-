@@ -2,7 +2,7 @@ namespace Qec.Domain.Entities.cs;
 
 public class StudentAssessment
 {
-  public StudentAssessment(int studentId, int assessmentId, int obtainedMarks)
+  public StudentAssessment(int studentId, int assessmentId, double obtainedMarks)
   {
     AssessmentId = assessmentId;
     ObtainedMarks = obtainedMarks;
@@ -16,6 +16,6 @@ public class StudentAssessment
   public Student Student { get; set; } = null!;
   public int AssessmentId { get; set; }
   public Assessment Assessment { get; set; } = null!;
-  public int ObtainedMarks { get; set; }
+  public double ObtainedMarks { get; set; }
 
 }

@@ -7,9 +7,7 @@ public class UploadMarksDtoValidator : AbstractValidator<UploadMarksCommand>
 {
     public UploadMarksDtoValidator()
     {
-        RuleFor(x => x.Dto.OrganizationId)
-            .GreaterThan(0)
-            .WithMessage("OrganizationId must be greater than 0.");
+
 
         RuleFor(x => x.Dto.ClassId)
             .GreaterThan(0)

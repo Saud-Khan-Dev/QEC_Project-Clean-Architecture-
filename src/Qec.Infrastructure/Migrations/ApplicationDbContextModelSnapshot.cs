@@ -33,8 +33,8 @@ namespace Qec.Infrastructure.Migrations
                     b.Property<int>("AssignmentTemplateId")
                         .HasColumnType("int");
 
-                    b.Property<int>("SimilarityScore")
-                        .HasColumnType("int");
+                    b.Property<double>("SimilarityScore")
+                        .HasColumnType("float");
 
                     b.Property<int>("SubmittedById")
                         .HasColumnType("int");
@@ -686,8 +686,8 @@ namespace Qec.Infrastructure.Migrations
                     b.Property<int>("AssessmentId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ObtainedMarks")
-                        .HasColumnType("int");
+                    b.Property<double>("ObtainedMarks")
+                        .HasColumnType("float");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("int");

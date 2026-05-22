@@ -15,5 +15,9 @@ public class AssessmentConfig : IRegister
       .Map(des => des.ObtainedMarks, src => src.ObtainedMarks)
       .Map(des => des.Assessment.AssessmentTitle, src => src.Assessment.AssessmentTitle);
 
+    config.NewConfig<AssignmentSubmission, SubmittedAssignmentsResponseDto>();
+    config.NewConfig<AssignmentResponseDto, AssignmentTemplate>()
+
+;
   }
 }

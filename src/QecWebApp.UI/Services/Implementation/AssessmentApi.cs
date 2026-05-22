@@ -105,7 +105,7 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     }
   }
 
-  public async Task<ApiResult<List<AssessmentResponseModel>>> GetAllAssignmentsByClassId(int classId)
+  public async Task<ApiResult<List<AssignmentResponseModel>>> GetAllAssignmentsByClassId(int classId)
   {
     try
     {
@@ -113,19 +113,19 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<List<AssessmentResponseModel>>.Error(message);
+        return ApiResult<List<AssignmentResponseModel>>.Error(message);
       }
 
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<AssessmentResponseModel>>>() ?? ApiResult<List<AssessmentResponseModel>>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<AssignmentResponseModel>>>() ?? ApiResult<List<AssignmentResponseModel>>.Error("Empty Response from server");
       return data;
     }
     catch (HttpRequestException)
     {
-      return ApiResult<List<AssessmentResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+      return ApiResult<List<AssignmentResponseModel>>.Error("Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<List<AssessmentResponseModel>>.Error("An unexpected error occurred");
+      return ApiResult<List<AssignmentResponseModel>>.Error("An unexpected error occurred");
     }
   }
 
@@ -175,6 +175,30 @@ public class AssessmentApi(HttpClient http, IBaseApi api) : IAssessmentApi
     catch (Exception)
     {
       return ApiResult<List<GetStudentMarksModel>>.Error("An unexpected error occurred");
+    }
+  }
+
+  public async Task<ApiResult<List<SubmittedAssignmentsResponseModel>>> GetSubmittedAssignmets(int classId)
+  {
+    try
+    {
+      var response = await http.GetAsync(api.GetBaseUrl + $"/assessment/assignment/submissions/{classId}");
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<List<SubmittedAssignmentsResponseModel>>.Error(message);
+      }
+
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<List<SubmittedAssignmentsResponseModel>>>() ?? ApiResult<List<SubmittedAssignmentsResponseModel>>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<List<SubmittedAssignmentsResponseModel>>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<List<SubmittedAssignmentsResponseModel>>.Error("An unexpected error occurred");
     }
   }
 

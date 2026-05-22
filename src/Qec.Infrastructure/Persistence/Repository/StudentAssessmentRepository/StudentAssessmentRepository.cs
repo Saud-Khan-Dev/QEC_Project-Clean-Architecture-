@@ -17,7 +17,7 @@ public class StudentAssessmentRepository(ApplicationDbContext db) : IStudentAsse
     await db.SaveChangesAsync();
   }
 
-  public async Task UpdateMarks(int assessmentId, int studentId, int obtainedMarks)
+  public async Task UpdateMarks(int assessmentId, int studentId, double obtainedMarks)
   {
     var existing = await db.StudentAssessments.FirstOrDefaultAsync(s =>
       s.AssessmentId == assessmentId && s.StudentId == studentId);
@@ -28,16 +28,13 @@ public class StudentAssessmentRepository(ApplicationDbContext db) : IStudentAsse
     }
   }
 
-  public async Task<bool> IsStudentAssessmentExist(int assessmentId, int studentId)
+  public async Task<bool> IsStudentAssessmentExist(
+      int assessmentId,
+      int studentId)
   {
-    var existing = await db.StudentAssessments.FirstOrDefaultAsync(s =>
-      s.AssessmentId == assessmentId && s.StudentId == studentId);
-    if (existing == null)
-    {
-      return true;
-    }
-
-    return false;
+    return await db.StudentAssessments.AnyAsync(s =>
+        s.AssessmentId == assessmentId &&
+        s.StudentId == studentId);
   }
 
   public async Task<List<StudentAssessment>> GetStudentMarks(int organizationId, int studentId, int classId)

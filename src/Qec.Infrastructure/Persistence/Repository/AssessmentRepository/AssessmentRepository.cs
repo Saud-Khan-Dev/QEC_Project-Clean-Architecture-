@@ -22,11 +22,6 @@ public class AssessmentRepository(ApplicationDbContext db) : IAssessmentReposito
        ).ToListAsync();
   }
 
-  public async Task<List<Assessment>> GetAllAssignmentsByClassId(int organizationId, int classId)
-  {
-    return await db.Assessments.Where(a => a.Class.OrganizationId == organizationId && a.ClassId == classId && a.Category == Domain.Enums.Assessment.Category.Assignment).ToListAsync();
-  }
-
   public async Task<Assessment?> GetAssessmentsByClassId(int organizationId, int classId)
   {
     return await db.Assessments.Include(a => a.Class)

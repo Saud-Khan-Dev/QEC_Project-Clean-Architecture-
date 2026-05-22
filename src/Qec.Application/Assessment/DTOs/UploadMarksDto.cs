@@ -1,7 +1,6 @@
 namespace Qec.Application.Assessment.DTOs;
 
 public record UploadMarksDto(
-    int OrganizationId,
     int ClassId,
     int AssessmentId,
     IList<StudentMarkDto> StudentMarkDtos
@@ -9,5 +8,5 @@ public record UploadMarksDto(
 
 public record StudentMarkDto(
 int StudentId,
-int ObtainedMarks
+double ObtainedMarks
 );

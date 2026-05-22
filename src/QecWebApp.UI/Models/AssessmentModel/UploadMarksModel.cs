@@ -2,7 +2,6 @@ namespace QecWebApp.UI.Models.AssessmentModel;
 
 public class UploadMarksModel
 {
-    public int OrganizationId { get; set; }
 
     public int ClassId { get; set; }
 
@@ -15,5 +14,5 @@ public class StudentMarkModel
 {
     public int StudentId { get; set; }
 
-    public int ObtainedMarks { get; set; }
+    public double ObtainedMarks { get; set; }
 }

@@ -6,7 +6,7 @@ public class GetStudentMarksModel
 
     public int StudentId { get; set; }
 
-    public int ObtainedMarks { get; set; }
+    public double ObtainedMarks { get; set; }
 
     public AssessmentResponseModel Assessment { get; set; } = default!;
 }

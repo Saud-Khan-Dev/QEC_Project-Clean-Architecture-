@@ -16,7 +16,7 @@ public class SubmitAssignmentCommandHandler(IUserRepository userRepository, IOrg
       return Result<bool>.Error("NO Organization Found");
     }
     var user = await userRepository.GetUserByIdAsync(request.Dto.OrganizationId, request.Dto.SubmittedBy);
-    if (user == null)
+    if (user == null || user.Student == null)
     {
       return Result<bool>.Error("NO User Found");
     }
@@ -32,11 +32,12 @@ public class SubmitAssignmentCommandHandler(IUserRepository userRepository, IOrg
     }
     using var stream = new MemoryStream(request.Dto.FileBuffer);
     var extractedText = await fileExtractionService.ExtractTextFromFile(stream);
-   
+
     var score = await aiService.GetTheSimilarityScoreOfAssignment(extractedText, assignmentTemplate.RelatedContentQuestions);
-    var assignment = new AssignmentSubmission(user.Id, score,assignmentTemplate.Id);
+    var scoreInRange = (score / 100.0) * assignmentTemplate.Assessment.BaseMarks;
+    var assignment = new AssignmentSubmission(user.Student.Id, scoreInRange, assignmentTemplate.Id);
     await assignmentSubmissionRepository.SubmitAssignment(assignment);
-    await assignmentSubmissionRepository.SaveChangesInAssignmentSubmissionTable(); 
+    await assignmentSubmissionRepository.SaveChangesInAssignmentSubmissionTable();
     return Result<bool>.Ok(true);
   }
 }

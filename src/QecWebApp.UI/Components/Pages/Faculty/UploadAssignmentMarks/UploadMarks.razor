@@ -1,0 +1,353 @@
+@page "/org/{ClassId:int}/assignments/upload-marks"
+@inject IAssessmentApi AssessmentApi
+@inject IMapper Mapper
+@inject IFacultyApi FacultyApi
+@rendermode InteractiveServer
+
+<div class="um-wrapper">
+  <div class="um-container">
+
+    <!-- ── Header ── -->
+    <div class="um-header">
+      <div class="um-icon-ring">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-journal-check"
+             viewBox="0 0 16 16">
+          <path fill-rule="evenodd"
+                d="M10.854 6.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 8.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+          <path
+          d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z" />
+          <path
+          d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z" />
+        </svg>
+      </div>
+
+      <h2 class="um-title">Evaluate Assignments</h2>
+      <p class="um-subtitle">
+        Select an assignment, review similarity scores, and upload final marks.
+      </p>
+    </div>
+
+    <!-- ── Assignment Selector ── -->
+    <div class="um-card">
+      <label class="um-label" for="assignmentDropdown">
+        Assignment Template
+      </label>
+
+      <div class="um-select-wrap">
+        <svg class="um-select-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+             viewBox="0 0 16 16">
+          <path
+          d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z" />
+        </svg>
+
+        <select id="assignmentDropdown" class="um-select" @bind="_selectedAssignmentId"
+                @bind:after="OnAssignmentChanged">
+
+          <option value="0" disabled>
+            — Choose an assignment —
+          </option>
+
+          @foreach (var a in _assessments)
+          {
+            <option value="@a.Id">
+              @a.Assessment.AssessmentTitle — Base Marks: @a.Assessment.BaseMarks
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- ── Marks Table ── -->
+    @if (_selectedAssignmentId > 0)
+    {
+      var selectedAssessment = _assessments.FirstOrDefault(a => a.Id == _selectedAssignmentId);
+      int currentBaseMarks = selectedAssessment?.Assessment.BaseMarks ?? 0;
+
+      <div class="um-card um-marks-card">
+
+        <div class="um-marks-header">
+          <div>
+            <h5 class="um-marks-title">
+              @selectedAssessment?.Assessment.AssessmentTitle
+            </h5>
+
+            <span class="um-badge">
+              Base Marks: @currentBaseMarks
+            </span>
+          </div>
+
+          <span class="um-count-badge">
+            @_markEntries.Count student@(_markEntries.Count == 1 ? "" : "s")
+          </span>
+        </div>
+
+        @if (_markEntries.Count == 0)
+        {
+          <div class="um-empty">
+            <p>No submissions found for this assignment.</p>
+          </div>
+        }
+        else
+        {
+          <div class="um-table-wrap">
+            <table class="um-table">
+
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student Name</th>
+                  <th>Final Marks (Editable)</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (int i = 0; i < _markEntries.Count; i++)
+                {
+                  var entry = _markEntries[i];
+                  var rowIndex = i;
+
+                  <tr>
+                    <td class="um-cell-index">
+                      @(rowIndex + 1)
+                    </td>
+
+                    <td class="um-cell-name">
+                      <div class="um-avatar">
+                        @entry.StudentName.Substring(0, 1).ToUpper()
+                      </div>
+
+                      @entry.StudentName
+                    </td>
+
+                    <td>
+                      <div class="um-score-input-wrap">
+
+                        <input type="number" class="um-marks-input" min="0" max="@currentBaseMarks" step="0.1"
+                               value="@entry.ObtainedMarks" @oninput="e => OnMarkChanged(e, rowIndex, currentBaseMarks)" />
+
+                        <span class="um-max-hint">
+                          / @currentBaseMarks
+                        </span>
+
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+
+            </table>
+          </div>
+
+          <!-- Success Message -->
+          @if (_successMessage is not null)
+          {
+            <div class="um-alert um-alert-success">
+              @_successMessage
+            </div>
+          }
+
+          <!-- Error Message -->
+          @if (_errorMessage is not null)
+          {
+            <div class="um-alert um-alert-error">
+              @_errorMessage
+            </div>
+          }
+
+          <div class="um-submit-row">
+
+            <button class="um-btn-submit" @onclick="SubmitMarksAsync" disabled="@_isSubmitting">
+
+              @if (_isSubmitting)
+              {
+                <span class="um-spinner"></span>
+                <span>Saving...</span>
+              }
+              else
+              {
+                <span>Upload Marks</span>
+              }
+
+            </button>
+
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@code {
+
+  [Parameter]
+  public int ClassId { get; set; }
+
+  private int _selectedAssignmentId;
+
+  private bool _isSubmitting;
+
+  private string? _successMessage;
+  private string? _errorMessage;
+
+  private List<AssignmentResponseModel> _assessments = new();
+
+  private List<EnrolledStudentModel> _enrolledStudents = new();
+
+  private List<SubmittedAssignmentsResponseModel> _submittedAssignments = new();
+
+  private List<StudentMarkEntry> _markEntries = new();
+
+  protected override async Task OnInitializedAsync()
+  {
+    var allAssignments = await AssessmentApi.GetAllAssignmentsByClassId(ClassId);
+    _assessments = allAssignments.Value ?? new();
+
+    var allClassStudents = await FacultyApi.GetEnrolledStudentInClass(ClassId);
+    _enrolledStudents = allClassStudents.Value ?? new();
+
+    var submitted = await AssessmentApi.GetSubmittedAssignmets(ClassId);
+    _submittedAssignments = submitted.Value ?? new();
+
+  }
+
+  private void OnAssignmentChanged()
+  {
+    _successMessage = null;
+    _errorMessage = null;
+
+    BuildMarkEntries();
+  }
+
+  private void OnMarkChanged(ChangeEventArgs e, int rowIndex, int baseMarks)
+  {
+    _errorMessage = null;
+
+    if (double.TryParse(
+        e.Value?.ToString(),
+        System.Globalization.NumberStyles.Any,
+        System.Globalization.CultureInfo.InvariantCulture,
+        out double value))
+    {
+      // Less than 0
+      if (value < 0)
+      {
+        _errorMessage = "Marks cannot be less than 0.";
+        return;
+      }
+
+      // Greater than Base Marks
+      if (value > baseMarks)
+      {
+        _errorMessage = $"Obtained marks should be less than or equal to Base Marks ({baseMarks}).";
+        return;
+      }
+
+      _markEntries[rowIndex].ObtainedMarks = value;
+    }
+  }
+
+  private void BuildMarkEntries()
+  {
+    var currentBaseMarks =
+        _assessments
+        .FirstOrDefault(a => a.Id == _selectedAssignmentId)?
+        .Assessment
+        .BaseMarks ?? 0;
+
+    _markEntries = _submittedAssignments
+        .Where(s => s.AssignmentTemplateId == _selectedAssignmentId)
+        .Select(s =>
+        {
+          var student =
+                  _enrolledStudents
+                  .FirstOrDefault(en => en.StudentId == s.SubmittedById);
+
+          double validInitialMark =
+                  Math.Max(0, Math.Min(s.SimilarityScore, currentBaseMarks));
+
+          return new StudentMarkEntry
+          {
+            StudentId = s.SubmittedById,
+            StudentName = student?.StudentName ?? $"Student #{s.SubmittedById}",
+            ObtainedMarks = validInitialMark
+          };
+        })
+        .ToList();
+  }
+
+  private async Task SubmitMarksAsync()
+  {
+    _successMessage = null;
+    _errorMessage = null;
+
+    _isSubmitting = true;
+
+    try
+    {
+      var selectedAssessment =
+          _assessments.FirstOrDefault(a => a.Id == _selectedAssignmentId);
+
+      int currentBaseMarks =
+          selectedAssessment?.Assessment.BaseMarks ?? 0;
+
+      // Validation
+      if (_markEntries.Any(e =>
+          e.ObtainedMarks > currentBaseMarks ||
+          e.ObtainedMarks < 0))
+      {
+        _errorMessage =
+            $"Marks cannot be less than 0 or greater than the Base Marks ({currentBaseMarks}).";
+
+        _isSubmitting = false;
+        return;
+      }
+
+      var payload = new UploadMarksModel
+      {
+        ClassId = ClassId,
+
+        AssessmentId = selectedAssessment!.Assessment.Id,
+
+        StudentMarkDtos = _markEntries
+              .Select(e => new StudentMarkModel
+              {
+                StudentId = e.StudentId,
+
+                ObtainedMarks = (int)Math.Round(e.ObtainedMarks)
+              })
+              .ToList()
+      };
+
+      var request = Mapper.Map<UploadMarksRequest>(payload);
+
+      var result = await AssessmentApi.UploadMarks(request);
+
+      if (result.IsSuccess)
+      {
+        _successMessage = "Marks uploaded successfully!";
+      }
+      else
+      {
+        _errorMessage =
+            result.Message ?? "Upload failed. Please try again.";
+      }
+    }
+    catch (Exception ex)
+    {
+      _errorMessage = $"An error occurred: {ex.Message}";
+    }
+    finally
+    {
+      _isSubmitting = false;
+    }
+  }
+
+  private sealed class StudentMarkEntry
+  {
+    public int StudentId { get; set; }
+
+    public string StudentName { get; set; } = string.Empty;
+
+    public double ObtainedMarks { get; set; }
+  }
+}
