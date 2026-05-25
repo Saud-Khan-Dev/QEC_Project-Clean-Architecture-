@@ -58,8 +58,27 @@ public static class DependencyInjection
    {
       services.AddDbContext<ApplicationDbContext>(options =>
          {
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"),
+            sqlServerOptionsAction: sqlOptions =>
+            {
+               sqlOptions.EnableRetryOnFailure(
+                maxRetryCount: 5, // Try 5 times
+                maxRetryDelay: TimeSpan.FromSeconds(10),
+                errorNumbersToAdd: null);
+            }
+
+            );
+
          });
+
+      services.AddStackExchangeRedisCache(
+       option =>
+       {
+          option.Configuration = configuration.GetConnectionString("Redis");
+          option.InstanceName = "Qec_project";
+       }
+
+      );
       services.AddHttpClient();
       services.AddScoped<IUserRepository, UserRepository>();
       services.AddScoped<IOrganizationRepository, OrganizationRepository>();
@@ -84,6 +103,9 @@ public static class DependencyInjection
       services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
       services.AddScoped<IAssignmentTemplateRepository, AssignmentTemplateRepository>();
       services.AddScoped<IAssignmentSubmissionRepository, AssignmentSubmissionRepository>();
+      //Caching 
+      services.AddSingleton<ICacheService, RedisCacheService>();
+
 
 
 

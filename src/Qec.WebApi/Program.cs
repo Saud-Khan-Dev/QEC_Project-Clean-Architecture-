@@ -8,7 +8,7 @@ var app = builder.Build();
 app.UseStaticFiles(new StaticFileOptions());
 app.UseMiddleware<GloabalException>();
 app.UseCors("MyAllowSpecificOrigin");
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
