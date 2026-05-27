@@ -6,12 +6,12 @@ using Qec.Domain.Repository.ICourseRepository;
 
 namespace Qec.Application.Course.Query.GetCourseById;
 
-public class GetCourseByIdQueryHandler(ICourseRepository courseRepository, IMapper mapper) : IRequestHandler<GetCourseByIdQuery, Result<CourseResponseDto>>
+public class GetCourseByIdQueryHandler(ICourseRepository courseRepository, ICacheService cacheService, IMapper mapper) : IRequestHandler<GetCourseByIdQuery, Result<CourseResponseDto>>
 {
   public async Task<Result<CourseResponseDto>> Handle(GetCourseByIdQuery request, CancellationToken cancellationToken)
   {
-
-    var course = await courseRepository.GetCourseById(request.OrganizationId, request.CourseId);
+    var cacheKey = $"course:{request.OrganizationId}:{request.CourseId}";
+    var course = await cacheService.GetAsync<Domain.Entities.cs.Course>(cacheKey, () => courseRepository.GetCourseById(request.OrganizationId, request.CourseId));
     if (course == null)
     {
       return Result<CourseResponseDto>.Error("Course not Found");

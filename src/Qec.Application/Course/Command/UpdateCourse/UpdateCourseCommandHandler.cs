@@ -6,7 +6,7 @@ using Qec.Domain.Repository.ICourseRepository;
 
 namespace Qec.Application.Course.Command.UpdateCourse;
 
-public class UpdateCourseCommandHandler(ICourseRepository courseRepository, IMapper mapper) : IRequestHandler<UpdateCourseCommand, Result<CourseResponseDto>>
+public class UpdateCourseCommandHandler(ICourseRepository courseRepository, IMapper mapper, ICacheService cacheService) : IRequestHandler<UpdateCourseCommand, Result<CourseResponseDto>>
 {
     public async Task<Result<CourseResponseDto>> Handle(UpdateCourseCommand request, CancellationToken cancellationToken)
     {
@@ -34,6 +34,9 @@ public class UpdateCourseCommandHandler(ICourseRepository courseRepository, IMap
            request.Dto.IsElective,
            request.Dto.IsActive
        );
+
+        var cacheKey = $"organizaton:{request.OrganizationId}:course{request.CourseId}";
+        await cacheService.RemoveAsync(cacheKey,cancellationToken);
         await courseRepository.SaveCourseInTable();
         return Result<CourseResponseDto>.Ok(mapper.Map<CourseResponseDto>(course));
     }

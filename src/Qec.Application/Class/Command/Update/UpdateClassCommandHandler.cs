@@ -6,7 +6,7 @@ using Qec.Domain.Repository.IClassRepository;
 
 namespace Qec.Application.Class.Command.Update;
 
-public class UpdateClassCommandHandler(IClassRepository classRepository, IMapper mapper) : IRequestHandler<UpdateClassCommand, Result<ClassResponseDto>>
+public class UpdateClassCommandHandler(IClassRepository classRepository, IMapper mapper, ICacheService cacheService) : IRequestHandler<UpdateClassCommand, Result<ClassResponseDto>>
 {
   public async Task<Result<ClassResponseDto>> Handle(UpdateClassCommand request, CancellationToken cancellationToken)
 
@@ -22,7 +22,8 @@ public class UpdateClassCommandHandler(IClassRepository classRepository, IMapper
     {
       return Result<ClassResponseDto>.Error("Unable to Update the Data");
     }
-
+    var cacheKey = $"organizaton:{request.OrganizationId}:class{request.ClassId}";
+    await cacheService.RemoveAsync(cacheKey, cancellationToken);
     await classRepository.SaveChangesInClassTable();
     return Result<ClassResponseDto>.Ok(mapper.Map<ClassResponseDto>(updatedClass));
   }

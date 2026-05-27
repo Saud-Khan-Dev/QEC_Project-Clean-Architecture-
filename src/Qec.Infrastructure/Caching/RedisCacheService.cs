@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Distributed;
 using Newtonsoft.Json;
+using ucar.nc2.dataset.transform;
 
 public class RedisCacheService(IDistributedCache distributedCache) : ICacheService
 {
@@ -14,17 +15,19 @@ public class RedisCacheService(IDistributedCache distributedCache) : ICacheServi
     return JsonConvert.DeserializeObject<T>(cachedValue);
   }
 
-  public async Task<T?> GetAsync<T>(string key, Func<Task<T>> factory, CancellationToken cancellationToken = default) where T : class
+  public async Task<T?> GetAsync<T>(string key, Func<Task<T?>> factory, CancellationToken cancellationToken = default) where T : class
   {
     var cachedValue = await GetAsync<T>(key, cancellationToken);
     if (cachedValue is not null)
     {
       return cachedValue;
     }
-
-    cachedValue = await factory();
-    await SetAsync<T>(key, cachedValue, cancellationToken);
-    return cachedValue;
+    var res = await factory();
+    if (res is not null)
+    {
+      await SetAsync<T>(key, res, cancellationToken);
+    }
+    return res;
   }
 
   public async Task RemoveAsync(string key, CancellationToken cancellationToken = default)

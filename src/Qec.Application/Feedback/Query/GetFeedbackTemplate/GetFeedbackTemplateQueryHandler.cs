@@ -14,6 +14,7 @@ public class GetFeedbackTemplateQueryHandler(
     IOrganizationRepository organizationRepository,
     IUserRepository userRepository,
     IFeedbackRepository feedbackRepository,
+    ICacheService cacheService,
     IMapper mapper) : IRequestHandler<GetFeedbackTemplateQuery, Result<List<FeedbackResponse>>>
 {
     public async Task<Result<List<FeedbackResponse>>> Handle(GetFeedbackTemplateQuery request, CancellationToken cancellationToken)
@@ -24,15 +25,16 @@ public class GetFeedbackTemplateQueryHandler(
         var user = await userRepository.GetUserByIdAsync(request.OrganizationId, request.UserId);
         if (user == null || user.Faculty == null)
         {
-
             return Result<List<FeedbackResponse>>.Error("No user found");
         }
         if (!Enum.TryParse<FeedbackFor>(request.Role, true, out var role))
         {
             return Result<List<FeedbackResponse>>.Error("Invalid role");
         }
-        var facResult = await feedbackRepository.GetFeedbackByTarget(organization.Id, role);
-        if (facResult.Any())
+        var cacheKey = $"organizaton:{request.OrganizationId}:feedback:role{role}";
+
+        var facResult = await cacheService.GetAsync(cacheKey, () => feedbackRepository.GetFeedbackByTarget(organization.Id, role), cancellationToken);
+        if (facResult is not null && facResult.Any())
         {
             return Result<List<FeedbackResponse>>.Ok(mapper.Map<List<FeedbackResponse>>(facResult));
         }

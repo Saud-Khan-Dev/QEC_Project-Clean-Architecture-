@@ -6,7 +6,7 @@ using Qec.Domain.Repository.IAddressRepository;
 
 namespace Qec.Application.Address.Query.GetAddressById;
 
-public class GetAddressByIdQueryHandler(IAddressRepository addressRepository, IMapper mapper) : IRequestHandler<GetAddressByIdQuery, Result<AddressResponseDto>>
+public class GetAddressByIdQueryHandler(IAddressRepository addressRepository, IMapper mapper, ICacheService cacheService) : IRequestHandler<GetAddressByIdQuery, Result<AddressResponseDto>>
 {
   public async Task<Result<AddressResponseDto>> Handle(GetAddressByIdQuery request, CancellationToken cancellationToken)
   {
@@ -14,7 +14,10 @@ public class GetAddressByIdQueryHandler(IAddressRepository addressRepository, IM
     {
       return Result<AddressResponseDto>.Error("Invalid Parameters");
     }
-    var address = await addressRepository.GetAddressByOrgId(request.OrganizationId);
+    var cacheKey = $"organization:{request.OrganizationId}:address";
+
+
+    var address = await cacheService.GetAsync<Qec.Domain.Entities.cs.Address>(cacheKey, () => addressRepository.GetAddressByOrgId(request.OrganizationId),cancellationToken);
     if (address == null)
     {
       return Result<AddressResponseDto>.Error("No address exist with this Id");
@@ -22,3 +25,5 @@ public class GetAddressByIdQueryHandler(IAddressRepository addressRepository, IM
     return Result<AddressResponseDto>.Ok(mapper.Map<AddressResponseDto>(address));
   }
 }
+
+

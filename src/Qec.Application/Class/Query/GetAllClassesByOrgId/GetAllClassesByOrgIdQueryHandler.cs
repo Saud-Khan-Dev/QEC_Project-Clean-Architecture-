@@ -7,7 +7,7 @@ using Qec.Domain.Repository.IOrganizationRepository;
 
 namespace Qec.Application.Class.Query.GetAllClassesByOrgId;
 
-public class GetAllClassesByOrgIdQueryHandler(IOrganizationRepository organizationRepository, IMapper mapper, IClassRepository classRepository) : IRequestHandler<GetAllClassesByOrgIdQuery, Result<List<ClassResponseDto>>>
+public class GetAllClassesByOrgIdQueryHandler(IOrganizationRepository organizationRepository, IMapper mapper, IClassRepository classRepository, ICacheService cacheService) : IRequestHandler<GetAllClassesByOrgIdQuery, Result<List<ClassResponseDto>>>
 {
     public async Task<Result<List<ClassResponseDto>>> Handle(GetAllClassesByOrgIdQuery request, CancellationToken cancellationToken)
     {
@@ -21,11 +21,14 @@ public class GetAllClassesByOrgIdQueryHandler(IOrganizationRepository organizati
         {
             return Result<List<ClassResponseDto>>.Error("No Organization Found");
         }
-        var classes = await classRepository.GetAllClassesByOrgId(organization.Id);
-        if (!classes.Any())
+        var cacheKey = $"organizaton:{request.OrganizationId}:classes";
+
+        var classes = await cacheService.GetAsync(cacheKey, () => classRepository.GetAllClassesByOrgId(organization.Id), cancellationToken);
+        if (classes is null || !classes.Any())
         {
             return Result<List<ClassResponseDto>>.Error("No Classes Created Yet");
         }
+
         return Result<List<ClassResponseDto>>.Ok(mapper.Map<List<ClassResponseDto>>(classes));
     }
 }

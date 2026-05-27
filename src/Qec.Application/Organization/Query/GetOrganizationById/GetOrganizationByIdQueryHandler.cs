@@ -6,11 +6,13 @@ using Qec.Domain.Repository.IOrganizationRepository;
 
 namespace Qec.Application.Organization.Query.GetOrganizationById;
 
-public class GetOrganizationByIdQueryHandler(IOrganizationRepository organizationRepository, IMapper mapper) : IRequestHandler<GetOrganizationByIdQuery, Result<OrganizationResponseDto>>
+public class GetOrganizationByIdQueryHandler(IOrganizationRepository organizationRepository, ICacheService cacheService, IMapper mapper) : IRequestHandler<GetOrganizationByIdQuery, Result<OrganizationResponseDto>>
 {
   public async Task<Result<OrganizationResponseDto>> Handle(GetOrganizationByIdQuery request, CancellationToken cancellationToken)
   {
-    var isExist = await organizationRepository.GetOrganizationById(request.OrganizationId);
+    var cacheKey = $"organizaton:{request.OrganizationId}";
+
+    var isExist = await cacheService.GetAsync(cacheKey, () => organizationRepository.GetOrganizationById(request.OrganizationId), cancellationToken);
     if (isExist == null)
     {
       return Result<OrganizationResponseDto>.Error("Organization Not Found");
