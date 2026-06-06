@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: ./Api
+      dockerfile: Dockerfile.api
+    ports:
+      - "4999:80"
+
+    environment:
+      - ConnectionStrings__Redis=redis:6379
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=QecCleanArchitectureDb;User Id=sa;Password=YourStrong@Password1;TrustServerCertificate=True;
+
+    depends_on:
+      - redis
+      - sqlserver
+
+  ui:
+    build:
+      context: ./Ui
+      dockerfile: Dockerfile.ui
+    ports:
+      - "5000:80"
+    environment:
+      - BaseUrl=http://api:80/api
+
+  redis:
+    image: redis
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Password1
+    ports:
+      - "1436:1433"  

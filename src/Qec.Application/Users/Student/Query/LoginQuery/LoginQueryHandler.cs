@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Security;
 using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -8,7 +9,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Query.LoginQuery;
 
-public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<LoginQuery, Result<AuthResponseDto>>
+public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<LoginQuery, Result<AuthResponseDto>>
 {
   public async Task<Result<AuthResponseDto>> Handle(LoginQuery request, CancellationToken cancellationToken)
   {
@@ -18,15 +19,13 @@ public class LoginQueryHandler(IOrganizationRepository organizationRepository, I
       return Result<AuthResponseDto>.Error("No organization found");
     }
 
-
-    //Verify Password then
     var user = await userRepository.GetStudentByEmail(request.Dto.OrganizationId, request.Dto.Email);
     if (user == null || user.Student == null)
     {
       return Result<AuthResponseDto>.Error("No user found");
     }
-
-    if (request.Dto.Password != user.PasswordHash)
+    var isPasswordCorrect = passwordHasher.Verify(request.Dto.Password, user.PasswordHash);
+    if (!isPasswordCorrect)
     {
       return Result<AuthResponseDto>.Error("Invalid credentials");
     }

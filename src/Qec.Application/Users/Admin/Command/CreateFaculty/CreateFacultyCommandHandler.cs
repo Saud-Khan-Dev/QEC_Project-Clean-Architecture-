@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Security;
 using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -10,7 +11,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Admin.Command.CreateFaculty;
 
-public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository) : IRequestHandler<CreateFacultyCommand, Result<AuthResponseDto>>
+public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository, IPasswordHasher passwordHasher) : IRequestHandler<CreateFacultyCommand, Result<AuthResponseDto>>
 {
   public async Task<Result<AuthResponseDto>> Handle(CreateFacultyCommand request, CancellationToken cancellationToken)
   {
@@ -25,8 +26,8 @@ public class CreateFacultyCommandHandler(IUserRepository repository, IJwtToken j
     {
       return Result<AuthResponseDto>.Error("No Organization exist with this Id");
     }
-    // var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
-    var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Faculty, request.Dto.Gender, request.Dto.PhoneNumber);
+    var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
+    var user = new User(request.Dto.Name, request.Dto.Email, hashedPassword, Role.Faculty, request.Dto.Gender, request.Dto.PhoneNumber);
     var newUser = await repository.AddAsync(user);
     var faculty = new Domain.Entities.cs.Faculty(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
     UserBehaviors.AttachFaculty(newUser, faculty);

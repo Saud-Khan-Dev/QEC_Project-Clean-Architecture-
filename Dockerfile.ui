@@ -1,0 +1,26 @@
+# Build stage
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
+WORKDIR /src
+
+# Copy all source code
+COPY src/ ./
+
+# Restore dependencies 
+RUN dotnet restore QecWebApp.UI/QecWebApp.UI.csproj
+
+# Publish the Blazor Server app
+RUN dotnet publish QecWebApp.UI/QecWebApp.UI.csproj -c Release -o /out
+
+# Runtime stage
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+
+# Copy published output
+COPY --from=build-env /out ./
+
+# Expose ports (Blazor Server typically uses HTTP)
+EXPOSE 80
+EXPOSE 443
+
+# Run the app
+ENTRYPOINT ["dotnet", "QecWebApp.UI.dll"]

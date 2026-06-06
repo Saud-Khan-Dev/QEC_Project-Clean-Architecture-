@@ -18,7 +18,7 @@ public static class DependencyInjection
       {
         options.AddPolicy("MyAllowSpecificOrigin", policy =>
         {
-          policy.WithOrigins("http://localhost:5000")
+          policy.WithOrigins(configuration["UI_URL"]!)
            .AllowAnyHeader()
            .AllowAnyMethod()
            .AllowCredentials();

@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Security;
 using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -8,7 +9,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Common.StaffLoginQuery;
 
-public class StaffLoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<StaffLoginQuery, Result<AuthResponseDto>>
+public class StaffLoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<StaffLoginQuery, Result<AuthResponseDto>>
 {
   public async Task<Result<AuthResponseDto>> Handle(StaffLoginQuery request, CancellationToken cancellationToken)
   {
@@ -29,10 +30,12 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
       return Result<AuthResponseDto>.Error("User not found");
     }
 
+    var isPasswordCorrect = passwordHasher.Verify(request.Dto.Password, user.PasswordHash);
+
     if (user.Admin != null)
     {
       if (user.Admin.EmployeeId != request.Dto.EmployeeId ||
-                user.PasswordHash != request.Dto.Password)
+                !isPasswordCorrect)
       {
         return Result<AuthResponseDto>.Error("Invalid credentials");
       }
@@ -51,7 +54,7 @@ user.Role.ToString(),
     else if (user.Faculty != null)
     {
       if (user.Faculty.EmployeeId != request.Dto.EmployeeId ||
-                user.PasswordHash != request.Dto.Password)
+               !isPasswordCorrect)
       {
         return Result<AuthResponseDto>.Error("Invalid credentials");
       }

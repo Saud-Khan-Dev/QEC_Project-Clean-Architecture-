@@ -1,4 +1,5 @@
 using MediatR;
+using Qec.Application.Common.Interface.Security;
 using Qec.Application.Common.Interface.Token;
 using Qec.Application.Common.Result;
 using Qec.Application.Users.Common.DTOs;
@@ -10,7 +11,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Command.CreateAccount;
 
-public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository) : IRequestHandler<CreateAccountCommand, Result<AuthResponseDto>>
+public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<CreateAccountCommand, Result<AuthResponseDto>>
 {
     public async Task<Result<AuthResponseDto>> Handle(CreateAccountCommand request, CancellationToken cancellationToken)
     {
@@ -26,8 +27,8 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
         {
             return Result<AuthResponseDto>.Error("User already exist with this email");
         }
-
-        var user = new User(request.Dto.Name, request.Dto.Email, request.Dto.Password, Role.Student, request.Dto.Gender, request.Dto.PhoneNumber);
+        var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
+        var user = new User(request.Dto.Name, request.Dto.Email, hashedPassword, Role.Student, request.Dto.Gender, request.Dto.PhoneNumber);
         var newUser = await userRepository.AddAsync(user);
         var student = new Domain.Entities.cs.Student(user.Id, false, false);
         UserBehaviors.AttachStudent(newUser, student);
