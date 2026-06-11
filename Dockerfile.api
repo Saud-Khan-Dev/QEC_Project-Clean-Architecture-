@@ -5,12 +5,11 @@ WORKDIR /src
 # Copy all source code
 COPY src/ ./
 
-# Restore dependencies (optional but good practice)
-RUN dotnet restore
+# Restore dependencies
+RUN dotnet restore Qec.WebApi/Qec.WebApi.csproj
 
-# Publish the startup project (change to your actual .csproj)
-# If your UI project is the entry point, use QecWebApp.UI/QecWebApp.UI.csproj
-RUN dotnet publish QecWebApi/QecWebApi.csproj -c Release -o /out
+# Publish the Web API (Fixed paths with dots)
+RUN dotnet publish Qec.WebApi/Qec.WebApi.csproj -c Release -o /out
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
@@ -19,9 +18,8 @@ WORKDIR /app
 # Copy published output from build stage
 COPY --from=build-env /out ./
 
-# Expose the port your app listens on (adjust if needed)
 EXPOSE 80
 EXPOSE 443
 
-# Run the application
-ENTRYPOINT ["dotnet", "QecWebApi.dll"]
+# Run the application (Fixed DLL name)
+ENTRYPOINT ["dotnet", "Qec.WebApi.dll"]

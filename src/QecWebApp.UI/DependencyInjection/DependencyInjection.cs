@@ -23,7 +23,7 @@ public static class DependencyInjection
   .AddHttpMessageHandler<CookieHandler>()
   .AddHttpMessageHandler<CheckingExceptions>(); ;
 
-    // 3. Keep your existing scoped registration
+
     services.AddScoped(sp =>
         sp.GetRequiredService<IHttpClientFactory>().CreateClient("QecApi"));
     services.AddScoped<IBaseApi, BaseApi>();
@@ -39,6 +39,8 @@ public static class DependencyInjection
     services.AddScoped<IDocumentApi, DocumentApi>();
     services.AddScoped<IAddressApi, AddressApi>();
     services.AddScoped<IStudyMaterialApi, StudyMaterialApi>();
+    services.AddScoped<ISuperAdministrationApi, SuperAdministrationApi>();
+
 
 
     services.AddModelMappings();

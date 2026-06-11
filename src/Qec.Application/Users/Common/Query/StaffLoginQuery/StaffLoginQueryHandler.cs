@@ -47,7 +47,7 @@ public class StaffLoginQueryHandler(IOrganizationRepository organizationReposito
           user.OrganizationId,
           user.Name,
           user.Email,
-user.Role.ToString(),
+          user.Role.ToString(),
           token
           ));
     }

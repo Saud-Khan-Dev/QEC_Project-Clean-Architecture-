@@ -9,5 +9,6 @@ public class FacultyEntityConfiguration : IEntityTypeConfiguration<Faculty>
   public void Configure(EntityTypeBuilder<Faculty> builder)
   {
     builder.HasKey(k => k.Id);
+    
   }
 }

@@ -18,7 +18,6 @@ WORKDIR /app
 # Copy published output
 COPY --from=build-env /out ./
 
-# Expose ports (Blazor Server typically uses HTTP)
 EXPOSE 80
 EXPOSE 443
 

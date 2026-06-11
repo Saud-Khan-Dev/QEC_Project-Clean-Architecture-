@@ -273,3 +273,7 @@ build_metadata.AdditionalFiles.CssScope = b-yhbdtq09ob
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Student/UpdateProfile/UpdateProfile.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L1VwZGF0ZVByb2ZpbGUvVXBkYXRlUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-4tvx4n44d8
+
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/SuperAdministration/SuperAdministration.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdXBlckFkbWluaXN0cmF0aW9uL1N1cGVyQWRtaW5pc3RyYXRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-3jtc3dfzvb

@@ -6,12 +6,13 @@ using Qec.Domain.Repository.IOrganizationRepository;
 
 namespace Qec.Application.Organization.Query.GetAllOrganizations;
 
-public class GetAllOrganizationsQueryHandler(IOrganizationRepository organizationRepository, IMapper mapper) : IRequestHandler<GetAllOrganizationsQuery, Result<List<GetAllOrganizationsDto>>>
+public class GetAllOrganizationsQueryHandler(IOrganizationRepository organizationRepository, IMapper mapper, ICacheService cacheService) : IRequestHandler<GetAllOrganizationsQuery, Result<List<GetAllOrganizationsDto>>>
 {
   public async Task<Result<List<GetAllOrganizationsDto>>> Handle(GetAllOrganizationsQuery request, CancellationToken cancellationToken)
   {
-    var organizations = await organizationRepository.GetAllOrganizations();
-    if (!organizations.Any())
+    var cacheKey = $"organizaton:all";
+    var organizations = await cacheService.GetAsync(cacheKey, () => organizationRepository.GetAllOrganizations()!, cancellationToken);
+    if (organizations == null || !organizations.Any())
     {
       return Result<List<GetAllOrganizationsDto>>.Error("No Organizations");
     }

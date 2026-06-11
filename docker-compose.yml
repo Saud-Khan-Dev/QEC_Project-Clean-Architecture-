@@ -1,27 +1,32 @@
 services:
   api:
     build:
-      context: ./Api
+      context: .
       dockerfile: Dockerfile.api
     ports:
-      - "4999:80"
-
+      - "4999:8080"
     environment:
       - ConnectionStrings__Redis=redis:6379
       - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=QecCleanArchitectureDb;User Id=sa;Password=YourStrong@Password1;TrustServerCertificate=True;
-
     depends_on:
       - redis
       - sqlserver
 
   ui:
     build:
-      context: ./Ui
+      context: .
       dockerfile: Dockerfile.ui
     ports:
-      - "5000:80"
+      - "5000:8080"
     environment:
-      - BaseUrl=http://api:80/api
+      # 💡 Uses double underscores to override the nested ApiSettings object
+      - ApiSettings__BaseUrl=http://api:8080/api
+      - ApiSettings__AIApi=http://host.docker.internal:11434/api/generate
+      - ApiSettings__ImageUrl=http://localhost:4999
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # 💡 Required on Linux to let Docker talk to your local Ollama instance
+    depends_on:
+      - api
 
   redis:
     image: redis
@@ -30,6 +35,11 @@ services:
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong@Password1
+      - MSSQL_SA_PASSWORD=YourStrong@Password1
     ports:
-      - "1436:1433"  
+      - "1436:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "YourStrong@Password1", "-C", "-Q", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5  

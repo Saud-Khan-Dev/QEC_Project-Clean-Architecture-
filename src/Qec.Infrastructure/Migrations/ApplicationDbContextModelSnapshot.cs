@@ -951,13 +951,13 @@ namespace Qec.Infrastructure.Migrations
                     b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
                         .WithMany("Assessments")
                         .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Faculty", "Faculty")
                         .WithMany("Assessments")
                         .HasForeignKey("FacultyId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Class");
@@ -1069,7 +1069,7 @@ namespace Qec.Infrastructure.Migrations
                     b.HasOne("Qec.Domain.Entities.cs.Assessment", "Assessment")
                         .WithMany("StudentAssessments")
                         .HasForeignKey("AssessmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Student", "Student")
@@ -1088,7 +1088,7 @@ namespace Qec.Infrastructure.Migrations
                     b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
                         .WithMany("Enrollments")
                         .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Student", "Student")
@@ -1118,19 +1118,19 @@ namespace Qec.Infrastructure.Migrations
                     b.HasOne("Qec.Domain.Entities.cs.Class", "Class")
                         .WithMany("TeachingAssignments")
                         .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Course", "Course")
                         .WithMany("TeachingAssignments")
                         .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Qec.Domain.Entities.cs.Faculty", "Faculty")
                         .WithMany("TeachingAssignments")
                         .HasForeignKey("FacultyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Class");

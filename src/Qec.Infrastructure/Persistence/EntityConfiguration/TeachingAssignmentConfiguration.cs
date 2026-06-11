@@ -14,17 +14,17 @@ public class TeachingAssignmentConfiguration : IEntityTypeConfiguration<Teaching
               builder.HasOne(ta => ta.Course)
                      .WithMany(c => c.TeachingAssignments)
                      .HasForeignKey(ta => ta.CourseId)
-                     .OnDelete(DeleteBehavior.Cascade);
+                     .OnDelete(DeleteBehavior.Restrict);
 
               builder.HasOne(ta => ta.Faculty)
                      .WithMany(f => f.TeachingAssignments)
                      .HasForeignKey(ta => ta.FacultyId)
-                     .OnDelete(DeleteBehavior.Cascade);
+                     .OnDelete(DeleteBehavior.Restrict);
 
               builder.HasOne(ta => ta.Class)
                      .WithMany(cl => cl.TeachingAssignments)
                      .HasForeignKey(ta => ta.ClassId)
-                     .OnDelete(DeleteBehavior.Cascade);
+                     .OnDelete(DeleteBehavior.Restrict);
 
 
        }
