@@ -113,4 +113,14 @@ public class UserRepository(ApplicationDbContext db) : IUserRepository
     db.Users.Remove(user);
     return true;
   }
+
+  public async Task<User?> GetSuperUserByIdAsync(int userId)
+  {
+    return await db.Users.FirstOrDefaultAsync(u => u.Id == userId && u.Role == Role.SuperAdmin);
+  }
+
+  public async Task<User?> GetSuperUserByEmail(string email)
+  {
+    return await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+  }
 }

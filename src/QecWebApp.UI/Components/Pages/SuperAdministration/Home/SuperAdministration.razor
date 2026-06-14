@@ -1,0 +1,114 @@
+@page "/organizations/manage"
+@rendermode InteractiveServer
+@inject ISuperAdministrationApi SuperAdministrationApi
+
+<div class="super-admin-container container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-dark mb-0">Organization Management</h2>
+      <p class="text-muted mb-0">Super administration control panel</p>
+    </div>
+  </div>
+
+  @if (!string.IsNullOrEmpty(message))
+  {
+    <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+      @message
+      <button type="button" class="btn-close" @onclick="ClearMessage" aria-label="Close"></button>
+    </div>
+  }
+
+  <div class="card shadow-sm border-0 rounded-3">
+    <div class="card-header bg-white border-bottom py-3">
+      <h5 class="mb-0 text-secondary fw-semibold">Registered Organizations</h5>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light text-muted">
+            <tr>
+              <th scope="col" class="ps-4">Code</th>
+              <th scope="col">Name</th>
+              <th scope="col" class="text-end pe-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (_organizationModels != null && _organizationModels.Any())
+            {
+              @foreach (var org in _organizationModels)
+              {
+                <tr>
+                  <td class="ps-4 fw-semibold">
+                    <span class="badge bg-light text-dark border">@org.Code</span>
+                  </td>
+                  <td class="fw-medium text-dark">@org.Name</td>
+                 
+                  <td class="text-end pe-4">
+                    <button class="btn btn-outline-danger btn-sm px-3 action-btn"
+                            @onclick="@(() => RemoveOrganization(org.Id))">
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+            else
+            {
+              <tr>
+                <td colspan="4" class="text-center py-5 text-muted">
+                  <div class="d-flex flex-column align-items-center">
+                    <p class="mb-0 fs-5">No organizations found.</p>
+                    <small>New organizations will appear here.</small>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+@code {
+  private List<ResponseOrganizationModel> _organizationModels = new();
+  private string message = "";
+
+  protected override async Task OnInitializedAsync()
+  {
+    var organizations = await SuperAdministrationApi.GetAllOrganizations();
+    if (organizations.IsSuccess)
+    {
+      _organizationModels = organizations.Value ?? new();
+    }
+    else
+    {
+      message = organizations.Message;
+    }
+  }
+
+  private async Task RemoveOrganization(int organizationId)
+  {
+    var res = await SuperAdministrationApi.RemoveOrganization(organizationId);
+
+    if (res.IsSuccess)
+    {
+      // Update the UI by removing the deleted organization from the local list
+      var orgToRemove = _organizationModels.FirstOrDefault(o => o.Id == organizationId);
+      if (orgToRemove != null)
+      {
+        _organizationModels.Remove(orgToRemove);
+      }
+      message = "";
+    }
+    else
+    {
+      message = res.Message;
+    }
+  }
+
+  private void ClearMessage()
+  {
+    message = "";
+  }
+}

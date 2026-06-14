@@ -127,7 +127,6 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
     try
     {
       var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/auth/staff/login", request);
-      Console.WriteLine(JsonSerializer.Serialize(response));
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
@@ -145,6 +144,32 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
     {
 
       return ApiResult<UserAuthResponseModel>.Error("An unexpected error occurred");
+
+    }
+  }
+
+  public async Task<ApiResult<SuperAdminLoginResponseModel>> SuperAdminLogin(SuperAdminLoginRequest request)
+  {
+    try
+    {
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/superAdmin/login", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<SuperAdminLoginResponseModel>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<SuperAdminLoginResponseModel>>() ?? ApiResult<SuperAdminLoginResponseModel>.Error("Empty Response from server");
+      return ApiResult<SuperAdminLoginResponseModel>.Ok(data.Value);
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<SuperAdminLoginResponseModel>.Error(
+        "Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+
+      return ApiResult<SuperAdminLoginResponseModel>.Error("An unexpected error occurred");
 
     }
   }

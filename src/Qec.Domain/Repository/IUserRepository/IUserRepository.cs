@@ -6,6 +6,8 @@ public interface IUserRepository
 {
 
   Task<User?> GetUserByIdAsync(int organizationId, int userId);
+  Task<User?> GetSuperUserByIdAsync(int userId);
+  Task<User?> GetSuperUserByEmail(string email);
   Task<User?> GetFacultyByIdAsync(int organizationId, int facultyId);
   Task<User?> GetAdminByIdAsync(int organizationId, int adminId);
   Task<User?> GetStudentByIdAsync(int organizationId, int studentId);

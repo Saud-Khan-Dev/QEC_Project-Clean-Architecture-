@@ -1,5 +1,4 @@
 @page "/organization/{OrganizationId:int}/staff/login"
-@using System.Text.Json
 @inject IAuthApi AuthApi
 @inject IMapper Mapper
 @inject NavigationManager Nav
@@ -89,7 +88,6 @@
          var role = result.Value.Role;
 
 
-         Console.WriteLine(JsonSerializer.Serialize(result));
 
          switch (role)
          {

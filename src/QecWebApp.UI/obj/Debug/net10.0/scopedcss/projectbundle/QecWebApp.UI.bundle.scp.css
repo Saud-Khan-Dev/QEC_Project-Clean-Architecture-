@@ -1413,6 +1413,75 @@ html[b-hbldj3sodx] {
 .text-uppercase[b-rw5dfk6lz9] {
     letter-spacing: 0.5px;
 }
+/* /Components/Pages/AuthForms/SuperAdmin/LoginForm/LoginForm.razor.rz.scp.css */
+/* Background wrapper to fill the screen */
+.login-wrapper[b-wcr5cdktcp] {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #f0f2f5; /* Light subtle grey/blue */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Card Styling */
+.login-card[b-wcr5cdktcp] {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+/* Icon Styling */
+.login-icon-circle[b-wcr5cdktcp] {
+    width: 60px;
+    height: 60px;
+    background-color: #e7f0ff;
+    color: #0d6efd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+/* Form Controls */
+.form-control[b-wcr5cdktcp] {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus[b-wcr5cdktcp] {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+/* Primary Button */
+.btn-student-primary[b-wcr5cdktcp] {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.1s active;
+}
+
+.btn-student-primary:hover[b-wcr5cdktcp] {
+    background-color: #0b5ed7;
+    color: white;
+}
+
+.btn-student-primary:active[b-wcr5cdktcp] {
+    transform: scale(0.98);
+}
+
+/* Small UI Adjustments */
+.extra-small[b-wcr5cdktcp] {
+    font-size: 0.75rem;
+}
+
+.text-uppercase[b-wcr5cdktcp] {
+    letter-spacing: 0.5px;
+}
 /* /Components/Pages/Classes/AllClasses/AllClasses.razor.rz.scp.css */
 .dashboard-wrapper[b-1a6t9hog01] {
     background-color: #f8f9fc;
@@ -4617,4 +4686,36 @@ select.form-select:focus[b-b2jpmu8vmo] {
 .custom-submit-btn:active:not(:disabled)[b-4tvx4n44d8] {
     transform: translateY(0);
 }
-/* /Components/Pages/SuperAdministration/SuperAdministration.razor.rz.scp.css */
+/* /Components/Pages/SuperAdministration/Home/SuperAdministration.razor.rz.scp.css */
+/* Limit the maximum width for ultra-wide monitors to keep it readable */
+.super-admin-container[b-5uvwildcbj] {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Give table rows a bit more breathing room */
+.table > :not(caption) > * > *[b-5uvwildcbj] {
+    padding: 1.25rem 0.75rem;
+}
+
+/* Style the organization code badge */
+.badge[b-5uvwildcbj] {
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+    padding: 0.4em 0.6em;
+}
+
+/* Smooth transitions for row hovers */
+tbody tr[b-5uvwildcbj] {
+    transition: background-color 0.15s ease-in-out;
+}
+
+/* Add a slight lift and shadow to the delete button on hover */
+.action-btn[b-5uvwildcbj] {
+    transition: all 0.2s ease-in-out;
+}
+
+.action-btn:hover[b-5uvwildcbj] {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(220, 53, 69, 0.15);
+}

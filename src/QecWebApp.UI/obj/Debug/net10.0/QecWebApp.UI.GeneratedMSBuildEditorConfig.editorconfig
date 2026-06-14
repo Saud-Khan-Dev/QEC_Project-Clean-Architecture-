@@ -110,6 +110,10 @@ build_metadata.AdditionalFiles.CssScope = b-b5sytzauz3
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BdXRoRm9ybXMvU3R1ZGVudC9Mb2dpbkFjY291bnQvTG9naW5BY2NvdW50LnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-rw5dfk6lz9
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/AuthForms/SuperAdmin/LoginForm/LoginForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BdXRoRm9ybXMvU3VwZXJBZG1pbi9Mb2dpbkZvcm0vTG9naW5Gb3JtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-wcr5cdktcp
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/Classes/AllClasses/AllClasses.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9DbGFzc2VzL0FsbENsYXNzZXMvQWxsQ2xhc3Nlcy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-1a6t9hog01
@@ -274,6 +278,6 @@ build_metadata.AdditionalFiles.CssScope = b-yhbdtq09ob
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdHVkZW50L1VwZGF0ZVByb2ZpbGUvVXBkYXRlUHJvZmlsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-4tvx4n44d8
 
-[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/SuperAdministration/SuperAdministration.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdXBlckFkbWluaXN0cmF0aW9uL1N1cGVyQWRtaW5pc3RyYXRpb24ucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = b-3jtc3dfzvb
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/SuperAdministration/Home/SuperAdministration.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9TdXBlckFkbWluaXN0cmF0aW9uL0hvbWUvU3VwZXJBZG1pbmlzdHJhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-5uvwildcbj

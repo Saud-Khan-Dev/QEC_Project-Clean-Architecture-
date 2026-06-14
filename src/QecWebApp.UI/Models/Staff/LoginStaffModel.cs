@@ -19,9 +19,9 @@ public class LoginStaffModel
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Password is required.")]
-    [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
-    [MaxLength(64, ErrorMessage = "Password cannot exceed 64 characters.")]
-    [RegularExpression(@"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9])\S+$",
-        ErrorMessage = "Password must contain uppercase, lowercase, digit, special character, and no spaces.")]
+    // [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
+    // [MaxLength(64, ErrorMessage = "Password cannot exceed 64 characters.")]
+    // [RegularExpression(@"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9])\S+$",
+    //     ErrorMessage = "Password must contain uppercase, lowercase, digit, special character, and no spaces.")]
     public string Password { get; set; } = string.Empty;
 }

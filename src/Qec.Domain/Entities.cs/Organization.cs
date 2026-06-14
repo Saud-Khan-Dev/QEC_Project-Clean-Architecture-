@@ -8,6 +8,7 @@ public class Organization
   public string Name { get; private set; } = null!;
   public string Code { get; private set; } = null!;
   public string Description { get; private set; } = null!;
+  public bool IsSystemOrganization { get; set; } = false;
   public OrganizationType OrganizationType { get; private set; }
   public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
   private readonly List<User> _users = new();

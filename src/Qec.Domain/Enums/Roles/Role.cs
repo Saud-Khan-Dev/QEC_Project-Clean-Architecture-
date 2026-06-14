@@ -4,5 +4,6 @@ public enum Role
 {
   Student,
   Faculty,
-  Admin
+  Admin,
+  SuperAdmin
 }

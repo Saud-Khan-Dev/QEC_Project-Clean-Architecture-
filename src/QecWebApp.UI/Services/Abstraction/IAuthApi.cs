@@ -11,4 +11,6 @@ public interface IAuthApi
     Task<ApiResult<UserAuthResponseModel>> StaffLoginAccount(StaffLoginRequest request);
     Task<ApiResult<UserAuthResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request);
     Task<ApiResult<UserAuthResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request);
+    Task<ApiResult<SuperAdminLoginResponseModel>> SuperAdminLogin(SuperAdminLoginRequest request);
+
 }

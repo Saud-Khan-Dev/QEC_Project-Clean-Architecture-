@@ -15,7 +15,9 @@ public class OrganizationRepository(ApplicationDbContext db) : IOrganizationRepo
 
   public async Task<List<Organization>> GetAllOrganizations()
   {
-    return await db.Organizations.ToListAsync();
+    return await db.Organizations
+      .Where(o => o.IsSystemOrganization == false)
+     .ToListAsync();
   }
 
   public async Task<Organization?> GetOrganizationByCode(string organizationCode)
@@ -39,7 +41,7 @@ public class OrganizationRepository(ApplicationDbContext db) : IOrganizationRepo
     return organization;
   }
 
-  public async Task RemoveOrganization(int organizationId )
+  public async Task RemoveOrganization(int organizationId)
   {
 
     // Step 1 - Student Assessment

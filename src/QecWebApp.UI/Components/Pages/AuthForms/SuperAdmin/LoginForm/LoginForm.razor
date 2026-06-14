@@ -1,0 +1,106 @@
+@page "/organization/super-admin/login"
+@inject NavigationManager Nav
+@inject IAuthApi AuthApi
+@inject IMapper Mapper
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="login-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5 col-lg-4">
+        <div class="card login-card shadow-sm border-0">
+          <div class="card-body p-4 p-lg-5">
+
+            <div class="text-center mb-4">
+              <div class="login-icon-circle mb-3">
+                <i class="bi bi-mortarboard-fill"></i>
+              </div>
+              <h3 class="fw-bold mb-1">Super Admin Portal</h3>
+              <p class="text-muted small">Log in to manage organizations</p>
+            </div>
+
+            <EditForm Model="_model" FormName="Login-Form" OnValidSubmit="Submit">
+              <DataAnnotationsValidator />
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Email Address</label>
+                <InputText class="form-control" @bind-Value="_model.Email" placeholder="e.g. name@student.edu" />
+                <ValidationMessage For="@(() => _model.Email)" class="text-danger extra-small" />
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label small fw-bold text-uppercase">Password</label>
+                  <a href="#" class="small text-decoration-none">Forgot?</a>
+                </div>
+                <InputText type="password" class="form-control" @bind-Value="_model.Password" placeholder="••••••••" />
+                <ValidationMessage For="@(() => _model.Password)" class="text-danger extra-small" />
+              </div>
+
+              @if (!string.IsNullOrWhiteSpace(error))
+              {
+                <div class="alert alert-danger py-2 small mb-3 border-0 d-flex align-items-center">
+                  <i class="bi bi-exclamation-circle-fill me-2"></i>
+                  <div>@error</div>
+                </div>
+              }
+
+              <button class="btn btn-student-primary w-100 py-2 fw-bold" type="submit">
+                Sign In
+              </button>
+            </EditForm>
+
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button class="btn btn-link btn-sm text-secondary text-decoration-none" @onclick='() => Nav.NavigateTo("/")'>
+            <i class="bi bi-arrow-left me-1"></i> Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+@code {
+  @code {
+    [SupplyParameterFromForm(FormName = "Login-Form")]
+    private SuperAdminLoginModel _model { get; set; } = new();
+
+    [Parameter] public int OrganizationId { get; set; }
+    private string? error;
+
+    private async Task Submit()
+    {
+      error = null;
+      var request = Mapper.Map<SuperAdminLoginRequest>(_model);
+      var result = await AuthApi.SuperAdminLogin(request);
+      if (result.IsSuccess && result.Value.Role == Roles.SuperAdmin)
+      {
+        var httpContext = HttpContextAccessor.HttpContext;
+        if (httpContext != null)
+        {
+          var cookieOptions = new CookieOptions
+          {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddHours(2)
+          };
+
+          // Set the token received from the API into a browser cookie
+          httpContext.Response.Cookies.Append("AuthToken", result.Value.Token, cookieOptions);
+        }
+
+        Nav.NavigateTo($"/organizations/manage");
+      }
+      else
+      {
+        error = result.Message;
+      }
+    }
+  }
+
+}

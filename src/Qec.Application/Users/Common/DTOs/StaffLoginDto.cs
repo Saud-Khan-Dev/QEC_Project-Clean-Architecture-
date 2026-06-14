@@ -5,4 +5,4 @@ public record StaffLoginDto(
     string EmployeeId,
     string Email,
     string Password
-    );
+);
