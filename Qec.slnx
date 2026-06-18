@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qec.Application/Qec.Application.csproj" />
+    <Project Path="src/Qec.Contract/Qec.Contract.csproj" />
+    <Project Path="src/Qec.Domain/Qec.Domain.csproj" />
+    <Project Path="src/Qec.Infrastructure/Qec.Infrastructure.csproj" />
+    <Project Path="src/Qec.WebApi/Qec.WebApi.csproj" />
+    <Project Path="src/QecWebApp.UI/QecWebApp.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/UnitTest/">
+    <Project Path="tests/UnitTest/Qec.Application.UnitTests/Qec.Application.UnitTests.csproj" />
+    <Project Path="tests/UnitTest/Qec.Domain.UnitTests/Qec.Domain.UnitTests.csproj" />
+    <Project Path="tests/UnitTest/Qec.Infrastructure.UnitTests/Qec.Infrastructure.UnitTests.csproj" />
+    <Project Path="tests/UnitTest/Qec.WebApi.UnitTests/Qec.WebApi.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -30,7 +30,6 @@ public class CreateAssessmentCommandHandler(IClassRepository classRepository, IO
       return Result<bool>.Error("No user found");
 
     }
-
     var assessment = new Domain.Entities.cs.Assessment(request.Dto.AssessmentTitle, classId.Id, request.Dto.BaseMarks, user.Faculty.Id, request.Dto.Category);
 
     if (request.Dto.Category.Equals(Category.Assignment) && !string.IsNullOrWhiteSpace(request.Dto.AssignmentTemplateQuestions))
