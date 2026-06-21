@@ -11,7 +11,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Command.CreateAccount;
 
-public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<CreateAccountCommand, Result<AuthResponseDto>>
+public class CreateAccountCommandHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IHasher passwordHasher) : IRequestHandler<CreateAccountCommand, Result<AuthResponseDto>>
 {
     public async Task<Result<AuthResponseDto>> Handle(CreateAccountCommand request, CancellationToken cancellationToken)
     {
@@ -27,7 +27,7 @@ public class CreateAccountCommandHandler(IOrganizationRepository organizationRep
         {
             return Result<AuthResponseDto>.Error("User already exist with this email");
         }
-        var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
+        var hashedPassword = passwordHasher.Hash(request.Dto.Password);
         var user = new User(request.Dto.Name, request.Dto.Email, hashedPassword, Role.Student, request.Dto.Gender, request.Dto.PhoneNumber);
         var newUser = await userRepository.AddAsync(user);
         var student = new Domain.Entities.cs.Student(user.Id, false, false);

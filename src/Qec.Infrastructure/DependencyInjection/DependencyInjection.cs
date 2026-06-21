@@ -118,7 +118,7 @@ public static class DependencyInjection
 
       //JWT Section
       services.AddSingleton<IJwtToken, JwtToken>();
-      services.AddSingleton<IPasswordHasher, PasswordHasher>();
+      services.AddSingleton<IHasher, PasswordHasher>();
       return services;
    }
 

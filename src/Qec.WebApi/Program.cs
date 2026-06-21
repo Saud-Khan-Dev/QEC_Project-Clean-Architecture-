@@ -10,6 +10,7 @@ app.UseMiddleware<GloabalException>();
 app.UseCors("MyAllowSpecificOrigin");
 // app.UseHttpsRedirection();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 app.MapControllers();
  app.Run();

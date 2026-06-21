@@ -1,4 +1,6 @@
 using System.Text;
+using System.Threading.RateLimiting;
+using Grpc.Core;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Qec.Application.Common.Interface.ICurrentUser;
@@ -61,6 +63,29 @@ public static class DependencyInjection
       }
         };
       });
+
+    services.AddRateLimiter(opt =>
+    {
+      opt.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+      opt.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(
+context =>
+{
+  var userId = context.User
+                   .FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)
+                   ?.Value
+                   ?? "anonymous";
+  return RateLimitPartition.GetSlidingWindowLimiter(
+partitionKey: userId, factory: _ => new SlidingWindowRateLimiterOptions
+{
+  PermitLimit = 100,
+  Window = TimeSpan.FromMinutes(1),
+  SegmentsPerWindow = 6,
+  QueueLimit = 0
+}
+  );
+}
+      );
+    });
 
     services.AddApplication();
     services.AddInfrastructure(configuration);

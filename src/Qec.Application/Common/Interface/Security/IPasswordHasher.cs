@@ -1,7 +1,7 @@
 namespace Qec.Application.Common.Interface.Security;
 
-public interface IPasswordHasher
+public interface IHasher
 {
-  string HashPassword(string password);
+  string Hash(string password);
   bool Verify(string password, string hash);
 }

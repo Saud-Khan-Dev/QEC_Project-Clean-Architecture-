@@ -7,7 +7,8 @@ public class LoginAccountValidator:AbstractValidator<LoginQuery>
 {
     public LoginAccountValidator()
     {
-        RuleFor(x => x.Dto.OrganizationId);
+        RuleFor(x => x.Dto.OrganizationId)
+        .GreaterThan(0);
         RuleFor(x => x.Dto.Password)
             .NotEmpty().WithMessage("Password is required.")
             .MinimumLength(8).WithMessage("Password must be at least 8 characters long.")

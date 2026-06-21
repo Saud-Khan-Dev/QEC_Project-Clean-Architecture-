@@ -9,7 +9,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Student.Query.LoginQuery;
 
-public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IPasswordHasher passwordHasher) : IRequestHandler<LoginQuery, Result<AuthResponseDto>>
+public class LoginQueryHandler(IOrganizationRepository organizationRepository, IJwtToken jwtToken, IUserRepository userRepository, IHasher passwordHasher) : IRequestHandler<LoginQuery, Result<AuthResponseDto>>
 {
   public async Task<Result<AuthResponseDto>> Handle(LoginQuery request, CancellationToken cancellationToken)
   {

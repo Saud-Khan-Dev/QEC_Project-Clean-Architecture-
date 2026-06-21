@@ -25,7 +25,7 @@ public class RedisCacheService(IDistributedCache distributedCache) : ICacheServi
     var res = await factory();
     if (res is not null)
     {
-      await SetAsync<T>(key, res, cancellationToken);
+      await SetAsync<T>(key, res, cancellationToken, null);
     }
     return res;
   }
@@ -35,14 +35,23 @@ public class RedisCacheService(IDistributedCache distributedCache) : ICacheServi
     await distributedCache.RemoveAsync(key, cancellationToken);
   }
 
-  public async Task SetAsync<T>(string key, T value, CancellationToken cancellationToken = default) where T : class
+  public async Task SetAsync<T>(string key, T value, CancellationToken cancellationToken = default, TimeSpan? ttl = null) where T : class
   {
     var cacheValue = JsonConvert.SerializeObject(value);
+
+    var options = new DistributedCacheEntryOptions();
+    if (ttl.HasValue)
+    {
+      options.AbsoluteExpirationRelativeToNow = ttl;
+    }
 
     await distributedCache.SetStringAsync(
         key,
         cacheValue,
+        options,
         cancellationToken
     );
   }
+
+
 }

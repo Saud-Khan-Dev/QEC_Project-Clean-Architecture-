@@ -11,7 +11,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Users.Admin.Command.CreateAdmin;
 
-public class CreateCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository,IPasswordHasher passwordHasher) : IRequestHandler<CreateCommand, Result<AuthResponseDto>>
+public class CreateCommandHandler(IUserRepository repository, IJwtToken jwtToken, IOrganizationRepository organizationRepository, IHasher passwordHasher) : IRequestHandler<CreateCommand, Result<AuthResponseDto>>
 {
   public async Task<Result<AuthResponseDto>> Handle(CreateCommand request, CancellationToken cancellationToken)
   {
@@ -27,7 +27,7 @@ public class CreateCommandHandler(IUserRepository repository, IJwtToken jwtToken
     {
       return Result<AuthResponseDto>.Error("No Organization exist with this Id");
     }
-    var hashedPassword = passwordHasher.HashPassword(request.Dto.Password);
+    var hashedPassword = passwordHasher.Hash(request.Dto.Password);
     var user = new User(request.Dto.Name, request.Dto.Email, hashedPassword, Role.Admin, request.Dto.Gender, request.Dto.PhoneNumber);
     var newUser = await repository.AddAsync(user);
     var admin = new Domain.Entities.cs.Admin(newUser.Id, request.Dto.EmployeeId, request.Dto.Qualification);
