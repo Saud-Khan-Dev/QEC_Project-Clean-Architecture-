@@ -21,7 +21,7 @@ public class ForgetPasswordCommandHandler(IUserRepository userRepository, ICache
     //Hasing Key
     var hashedOTP = hasher.Hash(otp);
     //Store it in Redis
-    var cacheKey = $"organizationId{request.OrganizationId}:user:email:{request.Email}";
+    var cacheKey = $"organizationId{request.OrganizationId}:user:id{user.Id}:email:{request.Email}";
     await cacheService.SetAsync(cacheKey, hashedOTP, cancellationToken, TimeSpan.FromMinutes(5));
 
     return Result<bool>.Ok(true);

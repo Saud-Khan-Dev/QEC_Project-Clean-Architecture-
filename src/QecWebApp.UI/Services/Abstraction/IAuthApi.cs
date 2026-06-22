@@ -12,5 +12,7 @@ public interface IAuthApi
     Task<ApiResult<UserAuthResponseModel>> CreateFacultyAccount(RegisterAcedamicPersonRequest request);
     Task<ApiResult<UserAuthResponseModel>> CreateAdminAccount(RegisterAcedamicPersonRequest request);
     Task<ApiResult<SuperAdminLoginResponseModel>> SuperAdminLogin(SuperAdminLoginRequest request);
+    Task<ApiResult<bool>> ForgetPassword(ForgetPasswordRequest request);
+
 
 }

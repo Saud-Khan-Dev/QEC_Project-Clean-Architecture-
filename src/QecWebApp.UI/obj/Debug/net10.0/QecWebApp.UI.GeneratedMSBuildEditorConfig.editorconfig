@@ -98,6 +98,10 @@ build_metadata.AdditionalFiles.CssScope = b-4bhxdo7vod
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Bc3Nlc3NtZW50L01jcUFzc2Vzc21lbnQvTWNxQXNzZXNzbWVudC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-hbldj3sodx
 
+[/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/AuthForms/ForgetPassword/ForgetPassword.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BdXRoRm9ybXMvRm9yZ2V0UGFzc3dvcmQvRm9yZ2V0UGFzc3dvcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-nnjsmaj9hl
+
 [/home/saud/Work/Coding_Env/C\# Projects With DotnetCore/QEC_Project/src/QecWebApp.UI/Components/Pages/AuthForms/Staff/Login/LoginStaff.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BdXRoRm9ybXMvU3RhZmYvTG9naW4vTG9naW5TdGFmZi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-6vnsq1vwe6

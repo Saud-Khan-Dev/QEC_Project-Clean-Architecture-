@@ -103,8 +103,10 @@ public static class DependencyInjection
       services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
       services.AddScoped<IAssignmentTemplateRepository, AssignmentTemplateRepository>();
       services.AddScoped<IAssignmentSubmissionRepository, AssignmentSubmissionRepository>();
-      //Caching 
+      //Services 
       services.AddSingleton<ICacheService, RedisCacheService>();
+      services.AddSingleton<INotificationService, SendOTPNotificationByEmail>();
+
 
 
 

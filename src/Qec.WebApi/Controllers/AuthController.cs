@@ -123,5 +123,20 @@ namespace Qec.WebApi.Controllers
             });
             return Ok(result);
         }
+
+
+        // Forget Password Controller:-
+        [HttpPost("forget")]
+        public async Task<ActionResult> ForgetPassword([FromBody] ForgetPasswordRequest request)
+        {
+            var command = mapper.Map<ForgetPasswordCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
     }
 }

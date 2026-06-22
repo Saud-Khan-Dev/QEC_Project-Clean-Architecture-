@@ -12,7 +12,7 @@ public class AuthConfig : IRegister
     config.NewConfig<CreateAccountModel, StudentCreateAccountRequest>();
     config.NewConfig<LoginAccountModel, StudentLoginRequest>();
     config.NewConfig<LoginStaffModel, StaffLoginRequest>();
-
+    config.NewConfig<ForgetPasswordModel, ForgetPasswordRequest>();
 
   }
 }

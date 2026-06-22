@@ -9,5 +9,7 @@ public class AuthMappingConfig : IRegister
   public void Register(TypeAdapterConfig config)
   {
     config.NewConfig<AuthResponseDto, UserResponse>();
+    config.NewConfig<ForgetPasswordRequest, ForgetPasswordCommand>()
+    .Map(des => des, src => src);
   }
 }
