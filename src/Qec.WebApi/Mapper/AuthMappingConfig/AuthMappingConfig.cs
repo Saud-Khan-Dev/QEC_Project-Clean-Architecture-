@@ -11,5 +11,8 @@ public class AuthMappingConfig : IRegister
     config.NewConfig<AuthResponseDto, UserResponse>();
     config.NewConfig<ForgetPasswordRequest, ForgetPasswordCommand>()
     .Map(des => des, src => src);
+    config.NewConfig<VerifyOTPRequest, VerifyOTPCommand>()
+    .Map(des => des.Dto, src => src);
+
   }
 }

@@ -138,5 +138,18 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
+
+        [HttpPost("otp-verification")]
+        public async Task<ActionResult> OTPVerification([FromBody] VerifyOTPRequest request)
+        {
+            var command = mapper.Map<VerifyOTPCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
     }
 }
