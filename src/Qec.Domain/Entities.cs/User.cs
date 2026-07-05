@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Qec.Domain.Enums.Roles;
 
 namespace Qec.Domain.Entities.cs;
@@ -51,7 +52,7 @@ public class User
   }
 
 
-  public void UpdateUserData(string name, string email, string? passwordHash,string phoneNumber)
+  public void UpdateUserData(string name, string email, string? passwordHash, string phoneNumber)
   {
     if (!string.IsNullOrEmpty(passwordHash))
     {
@@ -60,6 +61,11 @@ public class User
     Name = name;
     Email = email;
     PhoneNumber = phoneNumber;
+  }
+  
+  public void ResetPassword(string newPassword)
+  {
+    PasswordHash = newPassword;
   }
 
 }

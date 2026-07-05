@@ -14,5 +14,9 @@ public interface IAuthApi
     Task<ApiResult<SuperAdminLoginResponseModel>> SuperAdminLogin(SuperAdminLoginRequest request);
     Task<ApiResult<bool>> ForgetPassword(ForgetPasswordRequest request);
 
+    Task<ApiResult<ForgetPasswordResponseModel>> VerifyOTP(VerifyOTPRequest request);
+    Task<ApiResult<bool>> ResetPassword(ResetPasswordRequest request);
+
+
 
 }

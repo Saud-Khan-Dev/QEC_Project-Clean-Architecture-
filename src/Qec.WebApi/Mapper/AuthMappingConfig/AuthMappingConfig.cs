@@ -13,6 +13,8 @@ public class AuthMappingConfig : IRegister
     .Map(des => des, src => src);
     config.NewConfig<VerifyOTPRequest, VerifyOTPCommand>()
     .Map(des => des.Dto, src => src);
+    config.NewConfig<ResetPasswordRequest, ResetPasswordCommand>()
+    .Map(des => des.Dto, src => src);
 
   }
 }

@@ -14,7 +14,7 @@ public class DeleteCommandHandler(IClassRepository classRepository, ICacheServic
       return Result<bool>.Error("Unable to delete please provide correct parameters");
     }
     await classRepository.SaveChangesInClassTable();
-    var cacheKey = $"organizaton:{request.OrganizationId}::class{request.ClassId}";
+    var cacheKey = $"organizaton:{request.OrganizationId}:class{request.ClassId}";
     await cacheService.RemoveAsync(cacheKey,cancellationToken);
     return Result<bool>.Ok(true);
   }

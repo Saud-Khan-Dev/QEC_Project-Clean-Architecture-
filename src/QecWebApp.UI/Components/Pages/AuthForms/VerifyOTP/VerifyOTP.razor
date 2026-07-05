@@ -1,0 +1,126 @@
+@page "/org/{OrganizationId:int}/{UserId:int}/otp-verification"
+@rendermode InteractiveServer
+@inject IAuthApi AuthApi
+@inject IMapper Mapper
+@inject NavigationManager Nav
+
+<div class="auth-container">
+  <div class="card shadow-sm auth-card">
+    <div class="card-body p-4 p-md-5">
+
+      <div class="text-center mb-4">
+        <h3 class="fw-bold">Verify OTP</h3>
+        <p class="text-muted">Enter the One-Time Password sent to your email address.</p>
+      </div>
+
+      <!-- Error Message Alert -->
+      @if (!string.IsNullOrEmpty(ErrorMessage))
+      {
+        <div class="alert alert-danger d-flex align-items-center" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <div>@ErrorMessage</div>
+        </div>
+      }
+
+      <!-- Success Message Alert -->
+      @if (!string.IsNullOrEmpty(SuccessMessage))
+      {
+        <div class="alert alert-success d-flex align-items-center" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <div>@SuccessMessage</div>
+        </div>
+      }
+
+      <EditForm Model="_model" FormName="Verify-otp-from" OnValidSubmit="Submit">
+        <DataAnnotationsValidator />
+
+        <div class="form-floating mb-4">
+          <InputText id="otpInput" class="form-control otp-input" placeholder="123456" @bind-Value="_model.Otp"
+                     autocomplete="one-time-code" />
+          <label for="otpInput">Enter OTP</label>
+          <ValidationMessage For="@(() => _model.Otp)" class="text-danger mt-1 small" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2" disabled="@_isSubmitting">
+          @if (_isSubmitting)
+          {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <span>Verifying...</span>
+          }
+          else
+          {
+            <span>Verify Code</span>
+          }
+        </button>
+      </EditForm>
+
+      <div class="text-center mt-4">
+        <a href="/org/@OrganizationId/password-forget" class="text-decoration-none text-muted">Didn't receive a code?
+          Try again</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+@code {
+  [Parameter]
+  public int OrganizationId { get; set; }
+
+  [Parameter]
+  public int UserId { get; set; }
+
+  [SupplyParameterFromForm(FormName = "Verify-otp-from")]
+  private VerifyOTPModel _model { get; set; } = new();
+
+  private string ErrorMessage = "";
+  private string SuccessMessage = "";
+  private bool _isSubmitting = false;
+
+  protected override void OnInitialized()
+  {
+    _model ??= new();
+    _model.OrganizationId = OrganizationId;
+    _model.UserId = UserId;
+  }
+
+  protected async Task Submit()
+  {
+    ErrorMessage = "";
+    SuccessMessage = "";
+    _isSubmitting = true;
+
+    try
+    {
+      var request = Mapper.Map<VerifyOTPRequest>(_model);
+      var response = await AuthApi.VerifyOTP(request);
+
+      if (response.IsSuccess)
+      {
+        SuccessMessage = "OTP Verified! Redirecting...";
+
+        // Small delay to show the success message before navigating
+        await Task.Delay(1000);
+        GotoResetPasswordPage();
+      }
+      else
+      {
+        // Display the error message returned from the API
+        ErrorMessage = response.Message ?? "Invalid OTP. Please try again.";
+      }
+    }
+    catch (Exception)
+    {
+      ErrorMessage = "An unexpected error occurred. Please try again later.";
+    }
+    finally
+    {
+      _isSubmitting = false;
+    }
+  }
+
+  private void GotoResetPasswordPage()
+  {
+    Nav.NavigateTo($"/org/{OrganizationId}/{UserId}/reset-password");
+  }
+}

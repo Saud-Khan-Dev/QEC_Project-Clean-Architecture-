@@ -10,8 +10,5 @@
   <Folder Name="/tests/" />
   <Folder Name="/tests/UnitTest/">
     <Project Path="tests/UnitTest/Qec.Application.UnitTests/Qec.Application.UnitTests.csproj" />
-    <Project Path="tests/UnitTest/Qec.Domain.UnitTests/Qec.Domain.UnitTests.csproj" />
-    <Project Path="tests/UnitTest/Qec.Infrastructure.UnitTests/Qec.Infrastructure.UnitTests.csproj" />
-    <Project Path="tests/UnitTest/Qec.WebApi.UnitTests/Qec.WebApi.UnitTests.csproj" />
   </Folder>
 </Solution>

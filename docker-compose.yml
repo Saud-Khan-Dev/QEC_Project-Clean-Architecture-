@@ -19,12 +19,11 @@ services:
     ports:
       - "5000:8080"
     environment:
-      # 💡 Uses double underscores to override the nested ApiSettings object
       - ApiSettings__BaseUrl=http://api:8080/api
       - ApiSettings__AIApi=http://host.docker.internal:11434/api/generate
       - ApiSettings__ImageUrl=http://localhost:4999
     extra_hosts:
-      - "host.docker.internal:host-gateway" # 💡 Required on Linux to let Docker talk to your local Ollama instance
+      - "host.docker.internal:host-gateway" 
     depends_on:
       - api
 

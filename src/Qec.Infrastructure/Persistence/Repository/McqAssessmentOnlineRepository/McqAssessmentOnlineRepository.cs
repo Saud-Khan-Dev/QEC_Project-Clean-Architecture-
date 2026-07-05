@@ -17,7 +17,7 @@ public class McqAssessmentOnlineRepository
   public async Task<McqAssessmentOnline?> GetMcqAssessment(int organizationId, int assessmentId)
   {
     var time = DateTime.Now;
-
+    Console.WriteLine($"Checking Assessment: {assessmentId} for Org: {organizationId} at Time: {time}");
     return await db.McqAssessmentOnlines
         .Include(m => m.McqQuestions)
         .FirstOrDefaultAsync(m =>

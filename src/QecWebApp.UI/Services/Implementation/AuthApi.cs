@@ -151,6 +151,32 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
     }
   }
 
+  public async Task<ApiResult<bool>> ResetPassword(ResetPasswordRequest request)
+  {
+    try
+    {
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/auth/reset-password", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return ApiResult<bool>.Ok(data.Value);
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error(
+        "Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+
+      return ApiResult<bool>.Error("An unexpected error occurred");
+
+    }
+  }
+
   public async Task<ApiResult<UserAuthResponseModel>> StaffLoginAccount(StaffLoginRequest request)
   {
     try
@@ -199,6 +225,32 @@ public class AuthApi(HttpClient http, IBaseApi api) : IAuthApi
     {
 
       return ApiResult<SuperAdminLoginResponseModel>.Error("An unexpected error occurred");
+
+    }
+  }
+
+  public async Task<ApiResult<ForgetPasswordResponseModel>> VerifyOTP(VerifyOTPRequest request)
+  {
+    try
+    {
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + "/auth/otp-verification", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<ForgetPasswordResponseModel>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<ForgetPasswordResponseModel>>() ?? ApiResult<ForgetPasswordResponseModel>.Error("Empty Response from server");
+      return ApiResult<ForgetPasswordResponseModel>.Ok(data.Value);
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<ForgetPasswordResponseModel>.Error(
+        "Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+
+      return ApiResult<ForgetPasswordResponseModel>.Error("An unexpected error occurred");
 
     }
   }

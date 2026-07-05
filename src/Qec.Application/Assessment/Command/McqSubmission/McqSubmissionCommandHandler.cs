@@ -75,13 +75,13 @@ public class McqSubmissionCommandHandler(IMcqAssessmentOnlineRepository mcqAsses
     }
     var isSubmitted = await studentAssessmentRepository.IsStudentAssessmentExist(request.Dto.StudentId, request.Dto.AssessmentId);
 
-    if (!isSubmitted)
-    {
-      return Result<bool>.Error("Already submitted");
+    // if (!isSubmitted)
+    // {
+    //   return Result<bool>.Error("Already submitted");
 
-    }
+    // }
 
-    var newAssessment = new StudentAssessment(request.Dto.StudentId, request.Dto.AssessmentId, obtainedMarks:score);
+    var newAssessment = new StudentAssessment(request.Dto.StudentId, request.Dto.AssessmentId, score);
 
     await studentAssessmentRepository.AddStudentAssessment(newAssessment);
     await studentAssessmentRepository.SaveChangesInStudentAssessmentTable();

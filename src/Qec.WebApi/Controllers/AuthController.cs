@@ -151,5 +151,17 @@ namespace Qec.WebApi.Controllers
             return Ok(result);
 
         }
+        [HttpPost("reset-password")]
+        public async Task<ActionResult> ResetPassword([FromBody] VerifyOTPRequest request)
+        {
+            var command = mapper.Map<ResetPasswordCommand>(request);
+            var result = await mediator.Send(command);
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+
+        }
     }
 }
