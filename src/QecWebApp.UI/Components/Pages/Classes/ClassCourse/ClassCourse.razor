@@ -4,107 +4,126 @@
 @inject IClassApi ClassApi
 @inject NavigationManager Nav
 
-<div class="dashboard-wrapper container-fluid py-4 px-lg-5">
-    <div class="row g-4">
+<div class="class-dashboard-layout">
 
-        <div class="col-lg-4 col-xl-3">
-            <div class="sticky-sidebar">
+    <!-- LEFT SIDEBAR: Context & Resources -->
+    <aside class="dashboard-sidebar">
 
-                @if (course != null)
-                {
-                    <div class="course-info-card p-4 rounded-4 shadow-sm bg-white border">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="course-icon-bg shadow-sm">
-                                <i class="bi bi-book-half text-primary"></i>
-                            </div>
-                            <div class="ms-3">
-                                <span class="text-uppercase text-muted fw-bold d-block"
-                                      style="font-size:0.7rem; letter-spacing:1px;">Course Details</span>
-                                <h5 class="fw-bold text-dark mb-0">@course.CourseTitle</h5>
-                            </div>
-                        </div>
-                        <p class="text-muted small mb-4">@course.Description</p>
-                        <div class="syllabus-stats bg-light p-3 rounded-3">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small"><i class="bi bi-clock me-2"></i>Lectures</span>
-                                <span class="fw-bold small">@course.LectureHours hrs</span>
-                            </div>
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted small"><i class="bi bi-cpu me-2"></i>Lab</span>
-                                <span class="fw-bold small">@course.LabHours hrs</span>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span class="text-muted small"><i class="bi bi-info-circle me-2"></i>Type</span>
-                                <span
-                                    class="badge @(course.IsElective ? "bg-warning-subtle text-warning" : "bg-primary-subtle text-primary") rounded-pill">
-                                    @(course.IsElective ? "Elective" : "Core")
-                                </span>
-                            </div>
-                        </div>
+        @if (course != null)
+        {
+            <div class="course-glass-card stagger-1">
+                <div class="card-glow-accent"></div>
+                <div class="course-header-row">
+                    <div class="course-icon-gradient">
+                        <i class="bi bi-book-half"></i>
                     </div>
-                }
-
-                <div class="quick-actions-wrapper mt-4">
-                    <div class="section-header d-flex align-items-center mb-3">
-                        <div class="section-dot bg-info"></div>
-                        <h5 class="mb-0 ms-2">Resources</h5>
-                    </div>
-                    <div class="d-flex flex-column gap-3">
-                        <div class="action-card small-card"
-                             @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/class/{ClassId}/assessment"))">
-                            <div class="icon-box-sm bg-warning bg-opacity-10 text-warning">
-                                <i class="bi bi-journal-check"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">View Assessments</h6>
-                                <small class="text-muted" style="font-size: 0.7rem;">Quizzes & Exams</small>
-                            </div>
-                        </div>
-                        <div class="action-card small-card"
-                             @onclick="@(() => Nav.NavigateTo($"/class/{ClassId}/study-material"))">
-                            <div class="icon-box-sm bg-info bg-opacity-10 text-info">
-                                <i class="bi bi-book-half"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Study Material</h6>
-                                <small class="text-muted" style="font-size: 0.7rem;">Slides & Notes</small>
-                            </div>
-                        </div>
-                        <div class="action-card small-card"
-                             @onclick="@(() => Nav.NavigateTo($"/{ClassId}/assignments"))">
-                            <div class="icon-box-sm bg-info bg-opacity-10 text-info">
-                                <i class="bi bi-file-earmark-text"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Assignments</h6>
-                                <small class="text-muted" style="font-size: 0.7rem;">Get or Upload the Assignments</small>
-                            </div>
-                        </div>
+                    <div class="course-titles">
+                        <span class="micro-label">Course Overview</span>
+                        <h2 class="course-title-text">@course.CourseTitle</h2>
                     </div>
                 </div>
+                <p class="course-description-text">@course.Description</p>
 
-                <div class="support-box mt-4 p-3 rounded-4 bg-primary text-white shadow-sm">
-                    <h6 class="fw-bold mb-1 small"><i class="bi bi-question-circle me-2"></i>Need Help?</h6>
-                    <p class="mb-0" style="font-size:0.75rem; opacity:0.9;">Contact your faculty member if you cannot
-                        access resources.</p>
+                <div class="course-metrics-grid">
+                    <div class="metric-pill">
+                        <i class="bi bi-clock metric-icon text-indigo"></i>
+                        <div class="metric-data">
+                            <span class="metric-lbl">Lectures</span>
+                            <span class="metric-val">@course.LectureHours hrs</span>
+                        </div>
+                    </div>
+                    <div class="metric-pill">
+                        <i class="bi bi-cpu metric-icon text-cyan"></i>
+                        <div class="metric-data">
+                            <span class="metric-lbl">Labs</span>
+                            <span class="metric-val">@course.LabHours hrs</span>
+                        </div>
+                    </div>
+                    <div class="metric-pill full-width">
+                        <i class="bi bi-info-circle metric-icon text-slate"></i>
+                        <div class="metric-data row-layout">
+                            <span class="metric-lbl">Classification</span>
+                            <span class="type-badge @(course.IsElective ? "badge-elective" : "badge-core")">
+                                @(course.IsElective ? "Elective" : "Core")
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
+        }
 
-            <div class="col-lg-8 col-xl-9">
-                <div class="content-area">
-                    <div class="section-header d-flex align-items-center mb-4">
-                        <div class="section-dot bg-success"></div>
-                        <h5 class="mb-0 ms-2">Your Performance</h5>
-                    </div>
-                    <MarksCard OrganizationId="OrganizationId" ClassId="ClassId" StudentId="StudentId" />
-                </div>
+        <div class="quick-actions-container stagger-2">
+            <div class="section-title-wrapper">
+                <div class="title-pulse-dot dot-indigo"></div>
+                <h3 class="section-title">Learning Resources</h3>
             </div>
 
+            <div class="action-card-list">
+                <button class="interactive-action-card"
+                        @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/class/{ClassId}/assessment"))">
+                    <div class="action-icon-wrap icon-amber">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <div class="action-text-wrap">
+                        <span class="action-title">Assessments</span>
+                        <span class="action-desc">Quizzes & Exams</span>
+                    </div>
+                    <i class="bi bi-chevron-right action-arrow"></i>
+                </button>
+
+                <button class="interactive-action-card"
+                        @onclick="@(() => Nav.NavigateTo($"/class/{ClassId}/study-material"))">
+                    <div class="action-icon-wrap icon-cyan">
+                        <i class="bi bi-file-earmark-slides"></i>
+                    </div>
+                    <div class="action-text-wrap">
+                        <span class="action-title">Study Material</span>
+                        <span class="action-desc">Lecture Slides & Notes</span>
+                    </div>
+                    <i class="bi bi-chevron-right action-arrow"></i>
+                </button>
+
+                <button class="interactive-action-card" @onclick="@(() => Nav.NavigateTo($"/{ClassId}/assignments"))">
+                    <div class="action-icon-wrap icon-emerald">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div class="action-text-wrap">
+                        <span class="action-title">Assignments</span>
+                        <span class="action-desc">Upload & Review Work</span>
+                    </div>
+                    <i class="bi bi-chevron-right action-arrow"></i>
+                </button>
+            </div>
         </div>
-    </div>
-@code {
 
+        <div class="support-gradient-banner stagger-3">
+            <div class="banner-glass-overlay"></div>
+            <div class="banner-content">
+                <h4 class="banner-title"><i class="bi bi-headset me-2"></i>Need Assistance?</h4>
+                <p class="banner-text">Contact your faculty member immediately if you are unable to access your required
+                    modules.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT: Performance & Charts -->
+        <main class="dashboard-main-view stagger-4">
+            <div class="content-header-card">
+                <div class="section-title-wrapper">
+                    <div class="title-pulse-dot dot-emerald"></div>
+                    <h3 class="section-title">Academic Performance</h3>
+                </div>
+                <div class="header-decoration-line"></div>
+            </div>
+
+            <div class="performance-canvas">
+                <MarksCard OrganizationId="OrganizationId" ClassId="ClassId" StudentId="StudentId" />
+            </div>
+        </main>
+
+    </div>
+
+@code {
     [Parameter] public int OrganizationId { get; set; }
     [Parameter] public int ClassId { get; set; }
     [Parameter] public int StudentId { get; set; }

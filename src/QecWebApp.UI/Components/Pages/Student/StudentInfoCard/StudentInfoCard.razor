@@ -1,69 +1,96 @@
 @inject IStudentApi StudentApi
 
-<div class="student-card-container">
+<div class="profile-telemetry-wrapper">
     @if (student == null && string.IsNullOrEmpty(errorMessage))
     {
-        <div class="loading-placeholder">
-            <div class="spinner-border text-primary" role="status"></div>
+        <div class="loading-workspace-pulse">
+            <div class="mesh-scanner-ring"></div>
+            <p class="scanning-text-token">Retrieving Identity Metadata...</p>
         </div>
     }
     else if (!string.IsNullOrEmpty(errorMessage))
     {
-        <div class="alert alert-danger m-3 py-2 small shadow-sm">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i> @errorMessage
+        <div class="terminal-exception-alert">
+            <div class="alert-accent-edge"></div>
+            <i class="bi bi-exclamation-octagon-fill alert-icon"></i>
+            <div class="alert-message-content">
+                <span class="alert-label">Registry Exception</span>
+                <p class="alert-text">@errorMessage</p>
+            </div>
         </div>
     }
     else if (student != null)
     {
-        <div class="profile-card shadow">
-            <div class="header-blue"></div>
+        <div class="identity-node-card">
+            <!-- Decorative Subtle Accent Glow -->
+            <div class="card-atmospheric-underlay"></div>
 
-            <div class="avatar-wrapper">
-                <div class="avatar-circle shadow-sm">
-                    @student.Name[0]
+            <!-- Profile Overview Header -->
+            <div class="profile-masthead-region">
+                <div class="avatar-shield-container">
+                    <div class="avatar-hex-canvas">
+                        <span class="avatar-initial-glyph">@student.Name[0]</span>
+                    </div>
+                    <span
+                    class="status-indicator-dot @(student.IsActive ? "indicator-active" : "indicator-inactive")"></span>
+                </div>
+
+                <div class="identity-core-meta">
+                    <h3 class="student-display-name">@student.Name</h3>
+                    <p class="student-routing-email">@student.Email</p>
+
+                    <div class="badge-telemetry-row">
+                        <span class="security-role-badge">
+                            <i class="bi bi-shield-lock-fill"></i> @student.Role
+                        </span>
+                        <span class="operational-status-badge @(student.IsActive ? "status-active" : "status-inactive")">
+                            <span class="status-mini-pulse"></span>
+                            @(student.IsActive ? "Active Console" : "Suspended Node")
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <div class="card-body-custom">
-                <h3 class="student-name">@student.Name</h3>
-                <p class="student-email">@student.Email</p>
-
-                <div class="badge-row">
-                    <span class="custom-badge role-badge">
-                        <i class="bi bi-person-badge me-1"></i> @student.Role
-                    </span>
-                    <span class="custom-badge status-badge @(student.IsActive ? "active" : "inactive")">
-                        <i class="bi @(student.IsActive ? "bi-check-circle" : "bi-x-circle") me-1"></i>
-                        @(student.IsActive ? "Active" : "Inactive")
-                    </span>
+            <!-- Telemetry Attribute Matrix -->
+            <div class="telemetry-data-matrix">
+                <div class="matrix-data-cell">
+                    <div class="cell-glow-border"></div>
+                    <label class="matrix-label">System Identity</label>
+                    <span class="matrix-value value-highlight-cyan">#@student.Id</span>
                 </div>
 
-                <div class="info-grid shadow-sm">
-                    <div class="info-group">
-                        <label>Student ID</label>
-                        <span>#@student.Id</span>
+                <div class="matrix-data-cell">
+                    <div class="cell-glow-border"></div>
+                    <label class="matrix-label">Tenant Identifier</label>
+                    <span class="matrix-value">ORG-//@student.OrganizationId</span>
+                </div>
+
+                <div class="matrix-data-cell">
+                    <div class="cell-glow-border"></div>
+                    <label class="matrix-label">Gender Classification</label>
+                    <span class="matrix-value">@(string.IsNullOrEmpty(student.Gender) ? "Unspecified" :
+                                            student.Gender)</span>
                     </div>
-                    <div class="info-group">
-                        <label>Org ID</label>
-                        <span>@student.OrganizationId</span>
-                    </div>
-                    <div class="info-group">
-                        <label>Gender</label>
-                        <span>@(string.IsNullOrEmpty(student.Gender) ? "N/A" : student.Gender)</span>
-                    </div>
-                    <div class="info-group">
-                        <label>Phone</label>
-                        <span>@(string.IsNullOrEmpty(student.PhoneNumber) ? "Not Provided" : student.PhoneNumber)</span>
-                    </div>
-                    <div class="info-group full-width">
-                        <label>Date of Joining</label>
-                        <span>@(student.DateOfJoining?.ToString("MMMM dd, yyyy") ?? "Pending")</span>
+
+                    <div class="matrix-data-cell">
+                        <div class="cell-glow-border"></div>
+                        <label class="matrix-label">Secure Comm Line</label>
+                        <span class="matrix-value">@(string.IsNullOrEmpty(student.PhoneNumber) ? "No Link Configured" :
+                                                student.PhoneNumber)</span>
+                        </div>
+
+                        <div class="matrix-data-cell cell-full-span">
+                            <div class="cell-glow-border"></div>
+                            <label class="matrix-label">System Registry Datetime</label>
+                            <span class="matrix-value value-highlight-emerald">
+                                <i class="bi bi-calendar-check me-2"></i>
+                                @(student.DateOfJoining?.ToString("MMMM dd, yyyy") ?? "Pending Execution")
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
+            }
         </div>
-    }
-</div>
 
 @code {
     [Parameter] public int OrganizationId { get; set; }
@@ -74,11 +101,9 @@
 
     protected override async Task OnParametersSetAsync()
     {
-        // Resets state for new parameters
         errorMessage = null;
-
         var response = await StudentApi.GetStudentById();
- 
+
         if (response.IsSuccess)
         {
             student = response.Value;

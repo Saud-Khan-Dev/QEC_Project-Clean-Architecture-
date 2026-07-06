@@ -4,134 +4,155 @@
 @inject IMapper Mapper
 @rendermode InteractiveServer
 
-<div class="submit-feedback-container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-7 col-md-9">
+<div class="feedback-page-layout">
+    <div class="feedback-container">
 
-            @if (!string.IsNullOrEmpty(_statusMessage))
-            {
-                <div class="alert @(_isSuccess ? "alert-success" : "alert-danger") alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center"
-                     role="alert">
-                    <i class="bi @(_isSuccess ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill") me-3 fs-4"></i>
-                    <div>
-                        <strong class="d-block">@(_isSuccess ? "Thank You!" : "Submission Failed")</strong>
-                        @_statusMessage
-                    </div>
-                    <button type="button" class="btn-close" @onclick="() => _statusMessage = null"></button>
+        @if (!string.IsNullOrEmpty(_statusMessage))
+        {
+            <div class="glass-alert alert-@(_isSuccess ? "success" : "error") stagger-1">
+                <div class="alert-icon-wrap">
+                    <i class="bi @(_isSuccess ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill")"></i>
                 </div>
-            }
-
-            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="card-header bg-white border-bottom-0 pt-5 px-5 pb-0">
-                    <div class="d-flex align-items-center mb-2">
-                        <span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 rounded-pill fw-bold"
-                              style="letter-spacing: 1px;">
-                            @(string.IsNullOrEmpty(FeedbackFor) ? "GENERAL" : FeedbackFor.ToUpper()) FEEDBACK
-                        </span>
-                    </div>
-                    <h2 class="fw-bold mb-1 text-dark">Submit Your Feedback</h2>
-                    <p class="text-muted">Your honest feedback helps us improve our academic environment.</p>
+                <div class="alert-content">
+                    <strong class="alert-title">@(_isSuccess ? "Thank You!" : "Submission Failed")</strong>
+                    <span class="alert-message">@_statusMessage</span>
                 </div>
+                <button type="button" class="alert-close-btn" @onclick="() => _statusMessage = null">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        }
 
-                <div class="card-body p-5">
-                    @if (_isLoading)
-                    {
-                        <div class="text-center py-4">
-                            <div class="spinner-border text-primary" role="status"></div>
-                            <p class="mt-3 text-muted">Loading available feedback forms...</p>
+        <div class="glass-panel feedback-card stagger-2">
+            <div class="card-hero-header">
+                <div class="header-decoration"></div>
+                <div class="badge-wrapper">
+                    <span class="premium-badge">
+                        <span class="pulse-dot"></span>
+                        @(string.IsNullOrEmpty(FeedbackFor) ? "GENERAL" : FeedbackFor.ToUpper()) FEEDBACK
+                    </span>
+                </div>
+                <h2 class="form-title">Submit Your Feedback</h2>
+                <p class="form-subtitle">Your honest feedback helps us shape a better academic experience.</p>
+            </div>
+
+            <div class="card-form-body">
+                @if (_isLoading)
+                {
+                    <div class="glass-loading-state">
+                        <div class="custom-spinner"></div>
+                        <p class="loading-text">Loading feedback forms...</p>
+                    </div>
+                }
+                else if (_availableFeedbacks == null || !_availableFeedbacks.Any())
+                {
+                    <div class="glass-empty-state">
+                        <div class="empty-icon-wrap">
+                            <i class="bi bi-inbox"></i>
+                        </div>
+                        <h4 class="empty-title">No Pending Feedback</h4>
+                        <p class="empty-desc">You don't have any pending feedback requests at this time. You're all caught
+                            up!</p>
                         </div>
                     }
-                    else if (_availableFeedbacks == null || !_availableFeedbacks.Any())
+                else
                     {
-                        <div class="text-center py-5 bg-light rounded-4">
-                            <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
-                            <h5 class="fw-bold text-dark">No Pending Feedback</h5>
-                            <p class="text-muted mb-0">You don't have any pending feedback requests at this time.</p>
-                        </div>
-                    }
-                    else
-                    {
-                        <EditForm Model="_model" OnValidSubmit="HandleSubmit">
+                        <EditForm Model="_model" OnValidSubmit="HandleSubmit" class="premium-form">
                             <DataAnnotationsValidator />
 
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-dark">Select Feedback Topic</label>
-                                <InputSelect Value="_model.FeedbackId" ValueExpression="@(() => _model.FeedbackId)"
-                                             ValueChanged="@((int id) => OnFeedbackTopicSelected(id))"
-                                             class="form-select form-select-lg rounded-3 shadow-sm">
-                                    <option value="0" disabled>-- Choose a topic --</option>
-                                    @foreach (var template in _availableFeedbacks)
-                                    {
-                                        <option value="@template.Id">@template.Title - @template.Subject</option>
-                                    }
-                                </InputSelect>
-                                <ValidationMessage For="@(() => _model.FeedbackId)" class="text-danger small mt-1" />
+                            <div class="form-group stagger-3">
+                                <label class="premium-label">Select Feedback Topic</label>
+                                <div class="select-wrapper">
+                                    <InputSelect Value="_model.FeedbackId" ValueExpression="@(() => _model.FeedbackId)"
+                                                 ValueChanged="@((int id) => OnFeedbackTopicSelected(id))"
+                                                 class="premium-input premium-select">
+                                        <option value="0" disabled>-- Choose a topic --</option>
+                                        @foreach (var template in _availableFeedbacks)
+                                        {
+                                            <option value="@template.Id">@template.Title - @template.Subject</option>
+                                        }
+                                    </InputSelect>
+                                    <i class="bi bi-chevron-down select-icon"></i>
+                                </div>
+                                <ValidationMessage For="@(() => _model.FeedbackId)" class="premium-validation" />
                             </div>
 
                             @if (_model.FeedbackId != 0 && _model.FeedbackAnswer.Any())
                             {
-                                <div class="mb-4 p-4 bg-light rounded-4">
-                                    <h5 class="fw-bold text-dark mb-4">Questionnaire</h5>
-                                    @for (int i = 0; i < _model.FeedbackAnswer.Count; i++)
-                                    {
-                                        var currentIndex = i; // Local variable for binding inside a loop
-                                        var questionText = GetQuestionText(_model.FeedbackAnswer[currentIndex].FeedbackQuestionId);
+                                <div class="questionnaire-zone stagger-4">
+                                    <div class="zone-header">
+                                        <i class="bi bi-clipboard2-check text-indigo me-2"></i>
+                                        <h4>Questionnaire</h4>
+                                    </div>
 
-                                        <div class="mb-4">
-                                            <label class="form-label fw-semibold text-dark">@((currentIndex + 1)).
-                                                @questionText</label>
+                                    <div class="questions-list">
+                                        @for (int i = 0; i < _model.FeedbackAnswer.Count; i++)
+                                        {
+                                            var currentIndex = i;
+                                            var questionText = GetQuestionText(_model.FeedbackAnswer[currentIndex].FeedbackQuestionId);
+
+                                            <div class="form-group question-item">
+                                                <label class="premium-label question-label">
+                                                    <span class="q-number">@(currentIndex + 1)</span> @questionText
+                                                </label>
                                                 <InputText @bind-Value="_model.FeedbackAnswer[currentIndex].Answer"
-                                                           class="form-control rounded-3 shadow-sm" placeholder="Type your answer here..." />
+                                                           class="premium-input" placeholder="Type your answer here..." />
                                                 <ValidationMessage For="@(() => _model.FeedbackAnswer[currentIndex].Answer)"
-                                                                   class="text-danger small mt-1" />
+                                                                   class="premium-validation" />
                                             </div>
                                         }
                                     </div>
-                                }
+                                </div>
+                            }
 
-                                <div class="mb-4">
-                                    <label class="form-label fw-bold text-dark d-block">Overall Rating</label>
-                                    <div class="rating-group d-flex gap-2">
+                            <div class="form-group stagger-4">
+                                <label class="premium-label">Overall Rating</label>
+                                <div class="rating-container">
+                                    <div class="rating-group">
                                         @for (int i = 1; i <= 5; i++)
                                         {
                                             var ratingValue = i;
-                                            <button type="button" class="rating-btn @(_model.Rating == ratingValue ? "active" : "")"
+                                            <button type="button"
+                                                    class="rating-bubble @(_model.Rating >= ratingValue ? "active" : "") @(_model.Rating == ratingValue ? "selected" : "")"
                                                     @onclick="() => SetRating(ratingValue)">
                                                 @ratingValue
                                             </button>
                                         }
                                     </div>
-                                    <div class="d-flex justify-content-between text-muted small mt-2 px-1">
+                                    <div class="rating-labels">
                                         <span>Needs Improvement</span>
                                         <span>Excellent</span>
                                     </div>
-                                    <ValidationMessage For="@(() => _model.Rating)" class="text-danger small mt-1" />
                                 </div>
+                                <ValidationMessage For="@(() => _model.Rating)" class="premium-validation" />
+                            </div>
 
-                                <div class="mb-5">
-                                    <label class="form-label fw-bold text-dark">
-                                        Additional Comments <span class="text-muted fw-normal">(Optional)</span>
-                                    </label>
-                                    <InputTextArea @bind-Value="_model.Comment" class="form-control rounded-3 shadow-sm"
-                                                   rows="4" placeholder="Share your thoughts, suggestions, or concerns here..." />
-                                    <ValidationMessage For="@(() => _model.Comment)" class="text-danger small mt-1" />
-                                </div>
+                            <div class="form-group stagger-5">
+                                <label class="premium-label">
+                                    Additional Comments <span class="label-optional">(Optional)</span>
+                                </label>
+                                <InputTextArea @bind-Value="_model.Comment" class="premium-input premium-textarea" rows="4"
+                                               placeholder="Share your thoughts, suggestions, or concerns here..." />
+                                <ValidationMessage For="@(() => _model.Comment)" class="premium-validation" />
+                            </div>
 
-                                <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill shadow-sm fw-bold fs-6"
+                            <div class="form-actions stagger-6">
+                                <button type="submit" class="btn-primary-glow w-100"
                                         disabled="@(_isSubmitting || _model.FeedbackId == 0)">
                                     @if (_isSubmitting)
                                     {
-                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                        <span class="custom-spinner spinner-sm"></span>
                                         <span>Submitting...</span>
                                     }
                                     else
                                     {
                                         <span>Submit Feedback</span>
+                                        <i class="bi bi-arrow-right ms-2 transition-icon"></i>
                                     }
                                 </button>
-                            </EditForm>
-                        }
-                    </div>
+                            </div>
+                        </EditForm>
+                    }
                 </div>
             </div>
         </div>
@@ -172,7 +193,7 @@
         _model.FeedbackAnswer.Clear(); // Reset answers
 
         var selectedTemplate = _availableFeedbacks.FirstOrDefault(x => x.Id == selectedId);
-        
+
         if (selectedTemplate?.FeedbackQuestions != null)
         {
             // Populate the required answer models based on the selected template's questions
@@ -236,3 +257,561 @@
         }
     }
 }
+
+<style>
+    /* ==========================================================================
+       GLOBAL TOKENS & LAYOUT
+       ========================================================================== */
+    .feedback-page-layout {
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #94a3b8;
+        --bg-glass: rgba(255, 255, 255, 0.85);
+        --bg-glass-heavy: rgba(255, 255, 255, 0.95);
+
+        --indigo-primary: #4f46e5;
+        --indigo-light: #e0e7ff;
+        --emerald-primary: #10b981;
+        --rose-primary: #f43f5e;
+
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        min-height: calc(100vh - 80px);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 24px;
+        background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.05), transparent 40%),
+            radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05), transparent 40%);
+    }
+
+    .feedback-container {
+        width: 100%;
+        max-width: 720px;
+    }
+
+    /* ==========================================================================
+       ANIMATIONS
+       ========================================================================== */
+    @@keyframes slideUpFade {
+        0% {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes spin-slow {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes pulse-ring {
+        0% {
+            box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 6px rgba(79, 70, 229, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+        }
+    }
+
+    .stagger-1 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+
+    .stagger-2 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    .stagger-3 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+
+    .stagger-4 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    .stagger-5 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    }
+
+    .stagger-6 {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+    }
+
+    /* ==========================================================================
+       ALERTS
+       ========================================================================== */
+    .glass-alert {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .alert-success {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .alert-success .alert-icon-wrap {
+        color: var(--emerald-primary);
+    }
+
+    .alert-error {
+        background: rgba(244, 63, 94, 0.1);
+        border-color: rgba(244, 63, 94, 0.2);
+    }
+
+    .alert-error .alert-icon-wrap {
+        color: var(--rose-primary);
+    }
+
+    .alert-icon-wrap {
+        font-size: 1.5rem;
+    }
+
+    .alert-content {
+        flex-grow: 1;
+    }
+
+    .alert-title {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .alert-message {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+
+    .alert-close-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        transition: all 0.2s;
+    }
+
+    .alert-close-btn:hover {
+        background: rgba(0, 0, 0, 0.05);
+        color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       CARD & HEADER
+       ========================================================================== */
+    .glass-panel {
+        background: var(--bg-glass-heavy);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 28px;
+        box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+        overflow: hidden;
+    }
+
+    .card-hero-header {
+        position: relative;
+        padding: 40px 40px 24px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        background: linear-gradient(180deg, rgba(248, 250, 252, 0.5) 0%, transparent 100%);
+    }
+
+    .header-decoration {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--indigo-primary), #0ea5e9, var(--emerald-primary));
+    }
+
+    .premium-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--indigo-light);
+        color: var(--indigo-primary);
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 6px 14px;
+        border-radius: 50px;
+        margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--indigo-primary);
+        border-radius: 50%;
+        animation: pulse-ring 2s infinite;
+    }
+
+    .form-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0 0 8px 0;
+        letter-spacing: -0.02em;
+    }
+
+    .form-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .card-form-body {
+        padding: 32px 40px 40px;
+    }
+
+    /* ==========================================================================
+       FORM CONTROLS (Inputs, Selects, Textareas)
+       ========================================================================== */
+    .form-group {
+        margin-bottom: 28px;
+    }
+
+    .premium-label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+    }
+
+    .label-optional {
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+    }
+
+    .premium-input {
+        width: 100%;
+        background: rgba(248, 250, 252, 0.8);
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        transition: all 0.2s ease;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    .premium-input::placeholder {
+        color: #cbd5e1;
+    }
+
+    .premium-input:focus {
+        outline: none;
+        background: #ffffff;
+        border-color: var(--indigo-primary);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .premium-textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* CUSTOM SELECT WRAPPER */
+    .select-wrapper {
+        position: relative;
+    }
+
+    .premium-select {
+        appearance: none;
+        padding-right: 48px;
+        cursor: pointer;
+    }
+
+    .select-icon {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+        font-size: 1rem;
+    }
+
+    /* VALIDATION */
+    .premium-validation {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--rose-primary);
+        margin-top: 6px;
+        font-weight: 500;
+    }
+
+    ::deep .validation-message {
+        color: var(--rose-primary);
+        font-size: 0.75rem;
+        margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       QUESTIONNAIRE ZONE
+       ========================================================================== */
+    .questionnaire-zone {
+        background: rgba(248, 250, 252, 0.5);
+        border: 1px dashed rgba(15, 23, 42, 0.15);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 32px;
+    }
+
+    .zone-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .zone-header h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .text-indigo {
+        color: var(--indigo-primary);
+    }
+
+    .questions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .question-item {
+        margin-bottom: 0;
+    }
+
+    .question-label {
+        font-weight: 600;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .q-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        background: var(--indigo-light);
+        color: var(--indigo-primary);
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       RATING COMPONENT
+       ========================================================================== */
+    .rating-container {
+        background: rgba(248, 250, 252, 0.8);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .rating-group {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .rating-bubble {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid rgba(15, 23, 42, 0.08);
+        background: white;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .rating-bubble:hover {
+        border-color: var(--indigo-primary);
+        color: var(--indigo-primary);
+        transform: translateY(-2px);
+    }
+
+    .rating-bubble.active {
+        background: var(--indigo-light);
+        border-color: var(--indigo-primary);
+        color: var(--indigo-primary);
+    }
+
+    .rating-bubble.selected {
+        background: var(--indigo-primary);
+        color: white;
+        box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+        transform: scale(1.1);
+    }
+
+    .rating-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        padding: 0 4px;
+    }
+
+    /* ==========================================================================
+       SUBMIT BUTTON & STATES
+       ========================================================================== */
+    .btn-primary-glow {
+        background: var(--indigo-primary);
+        color: white;
+        border: none;
+        border-radius: 14px;
+        padding: 16px 24px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-primary-glow:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.35);
+        background: #4338ca;
+    }
+
+    .btn-primary-glow:hover .transition-icon {
+        transform: translateX(4px);
+    }
+
+    .btn-primary-glow:disabled {
+        background: #cbd5e1;
+        box-shadow: none;
+        cursor: not-allowed;
+        color: #f8fafc;
+    }
+
+    .transition-icon {
+        transition: transform 0.3s ease;
+    }
+
+    /* Loading & Empty States */
+    .glass-loading-state,
+    .glass-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .custom-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(79, 70, 229, 0.1);
+        border-top-color: var(--indigo-primary);
+        border-radius: 50%;
+        animation: spin-slow 1s linear infinite;
+        margin-bottom: 16px;
+    }
+
+    .spinner-sm {
+        width: 20px;
+        height: 20px;
+        border-width: 2px;
+        margin-bottom: 0;
+        margin-right: 10px;
+    }
+
+    .loading-text {
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    .empty-icon-wrap {
+        width: 72px;
+        height: 72px;
+        background: rgba(15, 23, 42, 0.04);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    .empty-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0 0 8px;
+    }
+
+    .empty-desc {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        max-width: 320px;
+        margin: 0;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @@media (max-width: 768px) {
+        .card-hero-header {
+            padding: 32px 24px 20px;
+        }
+
+        .card-form-body {
+            padding: 24px;
+        }
+
+        .rating-bubble {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+    }
+</style>

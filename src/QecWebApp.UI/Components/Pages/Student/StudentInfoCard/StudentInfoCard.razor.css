@@ -1,118 +1,403 @@
-.student-card-container {
-    max-width: 420px;
-    margin: 0 auto;
-}
-
-.profile-card {
-    background: white;
-    border-radius: 28px;
-    overflow: hidden;
-    position: relative;
-}
-
-/* Header & Avatar (Matches your reference image) */
-.header-blue {
-    background: linear-gradient(135deg, #3b5bdb 0%, #4c6ef5 100%);
-    height: 110px;
-}
-
-.avatar-wrapper {
-    position: relative;
-    margin-top: -55px;
+/* ==========================================================================
+   COMPONENT ATMOSPHERE CONTEXT TOKENS (LIGHT ICE-MORPHISM)
+   ========================================================================== */
+.profile-telemetry-wrapper {
+    --panel-bg: rgba(255, 255, 255, 0.85);
+    --cell-bg: rgba(248, 250, 252, 0.7);
+    --border-color-subtle: rgba(15, 23, 42, 0.06);
+    --text-primary: #0f172a; /* Deep Slate */
+    --text-secondary: #475569; /* Muted Slate */
+    --text-muted: #94a3b8; /* Light Label Slate */
+    
+    --mint-accent: #059669; /* Rich Emerald */
+    --cyan-accent: #0891b2; /* Deep Tech Cyan */
+    --crimson-accent: #dc2626; /* Warning Red */
+    --indigo-accent: #4f46e5; /* Role Indigo */
+    --font-ui-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    
+    font-family: var(--font-ui-sans);
     display: flex;
     justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    perspective: 1000px;
 }
 
-.avatar-circle {
-    width: 100px;
-    height: 100px;
-    background: white;
-    border-radius: 50%;
+/* ==========================================================================
+   STATE LAYOUTS: ASYNC LOADING ENGINE
+   ========================================================================== */
+.loading-workspace-pulse {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #3b5bdb;
-    border: 4px solid white;
-}
-
-/* Body Content */
-.card-body-custom {
-    padding: 20px 24px 32px;
+    padding: 60px;
     text-align: center;
 }
 
-.student-name {
-    font-weight: 800;
-    color: #1a1b1e;
-    margin-bottom: 2px;
+.mesh-scanner-ring {
+    width: 46px;
+    height: 46px;
+    border: 2px dashed rgba(8, 145, 178, 0.1);
+    border-top: 2px solid var(--cyan-accent);
+    border-bottom: 2px solid var(--mint-accent);
+    border-radius: 50%;
+    animation: scannerSpin 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.student-email {
-    color: #909296;
-    font-size: 0.9rem;
-    margin-bottom: 20px;
+.scanning-text-token {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    animation: pulseLabel 1.8s ease-in-out infinite;
 }
 
-/* Badges */
-.badge-row {
+@keyframes scannerSpin {
+    to { transform: rotate(360deg); }
+}
+@keyframes pulseLabel {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   STATE LAYOUTS: REGISTRY ERROR PIPELINE
+   ========================================================================== */
+.terminal-exception-alert {
+    position: relative;
+    background: rgba(220, 38, 38, 0.03);
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px 24px;
     display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
-}
-
-.custom-badge {
-    padding: 6px 14px;
-    border-radius: 10px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-}
-
-.role-badge { background-color: #edf2ff; color: #4263eb; }
-.status-badge.active { background-color: #ebfbee; color: #2f9e44; }
-.status-badge.inactive { background-color: #fff5f5; color: #e03131; }
-
-/* The Multi-Property Grid */
-.info-grid {
-    background-color: #f8f9fa;
-    border-radius: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two column layout */
+    align-items: flex-start;
     gap: 16px;
-    padding: 20px;
-    text-align: left;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    animation: alertEntrance 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.info-group label {
-    display: block;
-    color: #adb5bd;
-    font-size: 0.65rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 2px;
+.alert-accent-edge {
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    background-color: var(--crimson-accent);
+    border-radius: 0 4px 4px 0;
 }
 
-.info-group span {
-    color: #212529;
+.alert-icon {
+    font-size: 1.35rem;
+    color: var(--crimson-accent);
+    line-height: 1;
+}
+
+.alert-message-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-label {
+    font-size: 0.72rem;
     font-weight: 700;
-    font-size: 0.95rem;
-    word-break: break-all;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--crimson-accent);
+    margin-bottom: 4px;
 }
 
-.full-width {
-    grid-column: span 2; /* Spans across both columns */
-    border-top: 1px solid #e9ecef;
-    padding-top: 12px;
+.alert-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
 }
 
-.loading-placeholder {
-    height: 400px;
+/* ==========================================================================
+   PRIMARY DATA PANEL DESIGN (CORE CARD)
+   ========================================================================== */
+.identity-node-card {
+    position: relative;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color-subtle);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 36px;
+    width: 100%;
+    /* Layered crisp shadows for clean depth on white */
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.01),
+        0 20px 40px -4px rgba(15, 23, 42, 0.06),
+        0 1px 0px 0px rgba(255, 255, 255, 0.8) inset;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    animation: cardEntrance 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.card-atmospheric-underlay {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(8, 145, 178, 0.04) 0%, transparent 75%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) rotateX(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0deg);
+    }
+}
+
+/* ==========================================================================
+   MASTHEAD LAYOUT REGION (AVATAR & CALLOUT META)
+   ========================================================================== */
+.profile-masthead-region {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 36px;
+}
+
+.avatar-shield-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar-hex-canvas {
+    width: 76px;
+    height: 76px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    border-radius: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s;
 }
 
+.identity-node-card:hover .avatar-hex-canvas {
+    transform: scale(1.04) rotate(3deg);
+    border-color: rgba(8, 145, 178, 0.3);
+}
+
+.avatar-initial-glyph {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #0f172a 30%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-indicator-dot {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+.indicator-active { background-color: var(--mint-accent); box-shadow: 0 0 8px rgba(5, 150, 105, 0.4); }
+.indicator-inactive { background-color: var(--text-muted); }
+
+.identity-core-meta {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.student-display-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px 0;
+}
+
+.student-routing-email {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0 0 16px 0;
+    word-break: break-all;
+}
+
+/* --- TELEMETRY BADGES --- */
+.badge-telemetry-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.security-role-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--indigo-accent);
+    background: rgba(79, 70, 229, 0.06);
+    border: 1px solid rgba(79, 70, 229, 0.12);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.security-role-badge i {
+    margin-right: 6px;
+    font-size: 0.8rem;
+}
+
+.operational-status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.status-active {
+    color: var(--mint-accent);
+    background: rgba(5, 150, 105, 0.06);
+    border: 1px solid rgba(5, 150, 105, 0.12);
+}
+
+.status-inactive {
+    color: var(--text-secondary);
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.status-mini-pulse {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-active .status-mini-pulse {
+    background-color: var(--mint-accent);
+    animation: lightHeartbeat 2s infinite alternate;
+}
+
+.status-inactive .status-mini-pulse {
+    background-color: var(--text-muted);
+}
+
+@keyframes lightHeartbeat {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.3); opacity: 1; }
+}
+
+/* ==========================================================================
+   DATA ATTRIBUTE MATRIX GRID (THE SPEC CELLS)
+   ========================================================================== */
+.telemetry-data-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.matrix-data-cell {
+    position: relative;
+    background: var(--cell-bg);
+    border: 1px solid rgba(15, 23, 42, 0.04);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.matrix-data-cell:hover {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.04);
+}
+
+.cell-glow-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    pointer-events: none;
+    transition: border-color 0.4s ease;
+}
+
+.matrix-data-cell:hover .cell-glow-border {
+    border-color: rgba(8, 145, 178, 0.15);
+}
+
+.cell-full-span {
+    grid-column: span 2;
+}
+
+.matrix-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b; /* Clean Gray Label */
+    margin-bottom: 6px;
+}
+
+.matrix-value {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* --- HIGHLIGHT TOKEN RENDERING --- */
+.value-highlight-cyan {
+    font-family: monospace;
+    color: var(--cyan-accent);
+    letter-spacing: 0.02em;
+}
+
+.value-highlight-emerald {
+    color: var(--mint-accent);
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN COMPRESSION ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 480px) {
+    .profile-masthead-region {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .telemetry-data-matrix {
+        grid-template-columns: 1fr;
+    }
+    .cell-full-span {
+        grid-column: span 1;
+    }
+    .identity-node-card {
+        padding: 24px;
+    }
+}
