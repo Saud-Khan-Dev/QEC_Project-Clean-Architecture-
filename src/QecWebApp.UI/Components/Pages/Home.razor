@@ -3,118 +3,261 @@
 @inject IOrganizationApi OrganizationApi
 @inject NavigationManager Nav
 
-<div class="qec-light-wrapper">
-    <header class="hero-header py-5">
-        <div class="container text-center">
-            <div class="badge-pill mb-3">ACADEMIC MANAGEMENT PLATFORM</div>
-            <h1 class="fw-bold text-dark display-5 mb-3">Quality Enhancement Cell (QEC)</h1>
-            <p class="text-muted mx-auto mb-4" style="max-width: 700px;">
-                A unified system for managing organizations, faculties, students, assessments,
-                and feedback — with dedicated portals per role and AI-powered tools built in.
-            </p>
-            
-            <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
-                <div class="stat-pill"><strong>3</strong> Role Portals</div>
-                <div class="stat-pill"><strong>AI</strong> Assessments</div>
-                <div class="stat-pill"><strong>360°</strong> Feedback</div>
+<div class="aais-wrapper">
+    <!-- Animated Background Elements -->
+    <div class="bg-animation">
+        <!-- Existing floating orbs (soft light blobs) -->
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+
+        <!-- Subtle grid pattern -->
+        <div class="grid-pattern"></div>
+
+        <!-- Study-related floating particles (pencils, pages, etc.) -->
+        <div class="study-particle p-item1"><i class="bi bi-pencil-fill"></i></div>
+        <div class="study-particle p-item2"><i class="bi bi-file-earmark-fill"></i></div>
+        <div class="study-particle p-item3"><i class="bi bi-book-fill"></i></div>
+        <div class="study-particle p-item4"><i class="bi bi-rulers"></i></div>
+        <div class="study-particle p-item5"><i class="bi bi-journal-bookmark-fill"></i></div>
+        <div class="study-particle p-item6"><i class="bi bi-pencil-fill"></i></div>
+        <div class="study-particle p-item7"><i class="bi bi-file-earmark-fill"></i></div>
+        <div class="study-particle p-item8"><i class="bi bi-book-fill"></i></div>
+        <div class="study-particle p-item9"><i class="bi bi-calculator-fill"></i></div>
+        <div class="study-particle p-item10"><i class="bi bi-rulers"></i></div>
+        <div class="study-particle p-item11"><i class="bi bi-journal-bookmark-fill"></i></div>
+        <div class="study-particle p-item12"><i class="bi bi-pencil-fill"></i></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-content text-center">
+                <div class="ai-badge-wrapper mb-3">
+                    <span class="ai-badge pulse-glow">
+                        <i class="bi bi-cpu-fill me-2"></i>AI-POWERED
+                    </span>
+                </div>
+
+                <h1 class="hero-title mb-3">
+                    AI-Powered Academic Integrity System
+                    <span class="gradient-text gradient-animate">(QEC)</span>
+                </h1>
+
+                <p class="hero-subtitle mx-auto mb-4">
+                    A unified, AI-driven platform for managing organizations, faculties, students,
+                    assessments, and 360° feedback — with intelligent insights and dedicated role-based portals.
+                </p>
+
+                <div class="hero-stats d-flex flex-wrap justify-content-center gap-3 mb-4">
+                    <div class="stat-card stat-ai">
+                        <div class="stat-icon-inner"><i class="bi bi-robot"></i></div>
+                        <span><strong>AI</strong> Assessments</span>
+                    </div>
+                    <div class="stat-card stat-portals">
+                        <div class="stat-icon-inner"><i class="bi bi-person-badge"></i></div>
+                        <span><strong>3</strong> Role Portals</span>
+                    </div>
+                    <div class="stat-card stat-feedback">
+                        <div class="stat-icon-inner"><i class="bi bi-chat-square-heart"></i></div>
+                        <span><strong>360°</strong> Feedback</span>
+                    </div>
+                    <div class="stat-card stat-integrity">
+                        <div class="stat-icon-inner"><i class="bi bi-shield-check"></i></div>
+                        <span><strong>Integrity</strong> Guard</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative wave divider -->
+            <div class="wave-divider">
+                <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+                    <path d="M0,30 C200,0 400,60 600,30 C800,0 1000,60 1200,30 L1200,60 L0,60 Z" fill="currentColor" />
+                </svg>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <div class="section-label text-center mb-4">
-            <span class="active">Features</span>
-        </div>
-
-        <div class="row g-4 mb-5">
-            <div class="col-md-6 col-lg-4">
-                <div class="feature-card h-100">
-                    <div class="feature-icon bg-blue-light"><i class="bi bi-building"></i></div>
-                    <h5>Organization Management</h5>
-                    <p>Register and configure institutions with unique codes, isolated dashboards, and full admin
-                        control.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card h-100">
-                        <div class="feature-icon bg-green-light"><i class="bi bi-people"></i></div>
-                        <h5>Faculty & Student Registry</h5>
-                        <p>Admins onboard faculty; students and staff get role-based access to the right tools.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card h-100">
-                        <div class="feature-icon bg-orange-light"><i class="bi bi-file-earmark-text"></i></div>
-                        <h5>Document Templates</h5>
-                        <p>Define reusable templates that specify what students or faculty must upload and submit.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card h-100">
-                        <div class="feature-icon bg-purple-light"><i class="bi bi-journals"></i></div>
-                        <h5>Course & Class Management</h5>
-                        <p>Teachers create courses, organize class schedules, and track academic progress end-to-end.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card h-100">
-                        <div class="feature-icon bg-red-light"><i class="bi bi-clipboard-check"></i></div>
-                        <h5>Assessments</h5>
-                        <p>Faculty conduct structured assessments from students, with results tied to courses and classes.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-card h-100">
-                        <div class="feature-icon bg-teal-light"><i class="bi bi-chat-dots"></i></div>
-                        <h5>360° Feedback System</h5>
-                        <p>Collect and analyze feedback on organizations, faculty performance, and individual courses.</p>
-                    </div>
-                </div>
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge">PLATFORM CAPABILITIES</span>
+                <h2 class="section-title">Everything You Need to <span class="gradient-text">Excel</span></h2>
+                <p class="section-desc mx-auto">Comprehensive tools designed for modern academic integrity management
+                </p>
             </div>
 
-            <hr class="my-5 opacity-10">
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card-animate" style="--delay: 0ms">
+                        <div class="card-glow"></div>
+                        <div class="feature-icon-wrapper icon-blue">
+                            <i class="bi bi-building-gear"></i>
+                        </div>
+                        <h5>Organization Management</h5>
+                        <p>Register and configure institutions with unique codes, isolated dashboards, and full
+                            administrative control.</p>
+                            <div class="feature-tag">Multi-tenant</div>
+                        </div>
+                    </div>
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="fw-bold mb-0">Select Organization</h4>
-                <button class="btn btn-primary btn-sm rounded-pill px-3"
-                        @onclick="@(() => Nav.NavigateTo("/create-new-organization"))">
-                    + Register New
-                </button>
-            </div>
-
-            @if (organizations == null)
-            {
-                <div class="text-center py-5">
-                    <div class="spinner-border text-primary" role="status"></div>
-                    <p class="mt-2 text-muted">Loading Organizations...</p>
-                </div>
-            }
-            else
-            {
-                <div class="row g-3 pb-5">
-                    @foreach (var org in organizations)
-                    {
-                        <div class="col-md-4">
-                            <div class="org-selection-card" @onclick="() => HandleSelection(org.Id)">
-                                <div class="org-avatar">@org.Name.Substring(0, 1).ToUpper()</div>
-                                <div class="ms-3">
-                                    <h6 class="mb-0 fw-bold">@org.Name</h6>
-                                    <small class="text-muted">Code: @org.Code</small>
-                                </div>
-                                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="feature-card card-animate" style="--delay: 100ms">
+                            <div class="card-glow"></div>
+                            <div class="feature-icon-wrapper icon-green">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h5>Faculty & Student Registry</h5>
+                            <p>Admins onboard faculty; students and staff get intelligent role-based access to the right
+                                tools.</p>
+                                <div class="feature-tag">Role-Based</div>
                             </div>
                         </div>
-                    }
-                </div>
-            }
-        </main>
-    </div>
+
+                        <div class="col-md-6 col-lg-4">
+                            <div class="feature-card card-animate" style="--delay: 200ms">
+                                <div class="card-glow"></div>
+                                <div class="feature-icon-wrapper icon-orange">
+                                    <i class="bi bi-file-earmark-text-fill"></i>
+                                </div>
+                                <h5>Document Templates</h5>
+                                <p>Define reusable templates that specify what students or faculty must upload and submit
+                                    seamlessly.</p>
+                                    <div class="feature-tag">Customizable</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card card-animate" style="--delay: 300ms">
+                                    <div class="card-glow"></div>
+                                    <div class="feature-icon-wrapper icon-purple">
+                                        <i class="bi bi-journal-bookmark-fill"></i>
+                                    </div>
+                                    <h5>Course & Class Management</h5>
+                                    <p>Teachers create courses, organize class schedules, and track academic progress end-to-end.
+                                    </p>
+                                    <div class="feature-tag">Structured</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <div class="feature-card card-animate" style="--delay: 400ms">
+                                    <div class="card-glow"></div>
+                                    <div class="feature-icon-wrapper icon-red">
+                                        <i class="bi bi-clipboard-check-fill"></i>
+                                    </div>
+                                    <h5>AI-Powered Assessments</h5>
+                                    <p>Faculty conduct structured assessments with AI-driven integrity checks, tied to courses and
+                                        classes.</p>
+                                        <div class="feature-tag highlight-tag">AI Enhanced</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="feature-card card-animate" style="--delay: 500ms">
+                                        <div class="card-glow"></div>
+                                        <div class="feature-icon-wrapper icon-teal">
+                                            <i class="bi bi-chat-dots-fill"></i>
+                                        </div>
+                                        <h5>360° Feedback System</h5>
+                                        <p>Collect and analyze feedback on organizations, faculty performance, and individual courses
+                                            with AI insights.</p>
+                                            <div class="feature-tag">Comprehensive</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Divider -->
+                                <div class="divider-ai mb-5">
+                                    <div class="divider-line"></div>
+                                    <div class="divider-icon">
+                                        <i class="bi bi-stars"></i>
+                                    </div>
+                                    <div class="divider-line"></div>
+                                </div>
+
+                                <!-- Organization Selection -->
+                                <div class="org-section">
+                                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                                        <div>
+                                            <h3 class="org-heading mb-1">Select Organization</h3>
+                                            <p class="org-subheading mb-0">Choose an institution to access its dashboard</p>
+                                        </div>
+                                        <button class="btn-ai-primary" @onclick="@(() => Nav.NavigateTo("/create-new-organization"))">
+                                            <i class="bi bi-plus-lg me-2"></i>Create Organization
+                                        </button>
+                                    </div>
+
+                                    @if (organizations == null)
+                                    {
+                                        <div class="loading-container">
+                                            <div class="loading-pulse">
+                                                <div class="pulse-ring"></div>
+                                                <div class="pulse-ring delay-1"></div>
+                                                <div class="pulse-ring delay-2"></div>
+                                                <i class="bi bi-cpu loading-icon"></i>
+                                            </div>
+                                            <p class="loading-text mt-3">Loading Organizations...</p>
+                                        </div>
+                                    }
+                                    else if (organizations.Count == 0)
+                                    {
+                                        <div class="empty-state">
+                                            <div class="empty-icon-wrapper">
+                                                <i class="bi bi-building-add"></i>
+                                            </div>
+                                            <h5>No Organizations Yet</h5>
+                                            <p>Register your first organization to get started with the platform.</p>
+                                            <button class="btn-ai-outline mt-2" @onclick="@(() => Nav.NavigateTo("/create-new-organization"))">
+                                                <i class="bi bi-plus-lg me-2"></i>Create Organization
+                                            </button>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="row g-3 pb-5">
+                                            @foreach (var org in organizations)
+                                            {
+                                                <div class="col-md-4 org-card-wrapper" style="--org-delay: @(organizations.IndexOf(org) * 80)ms">
+                                                    <div class="org-card" @onclick="() => HandleSelection(org.Id)"
+                                                         @onkeydown="@(e => { if (e.Key == "Enter") HandleSelection(org.Id); })" tabindex="0"
+                                                         role="button" aria-label="@("Select organization " + org.Name)">
+                                                        <div class="org-card-shimmer"></div>
+                                                        <div class="org-avatar-wrapper">
+                                                            <div class="org-avatar">
+                                                                @org.Name.Substring(0, 1).ToUpper()
+                                                            </div>
+                                                            <div class="org-status-dot"></div>
+                                                        </div>
+                                                        <div class="org-info ms-3">
+                                                            <h6 class="org-name mb-0">@org.Name</h6>
+                                                            <small class="org-code">
+                                                                <i class="bi bi-hash me-1"></i>@org.Code
+                                                            </small>
+                                                        </div>
+                                                        <div class="org-arrow ms-auto">
+                                                            <i class="bi bi-arrow-right-circle-fill"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Footer Accent -->
+                        <footer class="footer-accent">
+                            <div class="container text-center">
+                                <p class="mb-0">
+                                    <i class="bi bi-cpu me-1"></i>
+                                    AI-Powered Academic Integrity System — Ensuring Excellence Through Intelligence
+                                </p>
+                            </div>
+                        </footer>
+                    </div>
 
 @code {
     private List<ResponseOrganizationModel>? organizations;

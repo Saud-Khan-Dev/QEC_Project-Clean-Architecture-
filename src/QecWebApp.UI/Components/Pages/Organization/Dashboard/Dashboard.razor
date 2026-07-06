@@ -40,13 +40,13 @@
             <i class="bi bi-person-badge-fill"></i>
           </div>
           <div class="card-body">
-            <h3>Staff & Faculty</h3>
+            <h3>Admin & Faculty</h3>
             <p>Manage classes, curriculum, and administrative tasks.</p>
                         
             <div class="d-grid gap-2 mt-4">
               <button class="btn btn-dark btn-lg rounded-pill shadow-sm"
                       @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/staff/login"))">
-                <i class="bi bi-shield-lock me-2"></i>Staff Login
+                <i class="bi bi-shield-lock me-2"></i>Admin/Faculty Login
               </button>
               <div class="staff-hint text-center mt-2">
                 <small class="text-muted">Faculty & Admin access only</small>

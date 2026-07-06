@@ -14,7 +14,6 @@ public class GetFeedbackTemplateQueryHandler(
     IOrganizationRepository organizationRepository,
     IUserRepository userRepository,
     IFeedbackRepository feedbackRepository,
-    ICacheService cacheService,
     IMapper mapper) : IRequestHandler<GetFeedbackTemplateQuery, Result<List<FeedbackResponse>>>
 {
     public async Task<Result<List<FeedbackResponse>>> Handle(GetFeedbackTemplateQuery request, CancellationToken cancellationToken)
@@ -23,7 +22,7 @@ public class GetFeedbackTemplateQueryHandler(
         if (organization == null)
             return Result<List<FeedbackResponse>>.Error("No Organization found");
         var user = await userRepository.GetUserByIdAsync(request.OrganizationId, request.UserId);
-        if (user == null || user.Faculty == null)
+        if (user == null)
         {
             return Result<List<FeedbackResponse>>.Error("No user found");
         }
@@ -31,9 +30,22 @@ public class GetFeedbackTemplateQueryHandler(
         {
             return Result<List<FeedbackResponse>>.Error("Invalid role");
         }
-        var cacheKey = $"organizaton:{request.OrganizationId}:feedback:role{role}";
 
-        var facResult = await cacheService.GetAsync(cacheKey, () => feedbackRepository.GetFeedbackByTarget(organization.Id, role), cancellationToken);
+        // var role = request.Role;
+        //     var cacheKey = $"organizaton:{request.OrganizationId}:feedback:role{role}";
+
+        //     var facResult = await cacheService.GetAsync(cacheKey, async () =>
+        // {
+        //     var data = await feedbackRepository.GetFeedbackByTarget(
+        //         organization.Id,
+        //         role);
+
+        //     return mapper.Map<List<FeedbackResponse>>(data);
+        // }, cancellationToken);
+
+        var facResult = await feedbackRepository.GetFeedbackByTarget(
+               organization.Id,
+               role);
         if (facResult is not null && facResult.Any())
         {
             return Result<List<FeedbackResponse>>.Ok(mapper.Map<List<FeedbackResponse>>(facResult));
