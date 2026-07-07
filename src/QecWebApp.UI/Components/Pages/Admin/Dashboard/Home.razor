@@ -2,77 +2,90 @@
 @rendermode InteractiveServer
 @inject NavigationManager Nav
 @inject IOrganizationApi OrganizationApi
-
-<button class="btn-update-profile" @onclick="@(() => Nav.NavigateTo("/admin/update-profile"))">
-  <i class="bi bi-person-gear me-2"></i> Update Profile
-</button>
-<button class="btn-update-profile" @onclick="@(() => Nav.NavigateTo("/all-faculties"))">
-  <i class="bi bi-person me-2"></i> All Faculties
-</button>
-
-
 <div class="admin-dashboard-container container-fluid py-4 px-lg-5">
+
+  <div class="dashboard-topbar stagger-1">
+    <button class="btn-glass-action" @onclick="@(() => Nav.NavigateTo("/all-faculties"))">
+      <i class="bi bi-people-fill text-indigo-primary"></i>
+      <span>All Faculties</span>
+    </button>
+    <button class="btn-glass-action" @onclick="@(() => Nav.NavigateTo("/admin/update-profile"))">
+      <i class="bi bi-person-gear"></i>
+      <span>Update Profile</span>
+    </button>
+  </div>
+
   <div class="row g-4">
-    <div class="col-lg-4 col-xl-3">
-      <div class="sticky-sidebar">
-        <div class="info-card-wrapper mb-4">
+
+    <div class="col-lg-4 col-xl-3 stagger-2">
+      <div class="sticky-sidebar-glass">
+
+        <div class="glass-panel-wrapper p-0">
           <StaffInfoCard Role="@Role" StaffId="AdminId" OrganizationId="OrganizationId" />
         </div>
 
         @if (_org != null)
         {
-          <div class="org-quick-card p-4 rounded-4 shadow-sm bg-white border animate-in">
-            <div class="d-flex align-items-center mb-3">
-              <div class="org-icon-badge me-3">
+          <div class="glass-panel-wrapper">
+            <div class="summary-gradient-header">
+              <div class="org-icon-badge-glass">
                 <i class="bi bi-building-fill"></i>
               </div>
               <div>
-                <h6 class="fw-bold mb-0">@_org.Code</h6>
-                <small class="text-muted">Admin ID: @AdminId</small>
+                <h6 class="fw-bold mb-1 text-dark">@_org.Code</h6>
+                <small class="text-muted d-block mb-2">Admin ID: @AdminId</small>
+                <p class="small text-secondary mb-0 line-clamp-2">@_org.Description</p>
               </div>
             </div>
-            <p class="small text-secondary mb-0">@_org.Description</p>
           </div>
         }
+
       </div>
     </div>
 
-    <div class="col-lg-8 col-xl-9">
+    <div class="col-lg-8 col-xl-9 stagger-3">
+
       @if (_org != null)
       {
-        <div class="org-hero-banner rounded-4 p-4 p-lg-5 mb-4 text-white shadow">
+        <div class="hero-glass-banner">
           <div class="hero-content">
-            <span class="badge bg-white text-primary mb-2 px-3 rounded-pill">Official Portal</span>
-            <h1 class="display-5 fw-bold">@_org.Name</h1>
-            <p class="lead opacity-75">Welcome to the central administrative command center.</p>
+            <span class="hero-badge"><i class="bi bi-shield-check me-2"></i>Official Portal</span>
+            <h1 class="display-5 fw-bold mb-3">@_org.Name</h1>
+            <p class="lead opacity-75 mb-0">Welcome to the central administrative command center.</p>
           </div>
         </div>
       }
 
-      <div class="action-sections">
-                
+      <div class="action-grid-canvas stagger-4">
+
         <div class="row mb-4">
           <div class="col-12">
-            <h5 class="section-title"><i class="bi bi-shield-lock-fill me-2 text-primary"></i>Management</h5>
+            <h5 class="section-headline">
+              <div class="headline-pulse-dot dot-blue"></div>
+              <span>Management</span>
+            </h5>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100"
+            <div class="glassy-action-card card-blue h-100"
                  @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/admin/create-faculty"))">
-              <div class="icon-wrapper bg-primary-subtle text-primary">
+              <div class="icon-frame-wrap frame-blue">
                 <i class="bi bi-person-plus-fill"></i>
               </div>
-              <div>
-                <h6>Create Faculty</h6>
+              <div class="card-body-wrapper">
+                <h6>Register Faculty</h6>
                 <p>Register new staff members and assign roles.</p>
               </div>
             </div>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100" @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/details"))">
-              <div class="icon-wrapper bg-info-subtle text-info">
+            <div class="glassy-action-card card-indigo h-100"
+                 @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/details"))">
+              <div class="icon-frame-wrap frame-indigo">
                 <i class="bi bi-info-circle-fill"></i>
               </div>
-              <div>
+              <div class="card-body-wrapper">
                 <h6>Organization Details</h6>
                 <p>Manage institution profile and settings.</p>
               </div>
@@ -82,27 +95,32 @@
 
         <div class="row mb-4">
           <div class="col-12">
-            <h5 class="section-title"><i class="bi bi-chat-square-quote-fill me-2 text-success"></i>Feedback System</h5>
+            <h5 class="section-headline">
+              <div class="headline-pulse-dot dot-emerald"></div>
+              <span>Feedback System</span>
+            </h5>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100"
+            <div class="glassy-action-card card-emerald h-100"
                  @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/feedback/create"))">
-              <div class="icon-wrapper bg-success-subtle text-success">
+              <div class="icon-frame-wrap frame-emerald">
                 <i class="bi bi-plus-lg"></i>
               </div>
-              <div>
+              <div class="card-body-wrapper">
                 <h6>Create Feedback</h6>
-                <p>Design new survey forms for students/faculty.</p>
+                <p>Design new survey forms for students and faculty.</p>
               </div>
             </div>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100"
+            <div class="glassy-action-card card-amber h-100"
                  @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/submitted-feedbacks"))">
-              <div class="icon-wrapper bg-warning-subtle text-warning">
+              <div class="icon-frame-wrap frame-amber">
                 <i class="bi bi-eye-fill"></i>
               </div>
-              <div>
+              <div class="card-body-wrapper">
                 <h6>View Submitted Feedbacks</h6>
                 <p>Analyze results and response data.</p>
               </div>
@@ -110,29 +128,34 @@
           </div>
         </div>
 
-        <div class="row">
+        <div class="row mb-2">
           <div class="col-12">
-            <h5 class="section-title"><i class="bi bi-file-earmark-richtext-fill me-2 text-indigo"></i>Documents</h5>
+            <h5 class="section-headline">
+              <div class="headline-pulse-dot dot-violet"></div>
+              <span>Documents</span>
+            </h5>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100"
+            <div class="glassy-action-card card-violet h-100"
                  @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/{AdminId}/document/create-template"))">
-              <div class="icon-wrapper bg-indigo-subtle text-indigo">
+              <div class="icon-frame-wrap frame-violet">
                 <i class="bi bi-file-earmark-plus-fill"></i>
               </div>
-              <div>
+              <div class="card-body-wrapper">
                 <h6>Create Document Template</h6>
                 <p>Standardize certificates and letters.</p>
               </div>
             </div>
           </div>
+
           <div class="col-md-6 mb-3">
-            <div class="action-card h-100"
+            <div class="glassy-action-card card-rose h-100"
                  @onclick="@(() => Nav.NavigateTo($"/org/{OrganizationId}/document-templates"))">
-              <div class="icon-wrapper bg-secondary-subtle text-secondary">
+              <div class="icon-frame-wrap frame-rose">
                 <i class="bi bi-files"></i>
               </div>
-              <div>
+              <div class="card-body-wrapper">
                 <h6>All Document Templates</h6>
                 <p>Manage your existing library of templates.</p>
               </div>
@@ -142,6 +165,7 @@
 
       </div>
     </div>
+
   </div>
 </div>
 

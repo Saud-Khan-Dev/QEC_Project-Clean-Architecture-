@@ -2,133 +2,129 @@
 @inject NavigationManager Nav
 @inject IStudentApi StudentApi
 @rendermode InteractiveServer
-
 <div class="student-dashboard-layout">
 
-    <!-- LEFT SIDEBAR: Profile & Quick Actions -->
-    <aside class="dashboard-sidebar">
-
-        <!-- Profile Update Action -->
-        <div class="sidebar-header stagger-1">
-            <button class="glass-action-btn w-100" @onclick="@(() => Nav.NavigateTo("/student/update-profile"))">
-                <i class="bi bi-person-gear action-icon"></i>
-                <span>Update Profile</span>
-            </button>
-        </div>
-
-        <!-- Student Info Card Wrapper -->
-        <div class="glass-panel p-0 stagger-1 overflow-hidden">
-            <StudentInfoCard OrganizationId="OrganizationId" StudentId="StudentId" />
-        </div>
-
-        <!-- Welcome Gradient Banner -->
-        <div class="welcome-gradient-banner stagger-2">
-            <div class="banner-glass-overlay"></div>
-            <div class="banner-content">
-                <h4 class="banner-title">
-                    <i class="bi bi-stars me-2"></i> Student Portal
-                </h4>
-                <p class="banner-text">Manage your active enrollments and access your class materials below.</p>
+    <!-- TOP BAR: Quick Actions Grid -->
+    <section class="quick-actions-topbar stagger-1">
+        <button class="glossy-gradient-card card-glossy-indigo"
+                @onclick="@(() => Nav.NavigateTo($"/org/feedback/submit"))">
+            <div class="action-icon-wrap icon-indigo">
+                <i class="bi bi-chat-left-text-fill"></i>
             </div>
-        </div>
-
-        <!-- Quick Actions -->
-        <div class="quick-actions-container stagger-3">
-            <div class="section-title-wrapper">
-                <div class="title-pulse-dot dot-indigo"></div>
-                <h3 class="section-title">Quick Actions</h3>
+            <div class="action-text-wrap">
+                <span class="action-title">Submit Feedback</span>
+                <span class="action-desc">Share your course thoughts</span>
             </div>
+            <i class="bi bi-chevron-right action-arrow"></i>
+        </button>
 
-            <div class="action-card-list">
-                <button class="interactive-action-card" @onclick="@(() => Nav.NavigateTo($"/org/feedback/submit"))">
-                    <div class="action-icon-wrap icon-indigo">
-                        <i class="bi bi-chat-left-text-fill"></i>
-                    </div>
-                    <div class="action-text-wrap">
-                        <span class="action-title">Submit Feedback</span>
-                        <span class="action-desc">Share your course thoughts</span>
-                    </div>
-                    <i class="bi bi-chevron-right action-arrow"></i>
-                </button>
+        <button class="glossy-gradient-card card-glossy-emerald"
+                @onclick="@(() => Nav.NavigateTo($"/org/document/template/submit"))">
+            <div class="action-icon-wrap icon-emerald">
+                <i class="bi bi-file-earmark-arrow-up-fill"></i>
+            </div>
+            <div class="action-text-wrap">
+                <span class="action-title">Submit Document</span>
+                <span class="action-desc">Upload assignments</span>
+            </div>
+            <i class="bi bi-chevron-right action-arrow"></i>
+        </button>
 
-                <button class="interactive-action-card"
-                        @onclick="@(() => Nav.NavigateTo($"/org/document/template/submit"))">
-                    <div class="action-icon-wrap icon-emerald">
-                        <i class="bi bi-file-earmark-arrow-up-fill"></i>
-                    </div>
-                    <div class="action-text-wrap">
-                        <span class="action-title">Submit Document</span>
-                        <span class="action-desc">Upload assignments</span>
-                    </div>
-                    <i class="bi bi-chevron-right action-arrow"></i>
-                </button>
+        <button class="glossy-gradient-card card-glossy-rose" @onclick="@(() => Nav.NavigateTo("/documents/rejected"))">
+            <div class="action-icon-wrap icon-rose">
+                <i class="bi bi-file-earmark-x-fill"></i>
+            </div>
+            <div class="action-text-wrap">
+                <span class="action-title">Rejected Documents</span>
+                <span class="action-desc">Review and fix issues</span>
+            </div>
+            <i class="bi bi-chevron-right action-arrow"></i>
+        </button>
+    </section>
 
-                <button class="interactive-action-card" @onclick="@(() => Nav.NavigateTo("/documents/rejected"))">
-                    <div class="action-icon-wrap icon-rose">
-                        <i class="bi bi-file-earmark-x-fill"></i>
-                    </div>
-                    <div class="action-text-wrap">
-                        <span class="action-title">Rejected Documents</span>
-                        <span class="action-desc">Review and fix issues</span>
-                    </div>
-                    <i class="bi bi-chevron-right action-arrow"></i>
+    <!-- SPLIT CONTENT: Sidebar & Enrolled Curriculums -->
+    <div class="dashboard-content-grid">
+
+        <!-- LEFT SIDEBAR: Profile Card & Information Banner -->
+        <aside class="dashboard-sidebar">
+            <!-- Profile Update Action -->
+            <div class="sidebar-header stagger-2">
+                <button class="glass-action-btn w-100" @onclick="@(() => Nav.NavigateTo("/student/update-profile"))">
+                    <i class="bi bi-person-gear action-icon"></i>
+                    <span>Update Profile</span>
                 </button>
             </div>
-        </div>
-    </aside>
 
-    <!-- RIGHT MAIN CONTENT: Enrolled Classes -->
-    <main class="dashboard-main-view stagger-4">
-
-        <div class="main-header-row">
-            <div class="section-title-wrapper m-0">
-                <div class="title-pulse-dot dot-emerald"></div>
-                <h3 class="section-title" style="font-size: 1.25rem;">My Enrolled Classes</h3>
+            <!-- Student Info Card Wrapper -->
+            <div class="glass-panel p-0 stagger-2 overflow-hidden">
+                <StudentInfoCard OrganizationId="OrganizationId" StudentId="StudentId" />
             </div>
-            <button class="btn-primary-glow"
-                    @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
-                <i class="bi bi-plus-lg me-2"></i> Join New Class
-            </button>
-        </div>
 
-        <div class="header-decoration-line mb-4"></div>
-
-        <div class="classes-canvas">
-            @if (_enrolledClasses == null)
-            {
-                <div class="glass-loading-state">
-                    <div class="custom-spinner"></div>
-                    <p class="loading-text">Fetching your curriculum...</p>
+            <!-- Welcome Gradient Banner -->
+            <div class="welcome-gradient-banner stagger-3">
+                <div class="banner-glass-overlay"></div>
+                <div class="banner-content">
+                    <h4 class="banner-title">
+                        <i class="bi bi-stars me-2"></i> Student Portal
+                    </h4>
+                    <p class="banner-text">Manage your active enrollments and access your class materials below.</p>
                 </div>
-            }
-            else if (!_enrolledClasses.Any())
-            {
-                <div class="glass-empty-state">
-                    <div class="empty-icon-wrap">
-                        <i class="bi bi-journal-x"></i>
-                    </div>
-                    <h4 class="empty-title">No Enrollments Yet</h4>
-                    <p class="empty-desc">You haven't joined any classes yet. Start by exploring the available courses in
-                        your organization.</p>
-                        <button class="btn-outline-glow mt-2"
-                                @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
-                            Browse All Classes
-                        </button>
-                    </div>
-                }
-            else
-                {
-                    <div class="classes-grid">
-                        @foreach (var classItem in _enrolledClasses)
-                        {
-                            <div class="class-card-wrapper h-100">
-                                <EnrolledClassCard Enrollment="classItem" OnEnterClass="NavigateToClass" />
-                            </div>
-                        }
-                    </div>
-                }
             </div>
-        </main>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT: Enrolled Classes -->
+        <main class="dashboard-main-view stagger-4">
+            <div class="main-header-row">
+                <div class="section-title-wrapper m-0">
+                    <div class="title-pulse-dot dot-emerald"></div>
+                    <h3 class="section-title" style="font-size: 1.25rem;">My Enrolled Classes</h3>
+                </div>
+                <button class="btn-primary-glow"
+                        @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
+                    <i class="bi bi-plus-lg me-2"></i> Join New Class
+                </button>
+            </div>
+
+            <div class="header-decoration-line mb-4"></div>
+
+            <div class="classes-canvas">
+                @if (_enrolledClasses == null)
+                {
+                    <div class="glass-loading-state">
+                        <div class="custom-spinner"></div>
+                        <p class="loading-text">Fetching your curriculum...</p>
+                    </div>
+                }
+                else if (!_enrolledClasses.Any())
+                {
+                    <div class="glass-empty-state">
+                        <div class="empty-icon-wrap">
+                            <i class="bi bi-journal-x"></i>
+                        </div>
+                        <h4 class="empty-title">No Enrollments Yet</h4>
+                        <p class="empty-desc">You haven't joined any classes yet. Start by exploring the available courses
+                            in your organization.</p>
+                            <button class="btn-outline-glow mt-2"
+                                    @onclick="@(() => Nav.NavigateTo($"/organization/{OrganizationId}/{StudentId}/all-classes"))">
+                                Browse All Classes
+                            </button>
+                        </div>
+                    }
+                else
+                    {
+                        <div class="classes-grid">
+                            @foreach (var classItem in _enrolledClasses)
+                            {
+                                <div class="class-card-wrapper h-100">
+                                    <EnrolledClassCard Enrollment="classItem" OnEnterClass="NavigateToClass" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </main>
+
+        </div>
 
     </div>
 
