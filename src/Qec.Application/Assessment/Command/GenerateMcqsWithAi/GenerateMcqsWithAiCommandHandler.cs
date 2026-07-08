@@ -7,12 +7,12 @@ using Qec.Application.Common.Result;
 
 namespace Qec.Application.Assessment.Command.GenerateMcqsWithAi;
 
-public class GenerateMcqsWithAiCommandHandler(IFileExtractionService fileExtractionService, IAiService aiService) : IRequestHandler<GenerateMcqsWithAiCommand, Result<List<AiMcqResponseDto>>>
+public class GenerateMcqsWithAiCommandHandler(IOcrExtractionService fileExtractionService, IAiService aiService) : IRequestHandler<GenerateMcqsWithAiCommand, Result<List<AiMcqResponseDto>>>
 {
   public async Task<Result<List<AiMcqResponseDto>>> Handle(GenerateMcqsWithAiCommand request, CancellationToken cancellationToken)
   {
     using var stream = new MemoryStream(request.Dto.FileBuffer);
-    var extractedText = await fileExtractionService.ExtractTextFromFile(stream);
+    var extractedText = await fileExtractionService.ExtractTextAsync(stream);
     var mcqsResult = await aiService.GenerateMcqWith(extractedText, request.Dto.NumberOfQuestions, request.Dto.McqComplexityLevel);
     if (!mcqsResult.Any())
     {

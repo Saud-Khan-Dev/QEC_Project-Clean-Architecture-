@@ -10,7 +10,7 @@ using Qec.Domain.Repository.IUserRepository;
 
 namespace Qec.Application.Document.Command.SubmitDocument;
 
-public class SubmitDocumentCommandHandler(IUserRepository userRepository, IOrganizationRepository organizationRepository, IDocumentTemplateRepository documentTemplateRepository, IDocumentSubmittedRepository documentSubmittedRepository, IOcrService ocrService, IFileStorageService fileStorageService) : IRequestHandler<SubmitDocumentCommand, Result<bool>>
+public class SubmitDocumentCommandHandler(IUserRepository userRepository, IOrganizationRepository organizationRepository, IDocumentTemplateRepository documentTemplateRepository, IDocumentSubmittedRepository documentSubmittedRepository, IFileExtractionService fileExtractionService, IFileStorageService fileStorageService) : IRequestHandler<SubmitDocumentCommand, Result<bool>>
 {
   public async Task<Result<bool>> Handle(SubmitDocumentCommand request, CancellationToken cancellationToken)
   {
@@ -37,8 +37,8 @@ public class SubmitDocumentCommandHandler(IUserRepository userRepository, IOrgan
       return Result<bool>.Error("NO Document Template Found");
     }
 
-
-    string scannedText = await ocrService.ExecuteOcrAsync(request.Dto.FileBuffer, "eng");
+    using var stream = new MemoryStream(request.Dto.FileBuffer);
+    string scannedText = await fileExtractionService.ExtractTextAsync(stream, request.Dto.FileName);
 
     foreach (var word in request.Dto.UserKeywords.Values)
     {

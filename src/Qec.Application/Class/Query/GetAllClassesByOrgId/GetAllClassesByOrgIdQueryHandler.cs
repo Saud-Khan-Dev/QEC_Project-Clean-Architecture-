@@ -21,9 +21,8 @@ public class GetAllClassesByOrgIdQueryHandler(IOrganizationRepository organizati
         {
             return Result<List<ClassResponseDto>>.Error("No Organization Found");
         }
-        var cacheKey = $"organizaton:{request.OrganizationId}:classes";
 
-        var classes = await cacheService.GetAsync(cacheKey, () => classRepository.GetAllClassesByOrgId(organization.Id), cancellationToken);
+        var classes = await cacheService.GetAsync(CacheKeys.OrganizationClasses(request.OrganizationId), () => classRepository.GetAllClassesByOrgId(organization.Id), cancellationToken);
         if (classes is null || !classes.Any())
         {
             return Result<List<ClassResponseDto>>.Error("No Classes Created Yet");

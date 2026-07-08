@@ -99,6 +99,8 @@ public static class DependencyInjection
       services.AddScoped<IFileStorageService, FileStorageService>();
       services.AddScoped<IOcrService, OcrService>();
       services.AddScoped<IFileExtractionService, FileExtraction>();
+      services.AddScoped<IPdfTextExtractor, PdfExtraction>();
+      services.AddScoped<IOcrExtractionService, OcrExtraction>();
       services.AddScoped<IAiService, Ai>();
       services.AddScoped<IStudyMaterialRepository, StudyMaterialRepository>();
       services.AddScoped<IAssignmentTemplateRepository, AssignmentTemplateRepository>();

@@ -6,7 +6,7 @@ using Qec.Domain.Repository.IClassRepository;
 
 namespace Qec.Application.Class.Command.Create;
 
-public class CreateClassCommandHandler(IClassRepository classRepository, IMapper mapper) : IRequestHandler<CreateClassCommand, Result<ClassResponseDto>>
+public class CreateClassCommandHandler(IClassRepository classRepository, IMapper mapper, ICacheService cacheService) : IRequestHandler<CreateClassCommand, Result<ClassResponseDto>>
 {
   public async Task<Result<ClassResponseDto>> Handle(CreateClassCommand request, CancellationToken cancellationToken)
   {
@@ -17,6 +17,9 @@ public class CreateClassCommandHandler(IClassRepository classRepository, IMapper
     );
     var newClass = await classRepository.AddClass(classEntity);
     await classRepository.SaveChangesInClassTable();
+    await cacheService.RemoveAsync(CacheKeys.OrganizationClasses(request.Dto.OrganizationId));
+    await cacheService.RemoveAsync(CacheKeys.Class(request.Dto.OrganizationId, newClass.Id));
+    await cacheService.RemoveAsync(CacheKeys.FacultyClasses(request.Dto.OrganizationId, request.Dto.CreatedById));
     return Result<ClassResponseDto>.Ok(mapper.Map<ClassResponseDto>(newClass));
   }
 }

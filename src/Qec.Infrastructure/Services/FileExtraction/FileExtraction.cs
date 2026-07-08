@@ -3,25 +3,23 @@ using Qec.Application.Common.Interface.Service.FileExtractionService;
 
 namespace Qec.Infrastructure.Services.FileExtraction;
 
-public class FileExtraction : IFileExtractionService
+public class FileExtraction(IPdfTextExtractor pdfTextExtractor,IOcrExtractionService ocrExtractionService) : IFileExtractionService
 {
-  public async Task<string> ExtractTextFromFile(Stream stream)
+  public async Task<string> ExtractTextAsync(Stream stream,string fileName)
   {
-    try
+    if (Path.GetExtension(fileName).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
     {
-      // 1. Convert .NET Stream to a byte array
-      using var ms = new MemoryStream();
-      await stream.CopyToAsync(ms);
-      // var fileBytes = ms.ToArray();
-      using (var doc = WordprocessingDocument.Open(ms, false))
-      {
-        return doc.MainDocumentPart?.Document?.Body?.InnerText ?? string.Empty;
-      }
+      var text = await pdfTextExtractor.ExtractTextAsync(stream);
+      if (!string.IsNullOrWhiteSpace(text))
+        return text;
+
+      stream.Position = 0;
+
+      await ocrExtractionService.ExtractTextAsync(stream);
     }
-    catch (Exception e)
-    {
-      // Simple error handling
-      throw new Exception($"Could not read file: {e.Message}");
-    }
+    return await ocrExtractionService.ExtractTextAsync(stream);
   }
 }
+
+
+

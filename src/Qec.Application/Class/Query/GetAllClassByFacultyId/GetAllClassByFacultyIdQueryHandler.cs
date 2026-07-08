@@ -10,9 +10,8 @@ public class GetAllClassByFacultyIdQueryHandler(IClassRepository classRepository
 {
   public async Task<Result<List<ClassResponseDto>>> Handle(GetAllClassByFacultyIdQuery request, CancellationToken cancellationToken)
   {
-    var cacheKey = $"organizaton:{request.OrganizationId}:faccultyId:{request.FacultyId}:classes";
 
-    var classes = await cacheService.GetAsync(cacheKey, () => classRepository.GetAllClassesByFacultyId(request.OrganizationId, request.FacultyId));
+    var classes = await cacheService.GetAsync(CacheKeys.FacultyClasses(request.OrganizationId, request.FacultyId), () => classRepository.GetAllClassesByFacultyId(request.OrganizationId, request.FacultyId));
     if (!classes.Any())
     {
       return Result<List<ClassResponseDto>>.Error("No classes created yet");
