@@ -1,56 +1,147 @@
-/* Submit.razor.css */
+/* Container - Frosted Glass Effect */
 .document-container {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: #ffffff;
+    max-width: 850px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Typography Gradient */
+.header-gradient {
+    background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glass Panels & Cards */
+.glass-panel, .keyword-card {
+    background: rgba(255, 255, 255, 0.4);
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keyword-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
 }
 
 .form-header {
-    border-bottom: 2px solid #f8f9fa;
-    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
     padding-bottom: 1rem;
 }
 
+/* Upload Zone */
 .upload-zone {
-    border: 2px dashed #dee2e6;
-    padding: 2rem;
-    border-radius: 8px;
+    border: 2px dashed rgba(43, 88, 118, 0.3);
+    padding: 2.5rem;
+    border-radius: 12px;
     text-align: center;
-    background: #f8f9fa;
+    background: rgba(255, 255, 255, 0.3);
     transition: all 0.3s ease;
     cursor: pointer;
 }
 
 .upload-zone:hover {
-    border-color: #0d6efd;
-    background: #e9ecef;
+    border-color: #2b5876;
+    background: rgba(255, 255, 255, 0.7);
 }
 
-.keyword-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.status-toast {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 1rem 2rem;
+/* Glass Inputs */
+.glass-input {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 8px;
-    color: white;
-    z-index: 9999;
-    animation: slideIn 0.5s ease-out;
+    color: #333;
+    transition: all 0.3s ease;
 }
 
-.bg-success-custom { background-color: #28a745; }
-.bg-error-custom { background-color: #dc3545; }
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #4e4376;
+    box-shadow: 0 0 0 4px rgba(78, 67, 118, 0.15);
+    outline: none;
+}
 
-@keyframes slideIn {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+/* Buttons - Gradients and Interactions */
+.btn-gradient-check {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-check:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3) !important;
+}
+
+.btn-gradient-submit {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient-submit:hover {
+    background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(56, 239, 125, 0.3) !important;
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #555;
+    font-weight: 600;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+}
+
+/* Toasts - Glass Variations */
+.status-toast {
+    border-radius: 12px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bg-success-glass { 
+    background: rgba(40, 167, 69, 0.85); 
+    box-shadow: 0 10px 30px rgba(40, 167, 69, 0.2);
+}
+
+.bg-error-glass { 
+    background: rgba(220, 53, 69, 0.85); 
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2);
+}
+
+.glass-processing {
+    background: rgba(255,255,255,0.4);
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }

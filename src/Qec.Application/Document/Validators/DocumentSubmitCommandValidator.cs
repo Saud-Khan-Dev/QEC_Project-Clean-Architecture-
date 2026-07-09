@@ -3,7 +3,7 @@ using Qec.Application.Document.Command.SubmitDocument;
 
 namespace Qec.Application.Document.Validators;
 
-public class DocumentSubmitCommandValidator : AbstractValidator<SubmitDocumentCommand>
+public class DocumentSubmitCommandValidator : AbstractValidator<CheckDocumentCommand>
 {
     public DocumentSubmitCommandValidator()
     {

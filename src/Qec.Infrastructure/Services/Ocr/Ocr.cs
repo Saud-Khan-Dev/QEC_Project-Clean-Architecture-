@@ -1,12 +1,11 @@
 using System.Diagnostics;
-using IronOcr;
-using Qec.Application.Common.Interface.Service.OcrService;
+using Qec.Application.Common.Interface.Service.FileExtractionService;
 
 namespace Qec.Infrastructure.Services.Ocr;
 
-public class OcrService : IOcrService
+public class OcrService : IOcrExtractionService
 {
-    public async Task<string> ExecuteOcrAsync(byte[] imageBytes, string language = "eng")
+    public async Task<string> ExtractTextAsync(byte[] imageBytes, string language = "eng")
     {
         var tempImagePath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.png");
         await File.WriteAllBytesAsync(tempImagePath, imageBytes);
@@ -39,4 +38,5 @@ public class OcrService : IOcrService
                 File.Delete(tempImagePath);
         }
     }
+
 }

@@ -3,9 +3,9 @@ using Qec.Application.Common.Interface.Service.FileExtractionService;
 
 namespace Qec.Infrastructure.Services.FileExtraction;
 
-public class FileExtraction(IPdfTextExtractor pdfTextExtractor,IOcrExtractionService ocrExtractionService) : IFileExtractionService
+public class FileExtraction(IPdfTextExtractor pdfTextExtractor, IOcrExtractionService ocrExtractionService) : IFileExtractionService
 {
-  public async Task<string> ExtractTextAsync(Stream stream,string fileName)
+  public async Task<string> ExtractTextAsync(Stream stream, string fileName)
   {
     if (Path.GetExtension(fileName).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
     {
@@ -14,10 +14,12 @@ public class FileExtraction(IPdfTextExtractor pdfTextExtractor,IOcrExtractionSer
         return text;
 
       stream.Position = 0;
+      var buffer = ((MemoryStream)stream).ToArray();
 
-      await ocrExtractionService.ExtractTextAsync(stream);
+      await ocrExtractionService.ExtractTextAsync(buffer, "eng");
     }
-    return await ocrExtractionService.ExtractTextAsync(stream);
+    var buff = ((MemoryStream)stream).ToArray();
+    return await ocrExtractionService.ExtractTextAsync(buff, "eng");
   }
 }
 

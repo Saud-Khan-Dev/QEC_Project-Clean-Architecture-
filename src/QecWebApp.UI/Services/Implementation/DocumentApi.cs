@@ -161,26 +161,26 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     }
   }
 
-  public async Task<ApiResult<bool>> SubmitDocument(SubmitDocumentRequest request)
+  public async Task<ApiResult<ExtractedKeywordsFromDocResponseModel>> CheckDocument(SubmitDocumentRequest request)
   {
     try
     {
-      var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/submit", request);
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/check", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();
-        return ApiResult<bool>.Error(message);
+        return ApiResult<ExtractedKeywordsFromDocResponseModel>.Error(message);
       }
-      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<ExtractedKeywordsFromDocResponseModel>>() ?? ApiResult<ExtractedKeywordsFromDocResponseModel>.Error("Empty Response from server");
       return data;
     }
     catch (HttpRequestException)
     {
-      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+      return ApiResult<ExtractedKeywordsFromDocResponseModel>.Error("Could not connect to the server. Please check your internet.");
     }
     catch (Exception)
     {
-      return ApiResult<bool>.Error("An unexpected error occurred");
+      return ApiResult<ExtractedKeywordsFromDocResponseModel>.Error("An unexpected error occurred");
 
     }
   }
@@ -214,6 +214,30 @@ public class DocumentApi(HttpClient http, IBaseApi api) : IDocumentApi
     try
     {
       var response = await http.PutAsJsonAsync(api.GetBaseUrl + "/document/update-document-template", request);
+      if (!response.IsSuccessStatusCode)
+      {
+        var message = await response.Content.ReadAsStringAsync();
+        return ApiResult<bool>.Error(message);
+      }
+      var data = await response.Content.ReadFromJsonAsync<ApiResult<bool>>() ?? ApiResult<bool>.Error("Empty Response from server");
+      return data;
+    }
+    catch (HttpRequestException)
+    {
+      return ApiResult<bool>.Error("Could not connect to the server. Please check your internet.");
+    }
+    catch (Exception)
+    {
+      return ApiResult<bool>.Error("An unexpected error occurred");
+
+    }
+  }
+
+  public async Task<ApiResult<bool>> SubmitDocument(SubmitDocumentRequest request)
+  {
+    try
+    {
+      var response = await http.PostAsJsonAsync(api.GetBaseUrl + $"/document/submit", request);
       if (!response.IsSuccessStatusCode)
       {
         var message = await response.Content.ReadAsStringAsync();

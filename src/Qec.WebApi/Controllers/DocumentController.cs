@@ -112,6 +112,22 @@ namespace Qec.WebApi.Controllers
             }
             return Ok(result);
         }
+        [Authorize]
+        [HttpPost("check")]
+
+        public async Task<IActionResult> CheckDocument([FromBody] SubmitDocumentRequest request)
+        {
+            int userId = currentUser.CurrentUserId;
+            int organizationId = currentUser.OrganizationId;
+            var data = mapper.Map<SubmitDocumentDto>(request);
+            var result = await mediator.Send(new CheckDocumentCommand(organizationId, userId, data));
+
+            if (!result.IsSuccess)
+            {
+                return BadRequest(result.Message);
+            }
+            return Ok(result);
+        }
 
 
         [Authorize(Roles = "Admin")]

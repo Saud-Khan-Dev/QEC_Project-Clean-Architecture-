@@ -15,6 +15,7 @@ public class DocumentConfig : IRegister
       .Map(des => des.Dto, src => src);
     config.NewConfig<SubmitDocumentRequest, SubmitDocumentDto>()
       .Map(des => des, src => src);
+
     config.NewConfig<SubmitReviewRequest, SubmitReviewCommand>()
       .Map(des => des.Dto, src => src);
     config.NewConfig<UpdateDocumentTemplateRequest, UpdateDocumentTemplateCommand>()

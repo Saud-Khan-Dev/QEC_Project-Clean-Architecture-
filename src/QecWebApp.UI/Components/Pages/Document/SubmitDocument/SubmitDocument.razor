@@ -7,22 +7,22 @@
 <div class="document-container">
     @if (_isProcessing)
     {
-        <div class="text-center p-5">
+        <div class="text-center p-5 glass-processing">
             <div class="spinner-border text-primary" role="status"></div>
-            <p class="mt-2">Processing Document...</p>
+            <p class="mt-3 fw-bold">Processing...</p>
         </div>
     }
     else if (!_templates.Any() && !_isError)
     {
         <div class="text-center p-5">
-            <p class="text-muted">Loading templates or no templates available...</p>
+            <p class="text-muted fw-semibold">Loading templates or no templates available...</p>
         </div>
     }
     else
     {
-        <div class="mb-4 bg-light p-3 rounded shadow-sm">
-            <label class="form-label fw-bold">Select Document Template</label>
-            <select class="form-select form-select-lg" @onchange="OnTemplateSelected">
+        <div class="mb-4 glass-panel p-4">
+            <label class="form-label fw-bold text-dark">Select Document Template</label>
+            <select class="form-select form-select-lg glass-input" @onchange="OnTemplateSelected">
                 @foreach (var template in _templates)
                 {
                     <option value="@template.Id" selected="@(_selectedTemplate?.Id == template.Id)">
@@ -35,33 +35,36 @@
         @if (_selectedTemplate != null)
         {
             <div class="form-header mb-4">
-                <h2 class="fw-bold text-primary">@_selectedTemplate.DocumentTitle</h2>
+                <h2 class="fw-bold header-gradient">@_selectedTemplate.DocumentTitle</h2>
                 <p class="text-muted">@_selectedTemplate.Description</p>
             </div>
 
-            <EditForm FormName="Document-Form" Model="@_submitDocumentModel" OnValidSubmit="Submit">
+            <EditForm FormName="Document-Form" Model="@_submitDocumentModel" OnValidSubmit="HandleFormSubmit">
                 <DataAnnotationsValidator />
 
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Document Attachment</label>
                     <div class="upload-zone">
-                        <InputFile OnChange="HandleFileChange" class="form-control" id="fileInput" />
+                        <InputFile OnChange="HandleFileChange" class="form-control glass-input" id="fileInput" />
                         <small class="text-muted mt-2 d-block">Allowed: .jpg, .png (Max 5MB)</small>
                     </div>
                     <ValidationMessage For="@(() => _submitDocumentModel.FileName)" class="text-danger mt-1" />
                 </div>
 
                 <div class="mb-4">
-                    <h5 class="fw-semibold">Required Information</h5>
+                    <h5 class="fw-bold mb-3">Extracted Information</h5>
                     <div class="keyword-grid row">
                         @if (_selectedTemplate.Keywords != null && _selectedTemplate.Keywords.Any())
                         {
                             @foreach (var keywordModel in _selectedTemplate.Keywords)
                             {
-                                <div class="keyword-card col-md-6 mb-3">
-                                    <label class="form-label small fw-bold text-uppercase">@keywordModel.Keyword</label>
-                                    <input @bind="_keywordValues[keywordModel.Id]" class="form-control"
-                                           placeholder="Type @keywordModel.Keyword..." required />
+                                <div class="col-md-6 mb-3">
+                                    <div class="keyword-card p-3">
+                                        <label
+                                        class="form-label small fw-bold text-uppercase text-primary">@keywordModel.Keyword</label>
+                                        <input @bind="_keywordValues[keywordModel.Id]" class="form-control glass-input"
+                                               placeholder="Awaiting extraction..." />
+                                    </div>
                                 </div>
                             }
                         }
@@ -72,10 +75,24 @@
                     </div>
                 </div>
 
-                <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-primary btn-lg py-3 shadow-sm">
-                        <i class="bi bi-cloud-upload"></i> Submit for Review
-                    </button>
+                <div class="d-grid gap-3 mt-5">
+                    @if (!_isCheckSuccessful)
+                    {
+                        <button type="submit" class="btn btn-gradient-check btn-lg py-3 shadow-lg">
+                            <i class="bi bi-search me-2"></i> Check Document
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary py-3 w-25 glass-btn" @onclick="ResetCheck">
+                                <i class="bi bi-arrow-counterclockwise"></i> Re-Check
+                            </button>
+                            <button type="submit" class="btn btn-gradient-submit btn-lg py-3 shadow-lg w-75 flex-grow-1">
+                                <i class="bi bi-cloud-check-fill me-2"></i> Submit Final Document
+                            </button>
+                        </div>
+                    }
                 </div>
             </EditForm>
         }
@@ -84,27 +101,27 @@
 
 @if (!string.IsNullOrEmpty(_alertMessage))
 {
-    <div class="status-toast @(_isError ? "bg-error-custom" : "bg-success-custom") shadow-lg mt-3 p-3 rounded text-white"
+    <div class="status-toast @(_isError ? "bg-error-glass" : "bg-success-glass") shadow-lg mt-3 p-3 text-white"
          style="position: fixed; bottom: 20px; right: 20px; z-index: 1050;">
         <div class="d-flex align-items-center">
-            <span class="me-2">@(_isError ? "❌" : "✅")</span>
-            <span>@_alertMessage</span>
+            <span class="me-3 fs-4">@(_isError ? "⚠️" : "✅")</span>
+            <span class="fw-semibold">@_alertMessage</span>
         </div>
     </div>
 }
 
 @code {
-
     private SubmitDocumentModel _submitDocumentModel = new();
     private Dictionary<int, string> _keywordValues = new();
-
-    // Changed to hold a list of templates and the currently selected one
     private List<DocumentTemplateResponseModel> _templates = new();
     private DocumentTemplateResponseModel _selectedTemplate;
 
     private string _alertMessage = "";
     private bool _isError = false;
     private bool _isProcessing = false;
+
+    // New flag to control which button is shown
+    private bool _isCheckSuccessful = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -117,10 +134,7 @@
         }
         else
         {
-            // Assign the list of templates from the response value
             _templates = response.Value;
-
-            // Auto-select the first template if the list is not empty
             if (_templates.Any())
             {
                 SelectTemplate(_templates.First());
@@ -144,8 +158,8 @@
     {
         _selectedTemplate = template;
         _submitDocumentModel = new SubmitDocumentModel { DocumentTemplateId = template.Id };
+        _isCheckSuccessful = false; // Reset on template change
 
-        // Reset and rebuild the dictionary for the newly selected template's keywords
         _keywordValues.Clear();
         if (template.Keywords != null)
         {
@@ -166,53 +180,137 @@
         _submitDocumentModel.FileName = file.Name;
         _submitDocumentModel.ContentType = file.ContentType;
 
-        
+        _isCheckSuccessful = false; // Require a re-check if file changes
     }
 
-    protected async Task Submit()
+    private void ResetCheck()
     {
-        
-        // Basic validation: ensure a file was uploaded
+        _isCheckSuccessful = false;
+    }
+
+    // Routes the form submission to either Check or Final Submit
+    protected async Task HandleFormSubmit()
+    {
+        if (!_isCheckSuccessful)
+        {
+            await Check();
+        }
+        else
+        {
+            await SubmitFinal();
+        }
+    }
+
+    protected async Task Check()
+    {
         if (_submitDocumentModel.FileBuffer == null || _submitDocumentModel.FileBuffer.Length == 0)
         {
             _isError = true;
-            _alertMessage = "Please attach a document before submitting.";
+            _alertMessage = "Please attach a document before checking.";
             return;
         }
 
         _isProcessing = true;
         _alertMessage = "";
-        
+        _isCheckSuccessful = false;
+
         try
         {
             _submitDocumentModel.UserKeywords = _keywordValues;
             var request = Mapper.Map<SubmitDocumentRequest>(_submitDocumentModel);
-            var result = await DocumentApi.SubmitDocument(request);
-            Console.WriteLine(JsonSerializer.Serialize(request));
+            var result = await DocumentApi.CheckDocument(request);
+
             if (result.IsSuccess)
             {
-                _isError = false;
-                _alertMessage = "Document submitted successfully!";
-                
-                // Reset form but keep the same template selected
-                SelectTemplate(_selectedTemplate);
+                var missingKeywords = new List<string>();
+
+                if (result.Value?.ExtractedKeywordValues != null && _selectedTemplate?.Keywords != null)
+                {
+                    foreach (var kw in _selectedTemplate.Keywords)
+                    {
+                        if (result.Value.ExtractedKeywordValues.TryGetValue(kw.Keyword, out string extractedValue)
+                            && !string.IsNullOrWhiteSpace(extractedValue))
+                        {
+                            _keywordValues[kw.Id] = extractedValue;
+                        }
+                        else
+                        {
+                            _keywordValues[kw.Id] = string.Empty;
+                            missingKeywords.Add(kw.Keyword);
+                        }
+                    }
+                }
+
+                if (missingKeywords.Any())
+                {
+                    _isError = true;
+                    _alertMessage = $"Missing data: {string.Join(", ", missingKeywords)}. Please correct the file.";
+                }
+                else
+                {
+                    _isError = false;
+                    _alertMessage = "All required fields successfully extracted! Ready for submission.";
+                    _isCheckSuccessful = true; // Unlock the Submit button
+                }
             }
             else
             {
                 _isError = true;
-                _alertMessage = result.Message ?? "Submission failed.";
+                _alertMessage = result.Message ?? "Checking failed.";
             }
         }
         catch (Exception ex)
         {
             _isError = true;
             _alertMessage = "An unexpected error occurred.";
-            Console.WriteLine(ex.Message); // Good for debugging
+            Console.WriteLine(ex.Message);
         }
         finally
         {
             _isProcessing = false;
-            // Auto-hide message after 5 seconds
+            _ = Task.Delay(5000).ContinueWith(_ => { _alertMessage = ""; InvokeAsync(StateHasChanged); });
+        }
+    }
+
+    // Separate method for the final submission to the database/system
+    protected async Task SubmitFinal()
+    {
+        _isProcessing = true;
+        _alertMessage = "";
+
+        try
+        {
+            // Ensure any manual edits to the inputs are captured
+            _submitDocumentModel.UserKeywords = _keywordValues;
+            var request = Mapper.Map<SubmitDocumentRequest>(_submitDocumentModel);
+
+            var submitResponse = await DocumentApi.SubmitDocument(request);
+
+            if (submitResponse.IsSuccess)
+            {
+                _isError = false;
+                _alertMessage = "Document successfully submitted!";
+
+                // Reset form completely after successful submission
+                SelectTemplate(_selectedTemplate);
+                _submitDocumentModel.FileBuffer = null;
+                _submitDocumentModel.FileName = null;
+            }
+            else
+            {
+                _isError = true;
+                _alertMessage = submitResponse.Message ?? "Submission failed.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _isError = true;
+            _alertMessage = "An unexpected error occurred during submission.";
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _isProcessing = false;
             _ = Task.Delay(5000).ContinueWith(_ => { _alertMessage = ""; InvokeAsync(StateHasChanged); });
         }
     }

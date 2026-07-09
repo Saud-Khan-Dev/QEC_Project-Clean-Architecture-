@@ -7,19 +7,17 @@ using Qec.Application.Common.Result;
 
 namespace Qec.Application.Assessment.Command.GenerateMcqsWithAi;
 
-public class GenerateMcqsWithAiCommandHandler(IOcrExtractionService fileExtractionService, IAiService aiService) : IRequestHandler<GenerateMcqsWithAiCommand, Result<List<AiMcqResponseDto>>>
+public class GenerateMcqsWithAiCommandHandler(IWordFileExtraction wordFileExtraction, IAiService aiService) : IRequestHandler<GenerateMcqsWithAiCommand, Result<List<AiMcqResponseDto>>>
 {
   public async Task<Result<List<AiMcqResponseDto>>> Handle(GenerateMcqsWithAiCommand request, CancellationToken cancellationToken)
   {
     using var stream = new MemoryStream(request.Dto.FileBuffer);
-    var extractedText = await fileExtractionService.ExtractTextAsync(stream);
+    var extractedText = await wordFileExtraction.ExtractTextAsync(stream);
     var mcqsResult = await aiService.GenerateMcqWith(extractedText, request.Dto.NumberOfQuestions, request.Dto.McqComplexityLevel);
     if (!mcqsResult.Any())
     {
       return Result<List<AiMcqResponseDto>>.Error("something went wrong during creating Mcqs");
     }
-
-
     return Result<List<AiMcqResponseDto>>.Ok(mcqsResult);
   }
 }
