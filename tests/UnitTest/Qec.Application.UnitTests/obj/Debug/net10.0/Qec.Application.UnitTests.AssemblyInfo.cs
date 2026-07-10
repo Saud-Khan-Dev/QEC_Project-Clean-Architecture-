@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Qec.Application.UnitTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70da6ee944bc6f9385fcb8957f116d585c039582")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2589b46163799ca858cdd8f541a072b40da79c67")]
 [assembly: System.Reflection.AssemblyProductAttribute("Qec.Application.UnitTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Qec.Application.UnitTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

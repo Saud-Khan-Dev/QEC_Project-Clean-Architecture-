@@ -92,6 +92,7 @@
         var response = await AssessmentApi.GetStudentMarks(StudentId, ClassId);
 
 
+
         if (response != null && response.IsSuccess) _studentMarks = response.Value;
         _isLoading = false;
     }

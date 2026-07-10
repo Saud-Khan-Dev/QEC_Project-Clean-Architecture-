@@ -1,12 +1,11 @@
 using System.Numerics;
 using MediatR;
 using Qec.Application.Common.Interface.Service.AiService;
-using Qec.Application.Common.Interface.Service.FileExtractionService;
 using Qec.Application.Common.Result;
 using Qec.Domain.Repository.IOrganizationRepository;
 using Qec.Domain.Repository.IUserRepository;
 
-public class SubmitAssignmentCommandHandler(IUserRepository userRepository, IOrganizationRepository organizationRepository, IAssignmentSubmissionRepository assignmentSubmissionRepository, IAssignmentTemplateRepository assignmentTemplateRepository, IFileExtractionService fileExtractionService, IAiService aiService) : IRequestHandler<SubmitAssignmentCommand, Result<bool>>
+public class SubmitAssignmentCommandHandler(IUserRepository userRepository, IOrganizationRepository organizationRepository, IAssignmentSubmissionRepository assignmentSubmissionRepository, IAssignmentTemplateRepository assignmentTemplateRepository, IWordFileExtraction fileExtractionService, IAiService aiService) : IRequestHandler<SubmitAssignmentCommand, Result<bool>>
 {
   public async Task<Result<bool>> Handle(SubmitAssignmentCommand request, CancellationToken cancellationToken)
   {
@@ -31,7 +30,7 @@ public class SubmitAssignmentCommandHandler(IUserRepository userRepository, IOrg
       return Result<bool>.Error("Already Submitted");
     }
     using var stream = new MemoryStream(request.Dto.FileBuffer);
-    var extractedText = await fileExtractionService.ExtractTextAsync(stream, ".docx");
+    var extractedText = await fileExtractionService.ExtractTextAsync(stream);
 
     var score = await aiService.GetTheSimilarityScoreOfAssignment(extractedText, assignmentTemplate.RelatedContentQuestions);
     var scoreInRange = (score / 100.0) * assignmentTemplate.Assessment.BaseMarks;

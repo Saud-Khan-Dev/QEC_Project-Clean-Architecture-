@@ -208,6 +208,7 @@
     var submitted = await AssessmentApi.GetSubmittedAssignmets(ClassId);
     _submittedAssignments = submitted.Value ?? new();
 
+
   }
 
   private void OnAssignmentChanged()
@@ -313,12 +314,13 @@
               {
                 StudentId = e.StudentId,
 
-                ObtainedMarks = (int)Math.Round(e.ObtainedMarks)
+                ObtainedMarks = e.ObtainedMarks
               })
               .ToList()
       };
 
       var request = Mapper.Map<UploadMarksRequest>(payload);
+
 
       var result = await AssessmentApi.UploadMarks(request);
 
