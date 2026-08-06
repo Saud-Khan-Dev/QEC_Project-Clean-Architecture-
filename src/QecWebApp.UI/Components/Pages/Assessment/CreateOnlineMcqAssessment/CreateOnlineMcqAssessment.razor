@@ -533,25 +533,48 @@
     private string? _jsonParseError;
 
     private const string _jsonTemplate = """
-    [
-      {
-        "text": "Question text goes here?",
-        "optionA": "First option",
-        "optionB": "Second option",
-        "optionC": "Third option",
-        "optionD": "Fourth option",
-        "correctOption": "A"
-      },
-      {
-        "text": "Add as many questions as needed, following this exact shape.",
-        "optionA": "Option A",
-        "optionB": "Option B",
-        "optionC": "Option C",
-        "optionD": "Option D",
-        "correctOption": "B"
-      }
-    ]
-    """;
+You are an expert exam paper generator.
+
+Generate multiple-choice questions (MCQs) based on the teacher's input.
+
+The teacher will provide:
+- Topic
+- Number of MCQs
+- Difficulty Level (Easy, Medium, Hard, or Mixed)
+
+Rules:
+1. Generate exactly the requested number of MCQs.
+2. Questions must be accurate and relevant to the given topic.
+3. Each question must have exactly four options:
+   - optionA
+   - optionB
+   - optionC
+   - optionD
+4. Only one option must be correct.
+5. Set "correctOption" to only one of:
+   - "A"
+   - "B"
+   - "C"
+   - "D"
+6. Distribute the correct answers randomly.
+7. Avoid duplicate questions.
+8. Use clear and grammatically correct English.
+9. Return ONLY valid JSON.
+10. Do not include markdown, explanations, or any extra text.
+
+Output format:
+
+[
+  {
+    "text": "Question text goes here?",
+    "optionA": "First option",
+    "optionB": "Second option",
+    "optionC": "Third option",
+    "optionD": "Fourth option",
+    "correctOption": "A"
+  }
+]
+""";
 
     // Review list — populated by either the AI Generator or the JSON Import flow,
     // and shared by the same "review & confirm" cards before adding to the pool.
