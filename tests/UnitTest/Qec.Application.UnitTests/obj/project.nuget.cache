@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "ww7tsDGcWSU=",
+  "dgSpecHash": "1t9LPS+P2fk=",
   "success": true,
   "projectFilePath": "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/tests/UnitTest/Qec.Application.UnitTests/Qec.Application.UnitTests.csproj",
   "expectedPackageFiles": [
@@ -36,7 +36,7 @@
     "/home/saud/.nuget/packages/xunit.extensibility.core/2.9.3/xunit.extensibility.core.2.9.3.nupkg.sha512",
     "/home/saud/.nuget/packages/xunit.extensibility.execution/2.9.3/xunit.extensibility.execution.2.9.3.nupkg.sha512",
     "/home/saud/.nuget/packages/xunit.runner.visualstudio/3.1.4/xunit.runner.visualstudio.3.1.4.nupkg.sha512",
-    "/home/saud/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+    "/home/saud/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.10/microsoft.aspnetcore.app.ref.10.0.10.nupkg.sha512"
   ],
   "logs": []
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QecWebApp.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2589b46163799ca858cdd8f541a072b40da79c67")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d584f49ca5481d28db7ec46bd7f50353fb84c70")]
 [assembly: System.Reflection.AssemblyProductAttribute("QecWebApp.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QecWebApp.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

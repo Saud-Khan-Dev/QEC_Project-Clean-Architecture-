@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "sFuvLHLBFO0=",
+  "dgSpecHash": "YQJDCh1UBac=",
   "success": true,
   "projectFilePath": "/home/saud/Work/Coding_Env/C# Projects With DotnetCore/QEC_Project/src/Qec.Infrastructure/Qec.Infrastructure.csproj",
   "expectedPackageFiles": [
@@ -105,7 +105,7 @@
     "/home/saud/.nuget/packages/tesseract/5.2.0/tesseract.5.2.0.nupkg.sha512",
     "/home/saud/.nuget/packages/tikaondotnet/1.17.1/tikaondotnet.1.17.1.nupkg.sha512",
     "/home/saud/.nuget/packages/tikaondotnet.textextractor/1.17.1/tikaondotnet.textextractor.1.17.1.nupkg.sha512",
-    "/home/saud/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+    "/home/saud/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.10/microsoft.aspnetcore.app.ref.10.0.10.nupkg.sha512"
   ],
   "logs": [
     {

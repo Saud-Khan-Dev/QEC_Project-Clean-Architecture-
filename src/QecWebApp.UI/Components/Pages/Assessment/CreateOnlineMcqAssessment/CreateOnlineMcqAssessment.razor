@@ -2,10 +2,12 @@
 @inject IMapper Mapper
 @inject IClassApi ClassApi
 @inject IAssessmentApi AssessmentApi
+@inject IJSRuntime JS
+@using System.Text.Json
 @rendermode InteractiveServer
 
 <style>
-   
+
 </style>
 
 <div class="container-fluid py-4" style="max-width: 1200px;">
@@ -14,7 +16,7 @@
     <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
             <h2 class="fw-bold mb-1">Create MCQ Assessment</h2>
-            <p class="text-muted mb-0">Build your question pool manually or let AI generate it from a document.</p>
+            <p class="text-muted mb-0">Build your question pool manually, generate it with AI, or import from JSON.</p>
         </div>
         <span class="badge bg-light text-dark border px-3 py-2">
             Faculty @FacultyId &nbsp;|&nbsp; Org @OrganizationId
@@ -115,9 +117,9 @@
                             <span class="step-dot">2</span> Choose How to Add Questions
                         </h6>
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <button type="button" class="mode-toggle-btn @(_mode == Mode.Manual ? "active" : "")"
-                                        @onclick="() => _mode = Mode.Manual">
+                                        @onclick="() => SwitchMode(Mode.Manual)">
                                     <span class="mode-icon"><i class="bi bi-pencil-square"></i></span>
                                     <span>
                                         <strong class="d-block">Manual Entry</strong>
@@ -125,13 +127,23 @@
                                     </span>
                                 </button>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <button type="button" class="mode-toggle-btn @(_mode == Mode.Ai ? "active" : "")"
-                                        @onclick="() => _mode = Mode.Ai">
+                                        @onclick="() => SwitchMode(Mode.Ai)">
                                     <span class="mode-icon"><i class="bi bi-robot"></i></span>
                                     <span>
                                         <strong class="d-block">AI Generator</strong>
                                         <small>Upload a doc, AI does the rest</small>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="button" class="mode-toggle-btn @(_mode == Mode.Json ? "active" : "")"
+                                        @onclick="() => SwitchMode(Mode.Json)">
+                                    <span class="mode-icon"><i class="bi bi-filetype-json"></i></span>
+                                    <span>
+                                        <strong class="d-block">Import JSON</strong>
+                                        <small>Use any AI tool, paste result back</small>
                                     </span>
                                 </button>
                             </div>
@@ -253,88 +265,137 @@
                             </div>
                         </div>
                     </div>
+                }
 
-                    @* ── AI Results — Editable cards ── *@
-                    @if (_aiGeneratedMcqs.Any())
-                    {
-                        <div class="card border-0 shadow-sm rounded-4 mb-4">
-                            <div class="card-body p-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h6 class="fw-bold text-uppercase text-muted small mb-0 d-flex align-items-center gap-2">
-                                        <i class="bi bi-magic text-primary"></i> AI Generated Questions
-                                        <span class="badge bg-primary rounded-pill">@_aiGeneratedMcqs.Count</span>
-                                    </h6>
-                                    <button type="button" class="btn btn-success btn-sm fw-bold px-3"
-                                            @onclick="AddAllAiMcqsToPool">
-                                        <i class="bi bi-check2-all me-1"></i> Add All to Pool
-                                    </button>
+                @* ── JSON IMPORT MODE ── *@
+                @if (_mode == Mode.Json)
+                {
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-uppercase text-muted small mb-3 d-flex align-items-center gap-2">
+                                <span class="step-dot">3</span> Import MCQs from JSON
+                            </h6>
+                            <p class="text-muted small mb-3">
+                                Copy the template below, paste it into any AI tool (ChatGPT, Claude, Gemini, etc.)
+                                along with your source material, and ask it to fill in the array following the
+                                exact same shape. Then paste the AI's JSON output back here to preview it.
+                            </p>
+
+                            <div class="mb-2 d-flex justify-content-between align-items-center">
+                                <label class="form-label small fw-semibold mb-0">1. Copy this template</label>
+                                <button type="button" class="btn btn-sm btn-outline-secondary fw-bold"
+                                        @onclick="CopyJsonTemplate">
+                                    <i class="bi bi-clipboard me-1"></i> @(_templateCopied ? "Copied!" : "Copy Template")
+                                </button>
+                            </div>
+                            <textarea class="form-control bg-light font-monospace small" rows="10" readonly
+                                      @onclick="SelectTemplateText" @ref="_templateTextAreaRef">@_jsonTemplate</textarea>
+
+                            <div class="mt-4">
+                                <label class="form-label small fw-semibold">2. Paste the AI's JSON output here</label>
+                                <InputTextArea class="form-control bg-light font-monospace small" rows="10"
+                                               placeholder="Paste the JSON array of questions here..." @bind-Value="_jsonPasteInput"
+                                               disabled="@_isProcessing" />
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(_jsonParseError))
+                            {
+                                <div class="alert alert-danger border-0 small mt-3 mb-0 py-2">
+                                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                    @_jsonParseError
                                 </div>
-                                <p class="text-muted small mb-3">
-                                    Review and edit each question below, then add them to the pool.
-                                </p>
+                            }
 
-                                @foreach (var (mcq, idx) in _aiGeneratedMcqs.Select((m, i) => (m, i)))
-                                {
-                                    <div class="ai-mcq-card mb-3">
-                                        <div class="card-header-strip">
-                                            Question @(idx + 1)
+                            <button type="button" class="btn btn-primary w-100 fw-bold py-2 mt-3" @onclick="ParseJsonMcqs"
+                                    disabled="@(_isProcessing || string.IsNullOrWhiteSpace(_jsonPasteInput))">
+                                <i class="bi bi-arrow-repeat me-2"></i>
+                                <span>Parse &amp; Preview</span>
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                @* ── Review Cards — shared by AI Generator and JSON Import ── *@
+                @if (_reviewMcqs.Any())
+                {
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold text-uppercase text-muted small mb-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-magic text-primary"></i>
+                                    @(_mode == Mode.Json ? "Imported Questions" : "AI Generated Questions")
+                                    <span class="badge bg-primary rounded-pill">@_reviewMcqs.Count</span>
+                                </h6>
+                                <button type="button" class="btn btn-success btn-sm fw-bold px-3"
+                                        @onclick="AddAllReviewMcqsToPool">
+                                    <i class="bi bi-check2-all me-1"></i> Add All to Pool
+                                </button>
+                            </div>
+                            <p class="text-muted small mb-3">
+                                Review and edit each question below, then add them to the pool.
+                            </p>
+
+                            @foreach (var (mcq, idx) in _reviewMcqs.Select((m, i) => (m, i)))
+                            {
+                                <div class="ai-mcq-card mb-3">
+                                    <div class="card-header-strip">
+                                        Question @(idx + 1)
+                                    </div>
+                                    <div class="p-3">
+                                        <div class="mb-2">
+                                            <label class="form-label small fw-semibold mb-1">Question</label>
+                                            <InputTextArea class="form-control form-control-sm bg-light" rows="2"
+                                                           @bind-Value="mcq.Text" />
                                         </div>
-                                        <div class="p-3">
-                                            <div class="mb-2">
-                                                <label class="form-label small fw-semibold mb-1">Question</label>
-                                                <InputTextArea class="form-control form-control-sm bg-light" rows="2"
-                                                               @bind-Value="mcq.Text" />
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted mb-1">Option A</label>
+                                                <InputText class="form-control form-control-sm bg-light"
+                                                           @bind-Value="mcq.OptionA" />
                                             </div>
-                                            <div class="row g-2 mb-2">
-                                                <div class="col-md-6">
-                                                    <label class="form-label small text-muted mb-1">Option A</label>
-                                                    <InputText class="form-control form-control-sm bg-light"
-                                                               @bind-Value="mcq.OptionA" />
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label small text-muted mb-1">Option B</label>
-                                                    <InputText class="form-control form-control-sm bg-light"
-                                                               @bind-Value="mcq.OptionB" />
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label small text-muted mb-1">Option C</label>
-                                                    <InputText class="form-control form-control-sm bg-light"
-                                                               @bind-Value="mcq.OptionC" />
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label class="form-label small text-muted mb-1">Option D</label>
-                                                    <InputText class="form-control form-control-sm bg-light"
-                                                               @bind-Value="mcq.OptionD" />
-                                                </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted mb-1">Option B</label>
+                                                <InputText class="form-control form-control-sm bg-light"
+                                                           @bind-Value="mcq.OptionB" />
                                             </div>
-                                            <div class="d-flex align-items-center justify-content-between">
-                                                <div class="col-md-4">
-                                                    <label class="form-label small fw-semibold">Correct Option</label>
-                                                    <select class="form-select bg-light fw-bold text-success"
-                                                            @bind="mcq.CorrectOption">
-                                                        <option value="A">A</option>
-                                                        <option value="B">B</option>
-                                                        <option value="C">C</option>
-                                                        <option value="D">D</option>
-                                                    </select>
-                                                </div>
-                                                <div class="d-flex gap-2">
-                                                    <button type="button" class="btn btn-outline-success btn-sm fw-bold"
-                                                            @onclick="() => AddSingleAiMcqToPool(mcq, idx)">
-                                                        <i class="bi bi-plus-circle me-1"></i> Add
-                                                    </button>
-                                                    <button type="button" class="btn btn-outline-danger btn-sm"
-                                                            @onclick="() => _aiGeneratedMcqs.RemoveAt(idx)">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted mb-1">Option C</label>
+                                                <InputText class="form-control form-control-sm bg-light"
+                                                           @bind-Value="mcq.OptionC" />
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted mb-1">Option D</label>
+                                                <InputText class="form-control form-control-sm bg-light"
+                                                           @bind-Value="mcq.OptionD" />
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-semibold">Correct Option</label>
+                                                <select class="form-select bg-light fw-bold text-success"
+                                                        @bind="mcq.CorrectOption">
+                                                    <option value="A">A</option>
+                                                    <option value="B">B</option>
+                                                    <option value="C">C</option>
+                                                    <option value="D">D</option>
+                                                </select>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <button type="button" class="btn btn-outline-success btn-sm fw-bold"
+                                                        @onclick="() => AddSingleReviewMcqToPool(mcq, idx)">
+                                                    <i class="bi bi-plus-circle me-1"></i> Add
+                                                </button>
+                                                <button type="button" class="btn btn-outline-danger btn-sm"
+                                                        @onclick="() => _reviewMcqs.RemoveAt(idx)">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
-                                }
-                            </div>
+                                </div>
+                            }
                         </div>
-                    }
+                    </div>
                 }
 
                 @* ── Question Pool ── *@
@@ -406,8 +467,9 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center py-2">
                             <span class="text-muted small">Mode</span>
-                            <span class="badge @(_mode == Mode.Ai ? "bg-primary" : "bg-secondary")">
-                                @(_mode == Mode.Ai ? "AI" : "Manual")
+                            <span
+                                class="badge @(_mode switch { Mode.Ai => "bg-primary", Mode.Json => "bg-info text-dark", _ => "bg-secondary" })">
+                                @(_mode switch { Mode.Ai => "AI", Mode.Json => "JSON Import", _ => "Manual" })
                             </span>
                         </div>
 
@@ -441,7 +503,7 @@
     [Parameter] public int FacultyId { get; set; }
 
     // ── Mode ──
-    private enum Mode { Manual, Ai }
+    private enum Mode { Manual, Ai, Json }
     private Mode _mode = Mode.Manual;
 
     // ── Assessment form model ──
@@ -464,8 +526,36 @@
     private string? _uploadedFileName;
     private bool _isProcessing;
 
-    // AI results — editable before adding to pool
-    private List<McqModel> _aiGeneratedMcqs = new();
+    // ── JSON Import ──
+    private ElementReference _templateTextAreaRef;
+    private bool _templateCopied;
+    private string _jsonPasteInput = string.Empty;
+    private string? _jsonParseError;
+
+    private const string _jsonTemplate = """
+    [
+      {
+        "text": "Question text goes here?",
+        "optionA": "First option",
+        "optionB": "Second option",
+        "optionC": "Third option",
+        "optionD": "Fourth option",
+        "correctOption": "A"
+      },
+      {
+        "text": "Add as many questions as needed, following this exact shape.",
+        "optionA": "Option A",
+        "optionB": "Option B",
+        "optionC": "Option C",
+        "optionD": "Option D",
+        "correctOption": "B"
+      }
+    ]
+    """;
+
+    // Review list — populated by either the AI Generator or the JSON Import flow,
+    // and shared by the same "review & confirm" cards before adding to the pool.
+    private List<McqModel> _reviewMcqs = new();
 
     // ── Final question pool ──
     private List<McqModel> _questionPool = new();
@@ -484,6 +574,16 @@
         _assessmentModel.CreateAssessment.OrganizationId = OrganizationId;
         _assessmentModel.CreateAssessment.FacultyId = FacultyId;
         _assessmentModel.CreateAssessment.Category = AssessmentCategory.Quiz;
+    }
+
+    // ── Mode switch — clears stale review state/messages when hopping between modes ──
+    private void SwitchMode(Mode mode)
+    {
+        if (_mode == mode) return;
+        _mode = mode;
+        _errorMessage = null;
+        _jsonParseError = null;
+        _templateCopied = false;
     }
 
     // ── File upload ──
@@ -512,13 +612,12 @@
 
         var response = await AssessmentApi.GenerateMcqsWithAi(request);
 
-         
         _isProcessing = false;
 
         if (response.IsSuccess && response.Value != null)
         {
             // Map the API response DTOs into editable McqModel objects
-            _aiGeneratedMcqs = response.Value
+            _reviewMcqs = response.Value
                 .Select(dto => new McqModel
                 {
                     Text = dto.Text,
@@ -536,18 +635,127 @@
         }
     }
 
-    // ── Add a single AI MCQ to pool ──
-    private void AddSingleAiMcqToPool(McqModel mcq, int idx)
+    // ── JSON Import: copy template to clipboard ──
+    private async Task CopyJsonTemplate()
     {
-        _questionPool.Add(mcq);
-        _aiGeneratedMcqs.RemoveAt(idx);
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _jsonTemplate);
+            _templateCopied = true;
+        }
+        catch
+        {
+            // Clipboard API can fail (insecure context, permissions, etc.) — fall back to select-all.
+            await SelectTemplateText();
+        }
     }
 
-    // ── Add all AI MCQs to pool ──
-    private void AddAllAiMcqsToPool()
+    private async Task SelectTemplateText()
     {
-        _questionPool.AddRange(_aiGeneratedMcqs);
-        _aiGeneratedMcqs.Clear();
+        await JS.InvokeVoidAsync("eval", "document.activeElement && document.activeElement.select && document.activeElement.select();");
+    }
+
+    // ── JSON Import DTO — mirrors the template shape ──
+    private sealed class JsonMcqDto
+    {
+        public string? Text { get; set; }
+        public string? OptionA { get; set; }
+        public string? OptionB { get; set; }
+        public string? OptionC { get; set; }
+        public string? OptionD { get; set; }
+        public string? CorrectOption { get; set; }
+    }
+
+    // ── JSON Import: strict parse — any single bad entry rejects the whole paste ──
+    private void ParseJsonMcqs()
+    {
+        _jsonParseError = null;
+        _errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(_jsonPasteInput))
+        {
+            _jsonParseError = "Paste the JSON you got back from the AI tool first.";
+            return;
+        }
+
+        List<JsonMcqDto>? parsed;
+        try
+        {
+            parsed = JsonSerializer.Deserialize<List<JsonMcqDto>>(_jsonPasteInput, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+        }
+        catch (JsonException ex)
+        {
+            _jsonParseError = $"That isn't valid JSON: {ex.Message}";
+            return;
+        }
+
+        if (parsed == null || parsed.Count == 0)
+        {
+            _jsonParseError = "The JSON parsed but contained no questions. Expecting a JSON array like the template.";
+            return;
+        }
+
+        var validOptions = new HashSet<string> { "A", "B", "C", "D" };
+        var errors = new List<string>();
+
+        // Pass 1: validate every row. Strict mode — one bad row rejects the whole batch,
+        // so nothing is imported until every question in the paste is valid.
+        for (int i = 0; i < parsed.Count; i++)
+        {
+            var dto = parsed[i];
+            var rowLabel = $"Question {i + 1}";
+
+            if (string.IsNullOrWhiteSpace(dto.Text))
+                errors.Add($"{rowLabel}: missing \"text\".");
+            if (string.IsNullOrWhiteSpace(dto.OptionA))
+                errors.Add($"{rowLabel}: missing \"optionA\".");
+            if (string.IsNullOrWhiteSpace(dto.OptionB))
+                errors.Add($"{rowLabel}: missing \"optionB\".");
+            if (string.IsNullOrWhiteSpace(dto.OptionC))
+                errors.Add($"{rowLabel}: missing \"optionC\".");
+            if (string.IsNullOrWhiteSpace(dto.OptionD))
+                errors.Add($"{rowLabel}: missing \"optionD\".");
+
+            var correct = dto.CorrectOption?.Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(correct) || !validOptions.Contains(correct))
+                errors.Add($"{rowLabel}: \"correctOption\" must be one of A, B, C, D.");
+        }
+
+        if (errors.Any())
+        {
+            _jsonParseError = "Fix the following and paste again — nothing was imported:\n" + string.Join("\n", errors);
+            return;
+        }
+
+        // Pass 2: every row passed validation, so it's safe to build the review list.
+        _reviewMcqs = parsed.Select(dto => new McqModel
+        {
+            Text = dto.Text!.Trim(),
+            OptionA = dto.OptionA!.Trim(),
+            OptionB = dto.OptionB!.Trim(),
+            OptionC = dto.OptionC!.Trim(),
+            OptionD = dto.OptionD!.Trim(),
+            CorrectOption = dto.CorrectOption!.Trim().ToUpperInvariant()
+        }).ToList();
+
+        _jsonPasteInput = string.Empty;
+    }
+
+    // ── Add a single reviewed MCQ (from AI or JSON) to pool ──
+    private void AddSingleReviewMcqToPool(McqModel mcq, int idx)
+    {
+        _questionPool.Add(mcq);
+        _reviewMcqs.RemoveAt(idx);
+    }
+
+    // ── Add all reviewed MCQs (from AI or JSON) to pool ──
+    private void AddAllReviewMcqsToPool()
+    {
+        _questionPool.AddRange(_reviewMcqs);
+        _reviewMcqs.Clear();
     }
 
     // ── Manual add ──

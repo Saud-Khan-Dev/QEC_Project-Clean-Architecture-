@@ -60,7 +60,7 @@ public class KeywordExtractionAI(
                     content = userPrompt
                 }
         },
-      temperature = 0
+      temperature = 0.7
     };
 
     using var request = new HttpRequestMessage(

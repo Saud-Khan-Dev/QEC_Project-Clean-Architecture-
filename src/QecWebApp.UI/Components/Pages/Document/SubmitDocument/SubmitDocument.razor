@@ -1,5 +1,4 @@
 @page "/org/document/template/submit"
-@using System.Text.Json
 @inject IMapper Mapper
 @inject IDocumentApi DocumentApi
 @rendermode InteractiveServer
@@ -46,7 +45,7 @@
                     <label class="form-label fw-semibold">Document Attachment</label>
                     <div class="upload-zone">
                         <InputFile OnChange="HandleFileChange" class="form-control glass-input" id="fileInput" />
-                        <small class="text-muted mt-2 d-block">Allowed: .jpg, .png (Max 5MB)</small>
+                        <small class="text-muted mt-2 d-block">Allowed: .jpg, .pdf, .png (Max 5MB)</small>
                     </div>
                     <ValidationMessage For="@(() => _submitDocumentModel.FileName)" class="text-danger mt-1" />
                 </div>
@@ -104,7 +103,7 @@
     <div class="status-toast @(_isError ? "bg-error-glass" : "bg-success-glass") shadow-lg mt-3 p-3 text-white"
          style="position: fixed; bottom: 20px; right: 20px; z-index: 1050;">
         <div class="d-flex align-items-center">
-            <span class="me-3 fs-4">@(_isError ? "⚠️" : "✅")</span>
+            <span class="me-3 fs-4">@(_isError ? "❌" : "✅")</span>
             <span class="fw-semibold">@_alertMessage</span>
         </div>
     </div>
