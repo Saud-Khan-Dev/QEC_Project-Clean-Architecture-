@@ -20,7 +20,7 @@ public class Result<T>
   }
   public static Result<T> Error(string message)
   {
-    return new Result<T>(default, false, message);
+    return new Result<T>(default!, false, message);
   }
 
 }
